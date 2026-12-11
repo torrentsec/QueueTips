@@ -32,7 +32,7 @@ export const other = defineRole({
   skillsTaxonomy: [
     { name: 'Core skills', items: ['Stakeholder management', 'Process improvement', 'Reporting', 'Negotiation'] },
     { name: 'Tools', items: ['Excel', 'PowerPoint', 'SAP', 'Jira', 'Salesforce'] },
-    { name: 'Languages', items: ['Korean (native)', 'English (fluent)'] },
+    { name: 'Languages', items: ['Korean (native)', 'Japanese', 'Mandarin'] },
   ],
   ukKeywords: ['stakeholder management', 'cross-functional', 'continuous improvement', 'attention to detail', 'commercial awareness'],
   actionVerbs: ['Led', 'Delivered', 'Improved', 'Reduced', 'Increased', 'Launched', 'Negotiated', 'Streamlined', 'Built', 'Trained'],

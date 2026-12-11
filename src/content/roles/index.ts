@@ -1,5 +1,6 @@
 import type { RoleProfile } from '../../types';
 import { withExtras } from './define';
+import { EXEMPLARS } from '../exemplars';
 import { frontend } from './frontend';
 import { frontendExtras } from './frontend.extras';
 import { backend } from './backend';
@@ -24,7 +25,7 @@ import { other } from './other';
 import { otherExtras } from './other.extras';
 
 /** All role profiles (base + phrase bank/interview extras); "other" (generic) is last and is the fallback. */
-export const ROLES: RoleProfile[] = [
+const BASE: RoleProfile[] = [
   withExtras(frontend, frontendExtras),
   withExtras(backend, backendExtras),
   withExtras(data, dataExtras),
@@ -37,4 +38,6 @@ export const ROLES: RoleProfile[] = [
   withExtras(projectOps, projectOpsExtras),
   withExtras(other, otherExtras),
 ];
+/** Role previews and sample content use the native-standard mid-level exemplar. */
+export const ROLES: RoleProfile[] = BASE.map((r) => (EXEMPLARS[r.id] ? { ...r, sample: EXEMPLARS[r.id].mid } : r));
 export const getRole = (id: string | undefined): RoleProfile => ROLES.find((r) => r.id === id) ?? ROLES[ROLES.length - 1];

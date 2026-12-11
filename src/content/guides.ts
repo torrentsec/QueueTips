@@ -64,8 +64,8 @@ export const GUIDES: GuidePage[] = [
       {
         heading: { en: 'TOEIC, OPIc and certificates', ko: '토익, 오픽, 자격증' },
         body: {
-          en: 'Most UK employers do not know TOEIC or OPIc. Show your English through your work and communication instead, and mention a test only when it adds something.\n\n- IELTS or a recognised UK-accepted test is clearer if a visa or course needs it\n- Write "Business-level English (TOEIC 910)" rather than a bare score, and avoid listing old scores\n- Use the official English name of a certificate, for example "Engineer Information Processing (Korea)", plus a short explanation if it is not obvious\n- Keep only certificates relevant to the job',
-          ko: '영국 회사 대부분은 토익이나 오픽을 잘 몰라요. 점수보다 실제 업무와 의사소통 경험으로 영어 실력을 보여 주고, 도움이 될 때만 시험을 언급하세요.\n\n- 비자나 학업에 필요하면 IELTS 같은 영국에서 인정되는 시험이 더 분명해요\n- 점수만 쓰기보다 "Business-level English (TOEIC 910)"처럼 설명을 붙이고, 오래된 점수는 쓰지 마세요\n- 자격증은 공식 영문명을 쓰고(예: Engineer Information Processing (Korea)), 낯설면 짧게 설명을 덧붙이세요\n- 지원하는 직무와 관련 있는 것만 남기세요',
+          en: 'Native UK CVs do not list English: the CV itself shows it. "English (fluent)" or a TOEIC/OPIc score marks the writer as non-native, and most UK employers do not know TOEIC or OPIc.\n\n- List "Korean (native)" and any other language you speak\n- Add IELTS (or another UK-accepted test) only when the job advert or your visa requires it, with the overall score and year\n- Use the official English name of a certificate and keep only those relevant to the job',
+          ko: '영국 원어민의 CV에는 영어를 따로 적지 않아요. CV 자체가 영어 실력을 보여 주니까요. "English (fluent)"나 토익·오픽 점수는 오히려 비원어민임을 드러내고, 영국 회사 대부분은 토익·오픽을 잘 몰라요.\n\n- "Korean (native)"와 그 밖에 할 줄 아는 언어만 쓰세요\n- IELTS(또는 영국에서 인정되는 시험)는 채용 공고나 비자가 요구할 때만 총점과 응시 연도를 함께 쓰세요\n- 자격증은 공식 영문명을 쓰고, 직무와 관련 있는 것만 남기세요',
         },
       },
       {

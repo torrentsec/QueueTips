@@ -39,7 +39,7 @@ export const mgmtConsultant = defineRole({
     { name: 'Consulting methods', items: ['Hypothesis-driven problem solving', 'Market sizing', 'Due diligence', 'Business case development', 'Process mapping', 'Benchmarking', 'Workshop facilitation'] },
     { name: 'Sectors', items: ['Retail & consumer', 'Financial services', 'Manufacturing', 'Healthcare', 'Energy', 'Public sector', 'Technology'] },
     { name: 'Analytical tools', items: ['Excel (advanced modelling)', 'PowerPoint', 'Tableau', 'Power BI', 'SQL', 'Alteryx', 'Python (basic)'] },
-    { name: 'Languages', items: ['Korean (native)', 'English (fluent)', 'Mandarin (basic)'] },
+    { name: 'Languages', items: ['Korean (native)', 'Mandarin (basic)', 'Japanese (conversational)'] },
   ],
   ukKeywords: ['stakeholder management', 'client-facing', 'problem structuring', 'business case', 'commercial awareness', 'strategic analysis', 'market entry', 'cost transformation', 'due diligence', 'C-suite', 'workstream', 'insight-led recommendations', 'change management', 'financial modelling', 'engagement', 'operating model'],
   actionVerbs: ['Led', 'Advised', 'Structured', 'Analysed', 'Developed', 'Presented', 'Identified', 'Recommended', 'Delivered', 'Designed', 'Facilitated', 'Modelled', 'Negotiated', 'Quantified', 'Managed'],
