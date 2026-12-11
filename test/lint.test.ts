@@ -2,6 +2,7 @@
 import { lint, autofix, normaliseDate, convertKRW } from '../src/lib/lint';
 import { getCountry } from '../src/content/countries';
 import { getStandards } from '../src/content/standards';
+import { convertGBP } from '../src/lib/spelling';
 import type { CountryStandards, LintContext, StandardRuleId } from '../src/types';
 
 const ALL: StandardRuleId[] = ['title-market', 'no-english-skill', 'test-only-if-required', 'local-certs', 'gpa-context', 'military', 'interests', 'currency', 'employer-context', 'name-contact', 'konglish', 'articles', 'tense', 'spelling', 'date-format', 'bullet-punctuation', 'register', 'superlatives', 'strong-verbs', 'quantify', 'over-claiming'];
@@ -32,7 +33,7 @@ const CASES: [string, LintContext][] = [
   ['Helped the team migrate 30 services to AWS', ctx('uk')],
   ['Managing a budget of £500k', ctx('uk')],
   ['Lead a team of 4 analysts', ctx('uk')],
-  ['Developed 5 microservices for the current platform', ctx('uk', true)],
+  ['Developing 5 microservices for the payments platform', ctx('uk', true)],
   ['Optimized 20 SQL queries, cutting load time by 50%', ctx('uk')],
   ['Analysed churn for 3 product lines', ctx('us')],
   ['Achieved outstanding growth of 25% in 2 quarters', ctx('us')],
@@ -58,5 +59,7 @@ eq(normaliseDate('03/2021'), 'Mar 2021', 'date mm/yyyy');
 eq(convertKRW('Managed a ₩850만 budget', 1850, '£')?.replacement, 'c. £4,595', 'krw 만');
 eq(convertKRW('Managed a 20억 원 budget', 1850, '£')?.replacement, 'c. £1.1m', 'krw 억');
 eq(lint('Led a team of 6 engineers to cut costs by 15%', ctx('uk')).length, 0, 'clean sentence passes');
+eq(convertGBP('saving c. £1.4m a year', getCountry('us')), 'saving c. $1.9m a year', 'gbp->usd');
+eq(convertGBP('a £500k budget', getCountry('au')), 'a c. A$1m budget', 'gbp->aud');
 console.log(fail ? `${fail} failure(s)` : `all ${CASES.length} sentences + helpers pass`);
 process.exit(fail ? 1 : 0);

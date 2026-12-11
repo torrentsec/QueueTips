@@ -137,7 +137,7 @@ export const UI = {
   },
   phrasesTitle: b('Phrase bank', '표현 모음'),
   phrasesIntro: b('Korean-style duty lines rewritten as achievements for your role. Replace example numbers with your own.', '한국식 업무 나열을 성과 중심 문장으로 바꾼 예시입니다. 예시 숫자는 본인의 실제 숫자로 바꾸세요.'),
-  search: b('Search', '검색'), useThis: b('Use this', '사용하기'), usedIn: b('Added to', '추가됨:'),
+  search: b('Search', '검색'), useThis: b('Use this', '사용하기'), nativeExample: b('Native exemplar', '원어민 예시'), usedIn: b('Added to', '추가됨:'),
   addTo: b('Add to job', '추가할 경력'), noJobs: b('Add a job in the builder first; a blank one will be created.', '빌더에 경력을 먼저 추가하세요. 없으면 빈 항목이 만들어집니다.'),
   interviewTitle: b('Interview prep', '면접 준비'),
   interviewIntro: b('Ten likely questions for your role. Each has a prompt that drafts a STAR answer from your own CV.', '직무별 예상 질문 10개입니다. 각 질문마다 내 CV로 STAR 답변을 만들어 주는 프롬프트가 있습니다.'),

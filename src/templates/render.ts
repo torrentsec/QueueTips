@@ -1,3 +1,4 @@
+import { officialLine } from '../content/native';
 import type { CVContent, CountryProfile, LayoutChoice, Referee, RoleProfile, SectionKey, TemplateDef } from '../types';
 import { ACCENTS } from './accents';
 
@@ -69,7 +70,7 @@ export function renderCV(cv: CVContent, role: RoleProfile, tpl: TemplateDef, lay
     profile: sec('profile', has(p.summary) ? para(p.summary) : ''),
     experience: sec('experience', cv.experience.filter((e) => has(e.title) || has(e.employer) || e.bullets.some(has)).map((e) => {
       const bullets = e.bullets.filter(has);
-      const meta = [e.location, e.employerNote].filter(has).map(esc).join(' · ');
+      const meta = [e.location, e.employerNote, officialLine(e)].filter(has).map(esc).join(' · ');
       return `<div class="cv-entry">
         <div class="cv-entry-head"><span><span class="cv-role">${esc(e.title)}</span>${has(e.employer) ? `<span class="cv-sepc">, </span><span class="cv-org">${esc(e.employer)}</span>` : ''}</span><span class="cv-dates">${range(e.start, e.end)}</span></div>
         ${meta ? `<div class="cv-meta">${meta}</div>` : ''}

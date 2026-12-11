@@ -1,3 +1,4 @@
+import { EXEMPLARS } from '../content/exemplars';
 import { UI } from '../content/ui';
 import { PHONE_GROUPS, aboutPrompt, linkedinHeadlines, outreachPrompts, starPrompt } from '../content/toolkit';
 import { L, esc, t } from '../lib/i18n';
@@ -26,7 +27,10 @@ export function wireCopy(el: HTMLElement): void {
 let query = '';
 export function renderPhrases(el: HTMLElement): void {
   const { cv, role } = ctx();
-  const pairs = [...role.bulletPairs, ...role.phraseBank].map((p) => ({ before: p.before, after: L(p.after) }));
+  const ex = EXEMPLARS[role.id];
+  const native = ex ? (['mid', 'senior'] as const).flatMap((lvl) => ex[lvl].experience.flatMap((e) =>
+    e.bullets.map((after) => ({ before: `${t(UI.nativeExample)} · ${lvl === 'mid' ? 'mid-level' : 'senior'} · ${e.title}`, after: L(after) })))) : [];
+  const pairs = [...role.bulletPairs, ...role.phraseBank].map((p) => ({ before: p.before, after: L(p.after) })).concat(native);
   const q = query.trim().toLowerCase();
   const shown = q ? pairs.filter((p) => `${p.before} ${p.after}`.toLowerCase().includes(q)) : pairs;
   el.innerHTML = `<h1>${t(UI.phrasesTitle)}</h1><p class="muted">${t(UI.phrasesIntro)}</p>${who()}

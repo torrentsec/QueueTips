@@ -1,3 +1,4 @@
+import { getStandards } from '../content/standards';
 import type { CountryProfile, Spelling } from '../types';
 
 /** en-GB -> en-US pairs (stems are matched as whole words, with simple suffixes). */
@@ -30,6 +31,8 @@ const GB2US = new Map(PAIRS);
 const US2GB = new Map(PAIRS.map(([g, u]) => [u, g]));
 // 'program' (software) and 'license' (verb) are valid in en-GB too, so never convert them US -> GB.
 US2GB.delete('program'); US2GB.delete('programs'); US2GB.delete('license'); US2GB.delete('practice'); US2GB.delete('check');
+// 'learned' and 'judgment' are standard British forms too ("lessons learned", legal "judgment").
+US2GB.delete('learned'); US2GB.delete('judgment');
 
 const keepCase = (src: string, out: string): string =>
   src === src.toUpperCase() && src.length > 1 ? out.toUpperCase() : src[0] === src[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;
@@ -58,6 +61,20 @@ export function localise(text: string, c: CountryProfile, lang: 'en' | 'ko' = 'e
   const theName = c.id === 'us' ? 'the US' : c.short;
   s = s.replace(/\b[Tt]he UK\b(?! ENIC| NARIC)/g, theName).replace(/\bUK\b(?! ENIC| NARIC)/g, c.adjective);
   s = s.replace(/영국/g, c.name.ko);
+  s = convertGBP(s, c);
   if (c.docName === 'résumé') s = lang === 'ko' ? s.replace(/\bCV\b/g, c.docNameKo) : s.replace(/\bCVs\b/g, 'résumés').replace(/\bCV\b/g, 'résumé');
   return s;
+}
+
+/** Shared content is written in GBP; show other countries an approximate local figure marked "c.". */
+export function convertGBP(text: string, c: CountryProfile): string {
+  if (c.id === 'uk') return text;
+  const { krwPerUnit, symbol } = getStandards(c.id).currency;
+  const rate = getStandards('uk').currency.krwPerUnit / krwPerUnit;
+  return text.replace(/(?:c\.\s*|~)?£(\d[\d,]*(?:\.\d+)?)(bn|m|k)?\b/g, (_m, n: string, u: string | undefined) => {
+    const mult = u === 'bn' ? 1e9 : u === 'm' ? 1e6 : u === 'k' ? 1e3 : 1;
+    const v = parseFloat(n.replace(/,/g, '')) * mult * rate;
+    const f = v >= 1e9 ? `${+(v / 1e9).toFixed(1)}bn` : v >= 1e6 ? `${+(v / 1e6).toFixed(1)}m` : v >= 1e4 ? `${Math.round(v / 1e3)}k` : Math.round(v).toLocaleString('en-GB');
+    return `c. ${symbol}${f}`;
+  });
 }

@@ -1,14 +1,16 @@
 import type { CV, CheckResult, CheckRule } from '../types';
 import { CHECK_RULES } from '../content/checker';
-import { estimatePages, roleOf } from './active';
+import { countryOf, estimatePages, roleOf, standardsOf } from './active';
+import { nativeChecks } from '../content/native';
+import { lintCheck } from './lintcheck';
 
 export interface CheckOutcome { rule: CheckRule; result: CheckResult; roleSpecific: boolean }
 
-/** Generic UK rules plus the selected role's extra rules; score scaled to /100. */
+/** Generic rules, the country's rules, native-standard checks and the role's rules; score scaled to /100. */
 export function runChecks(cv: CV): { score: number; pages: number; results: CheckOutcome[] } {
   const pages = estimatePages(cv);
   const roleRules = roleOf(cv).roleChecks;
-  const results = [...CHECK_RULES, ...roleRules].map((rule) => {
+  const results = [...CHECK_RULES, ...countryOf(cv).checks, ...nativeChecks(standardsOf(cv)), lintCheck, ...roleRules].map((rule) => {
     let result: CheckResult;
     try { result = rule.run(cv, { pages }); }
     catch { result = { pass: false, fix: { en: 'Check failed to run.', ko: '검사를 실행하지 못했습니다.' } }; }

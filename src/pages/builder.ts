@@ -7,7 +7,9 @@ import { TEMPLATES } from '../templates';
 import { ACCENTS } from '../templates/accents';
 import { countryOf, estimatePages, layoutOf, recommendedTemplates, renderFor, roleOf, templateOf } from '../lib/active';
 import { COUNTRIES } from '../content/countries';
-import { ENGLISH_TASKS, ENGLISH_TESTS, ENGLISH_UI, TITLE_UI, englishLevel, englishLine, gradesFor, suggestTitles } from '../content/toolkit';
+import { TITLE_UI, gradesFor, suggestTitles } from '../content/toolkit';
+import { ENGLISH_NATIVE_UI, NATIVE_UI, REQUIRED_TESTS, isCurrent, languagesLine } from '../content/native';
+import { applyLintAction, isLintPath, lintBody, lintPanel } from './lintpanel';
 import { L } from '../lib/i18n';
 
 type Step = 'country' | 'role' | SectionKey | 'layout';
@@ -100,7 +102,7 @@ function stepForm(cv: CV, role: RoleProfile): string {
       </div>
       ${field('profile.rightToWork', p.rightToWork, UI.rightToWork, { ph: UI.rightToWorkPh })}
       ${workRightsHelp(cv)}
-      ${field('profile.summary', p.summary, UI.summary, { area: 5, ph: en(ph.summary) })}`;
+      ${field('profile.summary', p.summary, UI.summary, { area: 5, ph: en(ph.summary) })}${lintPanel(cv, 'profile.summary')}`;
     case 'experience': return roleHelp(role, 'experience') + cv.experience.map((e, i) => `<fieldset class="entry">
         <legend>${esc(e.title || e.employer || `#${i + 1}`)}</legend>${entryTools('experience', i, cv.experience.length)}
         <div class="grid2">
@@ -108,10 +110,14 @@ function stepForm(cv: CV, role: RoleProfile): string {
           ${field(`experience.${i}.location`, e.location, UI.location)}<div class="grid2">
           ${field(`experience.${i}.start`, e.start, UI.startDate)}${field(`experience.${i}.end`, e.end, UI.endDate)}</div>
         </div>
+        ${lintPanel(cv, `experience.${i}.start`)}${lintPanel(cv, `experience.${i}.end`)}
+        <label class="check"><input type="checkbox" data-bool="experience.${i}.current"${isCurrent(e) ? ' checked' : ''}> ${t(NATIVE_UI.current)}</label>
         ${titleHelper(cv, role, i)}
+        ${field(`experience.${i}.officialTitle`, e.officialTitle, NATIVE_UI.official, { ph: NATIVE_UI.officialPh })}
+        <p class="muted small">${t(NATIVE_UI.officialNote)}</p>
         ${field(`experience.${i}.scope`, e.scope, TITLE_UI.scope, { ph: TITLE_UI.scopePh })}
         ${field(`experience.${i}.employerNote`, e.employerNote, UI.employerNote, { ph: UI.employerNotePh })}
-        ${field(`experience.${i}.bullets`, e.bullets.join('\n'), UI.bullets, { area: 5, ph: en(ph.bullets) })}
+        ${field(`experience.${i}.bullets`, e.bullets.join('\n'), UI.bullets, { area: 5, ph: en(ph.bullets) })}${lintPanel(cv, `experience.${i}.bullets`)}
       </fieldset>`).join('') + `<button type="button" class="btn" data-act="add" data-kind="experience">${t(UI.addExperience)}</button>`;
     case 'education': return cv.education.map((e, i) => `<fieldset class="entry">
         <legend>${esc(e.qualification || e.institution || `#${i + 1}`)}</legend>${entryTools('education', i, cv.education.length)}
@@ -119,7 +125,7 @@ function stepForm(cv: CV, role: RoleProfile): string {
         <div class="grid2">
           ${field(`education.${i}.institution`, e.institution, UI.institution)}${field(`education.${i}.location`, e.location, UI.location)}
           ${field(`education.${i}.start`, e.start, UI.startDate)}${field(`education.${i}.end`, e.end, UI.endDate)}
-        </div>
+        </div>${lintPanel(cv, `education.${i}.start`)}${lintPanel(cv, `education.${i}.end`)}
         ${field(`education.${i}.details`, e.details, UI.details, { area: 2 })}
       </fieldset>`).join('') + `<button type="button" class="btn" data-act="add" data-kind="education">${t(UI.addEducation)}</button>`;
     case 'skills': return roleHelp(role, 'skills') + field('skills', cv.skills.join('\n'), UI.skills, { area: 10, ph: en(ph.skills) });
@@ -153,17 +159,18 @@ function titleHelper(cv: CV, role: RoleProfile, i: number): string {
 
 function englishHelper(cv: CV): string {
   const en = cv.english ?? { test: '', score: '', tasks: [] };
-  const lvl = englishLevel(en.tasks);
-  const line = englishLine(lvl.label, en.test, en.score);
-  return `<fieldset class="entry"><legend>${t(ENGLISH_UI.title)}</legend>
-    <div class="grid2"><label class="field"><span>${t(ENGLISH_UI.test)}</span><select data-en="test">${ENGLISH_TESTS.map((x) =>
-      `<option value="${x}"${x === en.test ? ' selected' : ''}>${x || '—'}</option>`).join('')}</select></label>
-      <label class="field"><span>${t(ENGLISH_UI.score)}</span><input data-en="score" value="${esc(en.score)}"></label></div>
-    <p class="small">${t(ENGLISH_UI.tasks)}</p>${ENGLISH_TASKS.map((k) =>
-      `<label class="check"><input type="checkbox" data-en-task="${k.id}"${en.tasks.includes(k.id) ? ' checked' : ''}> ${esc(t(k.label))}</label>`).join('')}
-    <p class="small">${t(ENGLISH_UI.suggested)}: <strong>${esc(line)}</strong> <span class="muted">(${esc(lvl.ko)})</span>
-      <button type="button" class="btn btn-sm" data-en-use="${esc(line)}">${t(ENGLISH_UI.use)}</button></p>
-    <p class="muted small">${t(ENGLISH_UI.why)}</p></fieldset>`;
+  const line = languagesLine(cv, cv.extras.languages);
+  const U = ENGLISH_NATIVE_UI;
+  return `<fieldset class="entry"><legend>${t(U.title)}</legend>
+    <p class="small">${t(U.why)}</p>
+    <label class="check"><input type="checkbox" data-en-req${en.required ? ' checked' : ''}> ${t(U.required)}</label>
+    ${en.required ? `<div class="grid2"><label class="field"><span>${t(U.test)}</span><select data-en="test"><option value="">—</option>${REQUIRED_TESTS.map((x) =>
+      `<option${x === en.test ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label class="field"><span>${t(U.score)}</span><input data-en="score" value="${esc(en.score)}" placeholder="7.5"></label></div>
+      <label class="field"><span>${t(U.detail)}</span><input data-en="detail" value="${esc(en.detail ?? '')}" placeholder="${esc(t(U.detailPh))}"></label>
+      <p class="muted small">${t(U.whyRequired)}</p>` : ''}
+    <p class="small"><strong>${esc(line).replace(/\n/g, '<br>')}</strong>
+      <button type="button" class="btn btn-sm" data-en-use>${t(U.use)}</button></p></fieldset>`;
 }
 
 function refereesForm(cv: CV): string {
@@ -265,6 +272,7 @@ export function renderBuilder(el: HTMLElement): void {
   const rerender = (): void => renderBuilder(el);
   const commit = (): void => { store.save(cv, true); rerender(); };
   let pcTimer: number | undefined;
+  let lintTimer: number | undefined;
 
   el.querySelector('.form')!.addEventListener('input', (ev) => {
     const target = ev.target as HTMLInputElement | HTMLTextAreaElement;
@@ -274,6 +282,14 @@ export function renderBuilder(el: HTMLElement): void {
     sheet.innerHTML = renderFor(cv);
     clearTimeout(pcTimer);
     pcTimer = window.setTimeout(() => { pc.innerHTML = pageInfo(cv); }, 300);
+    const lp = target.dataset.f;
+    if (isLintPath(lp)) {
+      clearTimeout(lintTimer);
+      lintTimer = window.setTimeout(() => {
+        const box = el.querySelector<HTMLElement>(`[data-lint-for="${lp}"]`);
+        if (box) box.innerHTML = lintBody(cv, lp);
+      }, 400);
+    }
     saved.textContent = `· ${t(UI.saved)}`;
   });
   el.querySelector('.form')!.addEventListener('submit', (ev) => ev.preventDefault());
@@ -284,9 +300,10 @@ export function renderBuilder(el: HTMLElement): void {
     if (x.tagName === 'SELECT' && x.dataset.f) return commit();
     if (x.dataset.refOn !== undefined) { cv.referees = { list: [], ...cv.referees, enabled: x.checked }; return commit(); }
     const en = cv.english ?? (cv.english = { test: '', score: '', tasks: [] });
+    if (x.dataset.enReq !== undefined) { en.required = x.checked; if (!x.checked) { en.test = ''; en.score = ''; } return commit(); }
     if (x.dataset.en === 'test') { en.test = x.value as typeof en.test; return commit(); }
     if (x.dataset.en === 'score') { en.score = x.value; return commit(); }
-    if (x.dataset.enTask) { en.tasks = x.checked ? [...en.tasks, x.dataset.enTask] : en.tasks.filter((k) => k !== x.dataset.enTask); return commit(); }
+    if (x.dataset.en === 'detail') { en.detail = x.value; return commit(); }
   });
 
   el.addEventListener('click', (ev) => {
@@ -298,10 +315,11 @@ export function renderBuilder(el: HTMLElement): void {
     const ti = tgt.closest<HTMLElement>('[data-title]');
     if (ti) { cv.experience[Number(ti.dataset.title)].title = ti.dataset.value!; return commit(); }
     const enUse = tgt.closest<HTMLElement>('[data-en-use]');
-    if (enUse) {
-      const lines = cv.extras.languages.split(/\n|,\s*(?=English)/).filter((x) => x.trim() && !/^English\b/i.test(x.trim()));
-      cv.extras.languages = [enUse.dataset.enUse!, ...lines].join('\n');
-      return commit();
+    if (enUse) { cv.extras.languages = languagesLine(cv, cv.extras.languages); return commit(); }
+    const lb = tgt.closest<HTMLElement>('[data-lint-fix],[data-lint-krw],[data-lint-set]');
+    if (lb) {
+      const r = applyLintAction(cv, lb);
+      if (r) { setPath(cv, r.path, r.value); return commit(); }
     }
     if (tgt.closest('[data-ref-add]')) {
       cv.referees = { ...(cv.referees ?? { list: [] }), list: [...(cv.referees?.list ?? []), { id: store.uid(), name: '', title: '', organisation: '', email: '', phone: '', relationship: '' }] };

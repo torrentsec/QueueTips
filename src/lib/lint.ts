@@ -15,7 +15,7 @@ const isUS = (ctx: LintContext): boolean => ctx.country.spelling === 'en-US';
 const tensed = (base: string, ctx: LintContext): string => cap(ctx.current ? base : past(base));
 /** "Managed the " -> "Manage the " for the current role. */
 const toPresent = (r: string): string => r.replace(/^([A-Za-z]+ed)\b/, (w) => cap(fromPast(w) ?? w));
-const SCOPE = /\d|%|£|\$|€|\b(team|teams|clients?|customers?|users?|markets?|countries|regions?|stakeholders?|million|thousand|hundreds?|dozens?|weekly|daily|monthly|annual|company-wide|global|nationwide|end-to-end)\b/i;
+const SCOPE = /\d|%|£|\$|€|\b(team|teams|clients?|customers?|users?|markets?|countries|regions?|stakeholders?|million|thousand|hundreds?|dozens?|weekly|daily|monthly|annual|quarterly|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|fifty|hundred|half|third|quarter|double|doubled|halved|halving|tripled|company-wide|global|nationwide|end-to-end)\b/i;
 /** Words that cannot be told apart in past/present ("cut", "set") are never flagged for tense. */
 const SAME_FORM = new Set(['cut', 'set', 'put', 'shut', 'read', 'spread', 'upset', 'forecast', 'broadcast']);
 
@@ -66,10 +66,8 @@ function tenseIssues(text: string, ctx: LintContext): LintIssue[] {
   if (!ctx.current) {
     const base = !fromPast(w) || CV_VERBS.has(lw) ? fromPresent(w) : null;
     if (base && past(base) !== lw) return [{ rule: 'tense', start: 0, end: w.length, message: msgPast, rewrites: [cap(past(base))] }];
-  } else {
-    const base = fromPast(w);
-    if (base && !CV_VERBS.has(lw)) return [{ rule: 'tense', start: 0, end: w.length, message: msgNow, rewrites: [cap(base)] }];
   }
+  // Current role: completed achievements may stay in the past tense (native usage), so only -ing forms are flagged.
   return [];
 }
 

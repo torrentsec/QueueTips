@@ -56,7 +56,7 @@ export const PHRASES: PhraseRule[] = [
 /** Weak bullet openers and native replacements for 'strong-verbs'. */
 export const WEAK_OPENERS: [RegExp, string[]][] = [
   [/^worked on\s+/i, ['Delivered ', 'Built ']],
-  [/^worked (?:as|in|at|with)\s+/i, ['Partnered with ', 'Supported ']],
+  [/^worked (?:as|in|at)\s+/i, []],
   [/^(?:helped|assisted) (?:the |my |our )?team (?:to )?(?!with\b|in\b|on\b)/i, ['Partnered with the team to ']],
   [/^(?:helped|assisted)(?: to| with| in)?\s+/i, ['Supported ', 'Contributed to ']],
   [/^(?:did|done)\s+/i, ['Completed ', 'Delivered ']],

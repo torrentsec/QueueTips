@@ -11,6 +11,7 @@ import {
 import type { CVContent, CountryProfile, CoverLetter, LayoutChoice, RoleProfile, SectionKey, TemplateDef } from '../types';
 import { ACCENTS } from '../templates/accents';
 import { refereePlan, workRightsLabel } from '../templates/render';
+import { officialLine } from '../content/native';
 
 type Child = Paragraph | Table;
 const has = (s: string | undefined): s is string => !!s && !!s.trim();
@@ -125,7 +126,7 @@ export function buildDocx(cv: CVContent, role: RoleProfile, tpl: TemplateDef, la
         if (!items.length) return [];
         return [h1(H.experience), ...items.flatMap((e, i) => [
           entryHead(e.title.trim(), e.employer.trim(), dates(e.start, e.end), width),
-          ...([e.location, e.employerNote].some(has) ? [meta([e.location, e.employerNote].filter(has).join(' · '))] : []),
+          ...([e.location, e.employerNote, officialLine(e)].some(has) ? [meta([e.location, e.employerNote, officialLine(e)].filter(has).join(' · '))] : []),
           ...(has(e.scope) ? [meta(e.scope)] : []),
           ...bullets(e.bullets),
           ...(i < items.length - 1 ? [gap()] : []),
