@@ -9,3 +9,4 @@
 | Run locally / 로컬 실행 | `npm install && npm run dev` (`npm run build` typechecks first) | `npm install && npm run dev` (`npm run build`는 타입 검사 후 빌드) |
 | Deploy / 배포 | `npm run deploy` (Cloudflare Worker with static assets from `dist/`); behind a proxy that blocks asset uploads, use `npm run deploy:embed` | `npm run deploy` (`dist/` 정적 자산을 쓰는 Cloudflare Worker). 프록시 때문에 자산 업로드가 막히면 `npm run deploy:embed` |
 | Content / 콘텐츠 | `src/content/` (countries, roles, prompts, guides, rules); templates in `src/templates/` | `src/content/` (국가, 직무, 프롬프트, 가이드, 규칙), 템플릿은 `src/templates/` |
+| License / 라이선스 | MIT (see `LICENSE`); fonts under SIL OFL 1.1 | MIT (`LICENSE` 참고), 폰트는 SIL OFL 1.1 |
