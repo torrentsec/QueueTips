@@ -7,3 +7,13 @@
 - CLOUDFLARE_API_TOKEN/ACCOUNT_ID were not set as env vars in this container; Cloudflare auth went through the environment's proxy-injected credential instead (account auto-detected, only one account).
 - Git author set to "torrentsec <torrentsec@users.noreply.github.com>" (no email was specified).
 - `npm run build` runs `tsc --noEmit` first so type errors fail the build.
+- Role prompts: every shared prompt template gets a role context block (role, UK titles, keywords, verbs, metrics, an example) injected, plus 2 role-only prompts per role; no hand-written copy of all 11 prompts per role.
+- The builder starts on a "Role" step; picking a role (builder or landing) jumps to the Layout gallery. Unknown/missing roleId falls back to "other".
+- "Selected impact" box (Consultant) is filled automatically with the first 4 bullets that contain a number; there is no separate field.
+- Graduate template has no separate projects field: projects go in Experience, which it titles "Experience & projects" and places after Education.
+- Sidebar keeps name and contact in the single-line header (UK rule) and puts skills, languages and certifications in the sidebar.
+- Sidebar uses floats, not CSS grid, because Chromium paginated the grid badly in print.
+- Page count is a pagination simulation of the rendered preview (unbreakable entries, headings kept with the next block); it matched Chromium's PDF page count for all 16 test renders.
+- Fonts: Inter, Source Serif 4, IBM Plex Mono (OFL, Latin subset woff2) self-hosted under /fonts; Word export maps them to Calibri/Cambria/Georgia/Garamond/Arial.
+- Word export: Editorial stays single-column in Word (only Sidebar uses the borderless 2-column table). Hangul-only names give "CV.docx" (no romanisation library).
+- Backup restore adds the backed-up CVs as new versions with new ids; it never overwrites existing ones.
