@@ -8,6 +8,7 @@ import {
   AlignmentType, BorderStyle, Document, ExternalHyperlink, HeadingLevel, LevelFormat, Packer, Paragraph,
   Table, TableCell, TableRow, TabStopType, TextRun, WidthType, convertMillimetersToTwip,
 } from 'docx';
+import { nameStem } from '../lib/filename';
 import type { CVContent, CountryProfile, CoverLetter, LayoutChoice, RoleProfile, SectionKey, TemplateDef } from '../types';
 import { ACCENTS } from '../templates/accents';
 import { refereePlan, workRightsLabel } from '../templates/render';
@@ -26,10 +27,8 @@ const href = (s: string): string => (/^https?:\/\//i.test(s) ? s : `https://${s.
 
 /** ASCII file name from the CV name; Hangul-only names fall back to CV.docx. */
 export function docxFileName(fullName: string): string {
-  const parts = fullName.normalize('NFKD').replace(/[̀-ͯ]/g, '').split(/\s+/)
-    .map((p) => p.replace(/[^A-Za-z]/g, '')).filter(Boolean)
-    .map((p) => p[0].toUpperCase() + p.slice(1).toLowerCase());
-  return parts.length ? `${parts.join('-')}-CV.docx` : 'CV.docx';
+  const stem = nameStem(fullName);
+  return stem ? `${stem}-CV.docx` : 'CV.docx';
 }
 
 /** Shared Word styles, numbering and A4 page setup for a template (CV and cover letter use the same). */

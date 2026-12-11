@@ -106,7 +106,7 @@ export const UI = {
   useCompact: b('Switch to Compact', 'Compact로 바꾸기'),
   // export & backup
   downloadWord: b('Download Word (.docx)', 'Word 다운로드 (.docx)'),
-  wordTwoCol: b('This layout uses a two-column table in Word. A single-column template (e.g. Modern) is easier to edit.', '이 레이아웃은 Word에서 2열 표를 사용합니다. 단일 열 템플릿(예: Modern)이 편집하기 더 쉽습니다.'),
+  wordTwoCol: b('This layout uses a two-column table in Word, which some applicant tracking systems (ATS) read sidebar-first. For online applications, a single-column template such as Modern is safer and easier to edit.', '이 레이아웃은 Word에서 2열 표를 사용하며, 일부 지원자 추적 시스템(ATS)은 사이드바부터 읽습니다. 온라인 지원에는 Modern 같은 단일 열 템플릿이 더 안전하고 편집도 쉽습니다.'),
   wordGo: b('Download anyway', '그대로 다운로드'), cancel: b('Cancel', '취소'),
   wordFail: b('Could not create the Word file.', 'Word 파일을 만들지 못했습니다.'),
   backup: b('Backup (.json)', '백업 (.json)'), restore: b('Restore from backup', '백업에서 복원'),

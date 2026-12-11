@@ -1,3 +1,4 @@
+import { printAs } from '../lib/filename';
 import { UI } from '../content/ui';
 import { coverPrompts } from '../content/toolkit';
 import { esc, t } from '../lib/i18n';
@@ -58,7 +59,7 @@ export function renderCoverPage(el: HTMLElement): void {
     sheet.innerHTML = preview(cv, cover);
     refresh();
   });
-  el.querySelector('#print')!.addEventListener('click', () => { store.save(cv, true); window.print(); });
+  el.querySelector('#print')!.addEventListener('click', () => { store.save(cv, true); printAs(cv.profile.fullName, 'Cover-Letter'); });
   el.querySelector('#word')!.addEventListener('click', async () => {
     store.save(cv, true);
     try { const m = await import('../export/docx'); await m.downloadCoverDocx(cv, cover, templateOf(cv), layoutOf(cv), countryOf(cv)); }

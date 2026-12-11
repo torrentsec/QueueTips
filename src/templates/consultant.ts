@@ -18,7 +18,6 @@ export const consultant: TemplateDef = {
   ],
   cssFile: 'consultant.css',
   features: { impactBox: true },
-  headings: { experience: 'Experience & engagements' },
   docx: {
     fonts: [{ heading: 'Georgia', body: 'Calibri' }, { heading: 'Calibri', body: 'Calibri' }],
     sizes: { name: 21, h1: 10.5, h2: 10.5, body: 10.5 },

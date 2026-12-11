@@ -18,7 +18,7 @@ export const tech: TemplateDef = {
   ],
   cssFile: 'tech.css',
   features: { skillsBand: true },
-  headings: { skills: 'Tech stack' },
+  headings: { skills: 'Technical skills' },
   docx: {
     fonts: [{ heading: 'Calibri', body: 'Calibri' }, { heading: 'Arial', body: 'Calibri' }],
     sizes: { name: 21, h1: 10.5, h2: 10.5, body: 10.5 },

@@ -44,9 +44,10 @@
 .cv-impact { margin-top: var(--gap); padding: 2.5mm 3.5mm; border: .75pt solid var(--accent); break-inside: avoid; }
 .cv-impact h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: .07em; margin: 0 0 1mm; color: var(--accent); }
 /* Floats (not grid) so Chromium fragments the two columns cleanly across printed pages */
-.cv-cols { display: flow-root; }
-.cv-side { float: left; width: 52mm; box-sizing: border-box; }
-.cv-main { margin-left: 59mm; }
+.cv-cols { display: grid; grid-template-columns: 52mm 1fr; column-gap: 7mm; align-items: start; }
+/* placed by column, not by order: paint (and PDF text) order stays main → side */
+.cv-side { grid-column: 1; grid-row: 1; box-sizing: border-box; }
+.cv-main { grid-column: 2; grid-row: 1; min-width: 0; }
 .cv-side .cv-sec:first-child, .cv-main .cv-sec:first-child { margin-top: 0; }
 a.cv-link { color: inherit; text-decoration: none; }
 

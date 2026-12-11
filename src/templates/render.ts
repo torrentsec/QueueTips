@@ -109,7 +109,8 @@ export function renderCV(cv: CVContent, role: RoleProfile, tpl: TemplateDef, lay
       has(x.certifications) ? `<section class="cv-sec"><h2>Certifications</h2>${para(x.certifications)}</section>` : '',
     ].join('');
     const mainCol = [body.profile, ...order.filter((k) => k !== 'skills').map((k) => body[k])].join('');
-    main = `<div class="cv-cols"><aside class="cv-side">${side}</aside><div class="cv-main">${mainCol}${referees}</div></div>`;
+    // Main column first in the markup so a PDF (and any ATS reading it) gets name, profile and experience before the sidebar.
+    main = `<div class="cv-cols"><div class="cv-main">${mainCol}${referees}</div><aside class="cv-side">${side}</aside></div>`;
   } else {
     main = band + body.profile + impact + order.map((k) => body[k]).join('') + referees;
   }

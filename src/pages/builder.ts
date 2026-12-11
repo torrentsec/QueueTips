@@ -11,6 +11,7 @@ import { TITLE_UI, gradesFor, suggestTitles } from '../content/toolkit';
 import { ENGLISH_NATIVE_UI, NATIVE_UI, REQUIRED_TESTS, isCurrent, languagesLine } from '../content/native';
 import { applyLintAction, isLintPath, lintBody, lintPanel } from './lintpanel';
 import { L } from '../lib/i18n';
+import { printAs } from '../lib/filename';
 
 type Step = 'country' | 'role' | SectionKey | 'layout';
 let step: Step = 'country';
@@ -482,7 +483,7 @@ export function renderBuilder(el: HTMLElement): void {
     store.save(cv, true);
     if (templateOf(cv).docx.twoColumn) { dlg.returnValue = ''; dlg.showModal(); } else void exportWord(cv);
   });
-  el.querySelector('#print')!.addEventListener('click', () => { store.save(cv, true); window.print(); });
+  el.querySelector('#print')!.addEventListener('click', () => { store.save(cv, true); printAs(cv.profile.fullName, 'CV'); });
   if (pendingFocus) {
     const f = el.querySelector<HTMLElement>(pendingFocus) ?? el.querySelector<HTMLElement>('.form input, .form textarea, .form select, .form button');
     pendingFocus = null;

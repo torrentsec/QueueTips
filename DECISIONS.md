@@ -54,3 +54,7 @@
 - Register: "hardworking", "challenging role" and "self-starter" added to every country's avoid list.
 - Languages: an IELTS score is shown with its CEFR level (official band alignment), since UK employers and visas read CEFR.
 - Builder: the preview shows a live word count next to the page estimate.
+- ATS: exports were tested by extracting text from the PDF and Word file of every template (pdftotext, document.xml): all text present, fonts embedded with Unicode maps, no text boxes, images or header/footer text.
+- ATS: the sidebar template puts the main column first in the markup (CSS grid places it visually), so PDF text reads name, profile, experience, then sidebar.
+- ATS: section headings use standard names ("Technical skills", "Experience"); letter-spacing on headings stays ≤ .1em so text extraction does not split them into letters.
+- Exports are named after the candidate ("Name-CV.pdf/.docx"), since the file name is what recruiters and ATS store.
