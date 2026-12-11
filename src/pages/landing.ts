@@ -13,7 +13,7 @@
  */
 
 import { LANDING } from '../content/landing';
-import { EXAMPLE_COUNT } from '../content/exemplars';
+import { EXAMPLE_COUNT, EXAMPLE_ROLE_COUNT } from '../content/exemplars';
 import { UI } from '../content/ui';
 import { esc } from '../core/html';
 import { t } from '../services/i18n';
@@ -42,7 +42,7 @@ export function renderLanding(el: HTMLElement): void {
           <a class="btn btn-primary btn-lg" href="#/builder">${t(UI.start)}</a>
           <a class="btn btn-lg" href="#/import">${t(UI.importLink)}</a>
         </div>
-        <p class="small"><a href="#/examples">${t(UI.ex.link).replace('{n}', String(EXAMPLE_COUNT))} →</a></p>
+        <p class="small"><a href="#/examples">${t(UI.ex.link).replace('{n}', String(EXAMPLE_COUNT)).replace('{r}', String(EXAMPLE_ROLE_COUNT))} →</a></p>
       </div>
       <div class="hero-art" aria-hidden="true"><div class="sheet">${renderFor(cv, { sampleIfSparse: true })}</div></div>
     </section>

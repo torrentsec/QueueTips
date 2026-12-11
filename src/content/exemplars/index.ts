@@ -33,5 +33,8 @@ export const EXEMPLARS: Record<string, RoleExemplars> = Object.fromEntries(Objec
 /** The levels a role has example CVs for, in order from graduate to senior. */
 export const levelsFor = (examples: RoleExemplars): ExemplarLevel[] => EXEMPLAR_LEVELS.filter((level) => examples[level]);
 
+/** How many roles have example CVs (shown in the home page link). */
+export const EXAMPLE_ROLE_COUNT = Object.keys(EXEMPLARS).length;
+
 /** How many example CVs there are in total (shown on the Examples page and the home page link). */
 export const EXAMPLE_COUNT = Object.values(EXEMPLARS).reduce((n, examples) => n + levelsFor(examples).length, 0);

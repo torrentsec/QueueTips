@@ -7,10 +7,19 @@
  * are unit-tested in Node (test/core.test.ts).
  */
 
-/** Split a hash into the page name and its argument: "#/rewrite/0.2" → { page: 'rewrite', arg: '0.2' }. No hash is the home page (''). */
+/**
+ * Split a hash into the page name and its argument: "#/rewrite/0.2" → { page: 'rewrite', arg: '0.2' }.
+ * No hash is the home page (''). A badly encoded argument ("%E0%A4%A", from a mistyped or cut-off
+ * link) is kept as typed instead of throwing, so the router still draws a page.
+ */
 export function parseHash(hash: string): { page: string; arg?: string } {
   const [page = '', arg] = hash.replace(/^#\/?/, '').split('/');
-  return { page, arg: arg ? decodeURIComponent(arg) : undefined };
+  if (!arg) return { page };
+  try {
+    return { page, arg: decodeURIComponent(arg) };
+  } catch {
+    return { page, arg };
+  }
 }
 
 /**

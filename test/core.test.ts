@@ -16,7 +16,9 @@ import { getCountry } from '../src/content/countries';
 import { getStandards } from '../src/content/standards';
 import { getRole } from '../src/content/roles';
 import { EXEMPLARS } from '../src/content/exemplars';
-import { EXAMPLE_COUNT, levelsFor } from '../src/content/exemplars';
+import { EXAMPLE_COUNT, EXAMPLE_ROLE_COUNT, levelsFor } from '../src/content/exemplars';
+import { UI } from '../src/content/ui';
+import { EXEMPLAR_LEVELS } from '../src/types';
 import { BackupError, parseBackup, serialiseBackup } from '../src/core/backup';
 import { setAtPath } from '../src/core/cvPath';
 import { refereePlan } from '../src/core/cvContext';
@@ -174,9 +176,10 @@ const ok = (cond: boolean, label: string): void => { if (!cond) { fail++; consol
 
 /* ---- example counts ---- */
 {
-  const counted = Object.values(EXEMPLARS).reduce((n, examples) => n + levelsFor(examples).length, 0);
-  ok(EXAMPLE_COUNT === counted && EXAMPLE_COUNT > 0, `EXAMPLE_COUNT matches the levels present (${EXAMPLE_COUNT})`);
-  ok(!levelsFor(Object.values(EXEMPLARS)[0]).includes('executive' as never), 'there are no executive examples');
+  // Every role has an example at every level, so the count is roles × levels (11 × 4 = 44).
+  ok(Object.values(EXEMPLARS).every((examples) => levelsFor(examples).length === EXEMPLAR_LEVELS.length), 'every role has every level');
+  ok(EXAMPLE_COUNT === EXAMPLE_ROLE_COUNT * EXEMPLAR_LEVELS.length && EXAMPLE_COUNT === 44, `EXAMPLE_COUNT is roles × levels (${EXAMPLE_COUNT})`);
+  ok(['en', 'ko'].every((lang) => UI.ex.link[lang as 'en' | 'ko'].includes('{n}') && UI.ex.link[lang as 'en' | 'ko'].includes('{r}')), 'the home link fills in both counts');
 }
 
 /* ---- hash routing ---- */
@@ -184,6 +187,7 @@ const ok = (cond: boolean, label: string): void => { if (!cond) { fail++; consol
   ok(parseHash('').page === '' && parseHash('#/').page === '', 'no hash and #/ are the home page');
   const p = parseHash('#/examples/data%20analyst');
   ok(p.page === 'examples' && p.arg === 'data analyst', 'parseHash decodes the argument');
+  ok(parseHash('#/examples/%E0%A4%A').arg === '%E0%A4%A', 'a badly encoded argument is kept as typed, not thrown');
   ok(pageChanged('', '#/'), 'no hash to #/ counts as a change (focus moves to the heading)');
   ok(!pageChanged('', '#'), "'' and # are both no hash");
   ok(!pageChanged('#/examples/a', '#/examples/b'), 'same page with a different argument is not a page change');

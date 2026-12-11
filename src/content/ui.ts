@@ -236,7 +236,7 @@ export const UI = {
     ],
     honest: b('All people and figures are fictional.', '인물과 수치는 모두 가상입니다.'),
     country: b('Shown with {c} spelling and conventions', '{c} 철자와 관례로 표시'),
-    link: b('See {n} example CVs: 11 roles, from graduate to senior', '예시 CV {n}개 보기: 11개 직무, 신입부터 시니어까지'),
+    link: b('See {n} example CVs: {r} roles, from graduate to senior', '예시 CV {n}개 보기: {r}개 직무, 신입부터 시니어까지'),
     start: b('Start my CV for {role}', '{role} CV 시작하기'), phrases: b('See the phrase bank', '표현 모음 보기'),
   },
   rw: {
