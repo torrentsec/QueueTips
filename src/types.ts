@@ -14,6 +14,10 @@ export interface Experience {
   managedPeople?: boolean;
   /** One-line scope note under the title: team size, budget, remit */
   scope?: string;
+  /** The employer's official English title, kept for reference checks when the market title differs */
+  officialTitle?: string;
+  /** True when this is the current role (present tense) */
+  current?: boolean;
 }
 export interface Education {
   id: string; qualification: string; institution: string; location: string;
@@ -222,9 +226,55 @@ export interface CountryProfile {
 /* ---------- Extra CV data ---------- */
 export interface Referee { id: string; name: string; title: string; organisation: string; email: string; phone: string; relationship: string }
 export interface Referees { enabled?: boolean; list: Referee[] }
-export type EnglishTest = '' | 'TOEIC' | 'IELTS' | 'OPIc' | 'TOEFL';
-export interface EnglishLevel { test: EnglishTest; score: string; tasks: string[] }
+export type EnglishTest = '' | 'TOEIC' | 'IELTS' | 'OPIc' | 'TOEFL' | 'PTE Academic' | 'Cambridge C1/C2';
+export interface EnglishLevel {
+  test: EnglishTest; score: string; tasks: string[];
+  /** Native-standard: a test is shown only when the job or visa requires it */
+  required?: boolean;
+  /** e.g. 'Academic, 2025' */
+  detail?: string;
+}
 export interface CoverLetter {
   recipientName: string; company: string; jobTitle: string; ad: string;
   opening: string; body: string; closing: string;
 }
+
+/* ---------- Native standards (per country, each rule sourced) ---------- */
+/** Every implemented native-standard check/lint has an id here; a rule is active for a country only if its standards file lists it with a source. */
+export type StandardRuleId =
+  | 'title-market' | 'no-english-skill' | 'test-only-if-required' | 'local-certs' | 'gpa-context' | 'military'
+  | 'interests' | 'currency' | 'employer-context' | 'name-contact'
+  | 'konglish' | 'articles' | 'tense' | 'spelling' | 'date-format' | 'bullet-punctuation'
+  | 'register' | 'superlatives' | 'strong-verbs' | 'quantify' | 'over-claiming';
+export interface SourceRef { publisher: string; title: string; url: string; lastChecked: string; verified: boolean }
+export interface StandardRule { id: StandardRuleId; rule: Bi; source: SourceRef }
+export type CurrencyCode = 'GBP' | 'USD' | 'CAD' | 'AUD' | 'NZD';
+export interface CountryStandards {
+  country: CountryId;
+  /** Approximate KRW per 1 unit of local currency, for "c." conversions */
+  currency: { code: CurrencyCode; symbol: string; krwPerUnit: number };
+  /** Register guidance for this market */
+  register: { summary: Bi; /** words/phrases that read as off-register here (lower-case) */ avoid: string[] };
+  rules: StandardRule[];
+}
+
+/* ---------- Lint ---------- */
+export type LintField = 'bullet' | 'profile' | 'title' | 'text';
+export interface LintContext {
+  country: CountryProfile; standards: CountryStandards;
+  field: LintField;
+  /** for bullets: is this the current role? */
+  current?: boolean;
+  /** other bullets in the same role (tense/punctuation consistency) */
+  siblings?: string[];
+}
+export interface LintIssue {
+  rule: StandardRuleId;
+  start: number; end: number;
+  message: Bi;
+  /** Replacement for text[start, end); the first is the preferred native rewrite */
+  rewrites: string[];
+}
+
+/** Two complete exemplar CVs per role (UK English) */
+export interface RoleExemplars { mid: CVContent; senior: CVContent }
