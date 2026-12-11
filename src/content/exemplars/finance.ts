@@ -4,14 +4,14 @@ export const financeExemplars: RoleExemplars = {
   mid: {
     profile: {
       fullName: 'Ye-jin (Grace) Han',
-      headline: 'Credit Analyst, CFA Level II Candidate',
+      headline: 'Senior Credit Analyst | CFA Level II Candidate',
       email: 'yejin.han@example.com',
       phone: '+44 7700 900 128',
       location: 'London, UK',
       linkedin: 'linkedin.com/in/yejinhan-credit',
-      rightToWork: 'Full right to work in the UK (Graduate visa until 2027)',
+      rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
-        'Credit analyst with five years in Korean corporate banking, covering manufacturing and shipping borrowers. Managed a c. £250m loan portfolio and cut provisioning variance by 12% through improved forecasting. Skilled in financial modelling, covenant monitoring and credit committee papers. CFA Level II candidate. Seeking a Credit Analyst role at a UK bank.',
+        'Senior credit analyst with nearly nine years in audit and Korean corporate banking, covering manufacturing and shipping borrowers. Cut provisioning variance by 12% across a c. £250m loan portfolio through improved forecasting. Skilled in financial modelling, covenant monitoring and credit committee papers. CFA Level II candidate. Seeking a senior credit analyst role at a UK bank.',
     },
     experience: [
       {
@@ -20,10 +20,10 @@ export const financeExemplars: RoleExemplars = {
         start: 'Jan 2022', end: 'Present', current: true,
         scope: 'Covers 38 corporate borrowers with c. £250m of exposure',
         bullets: [
-          'Analyse a c. £250m loan portfolio, cutting provisioning variance by 12% through a revised cash flow forecasting method',
-          'Write credit committee papers for 15 new facilities a year, with a total approved value of c. £90m',
-          'Build three-statement models and downside cases for shipping and steel borrowers, flagging two early covenant risks',
-          'Monitor covenants quarterly across 38 borrowers, and recommend watch-list moves that avoided c. £4m of expected loss',
+          'Analysed a c. £250m loan portfolio, cutting provisioning variance by 12% through a revised cash flow forecasting method',
+          'Wrote credit committee papers for 15 new facilities a year, with a total approved value of c. £90m',
+          'Built three-statement models and downside cases for shipping and steel borrowers, flagging two early covenant risks',
+          'Monitored covenants quarterly across 38 borrowers, and recommended watch-list moves that avoided c. £4m of expected loss',
           'Train 3 new analysts on the internal rating model and IFRS 9 staging',
         ],
       },
@@ -39,7 +39,7 @@ export const financeExemplars: RoleExemplars = {
       },
       {
         id: 'x3', title: 'Audit Associate', officialTitle: 'Staff', employer: 'Samil Accounting Partners',
-        employerNote: 'Seoul accounting firm of c. 400 staff auditing listed and mid-sized companies', location: 'Seoul, South Korea',
+        employerNote: 'Seoul member firm of an international accounting network, auditing listed Korean companies', location: 'Seoul, South Korea',
         start: 'Jan 2018', end: 'Feb 2020',
         bullets: [
           'Audited 12 mid-sized clients, testing revenue and receivables with sample sizes of up to 200 items',
@@ -48,7 +48,7 @@ export const financeExemplars: RoleExemplars = {
       },
     ],
     education: [
-      { id: 'e1', qualification: 'BA Business Administration', institution: 'Sungkyunkwan University', location: 'Seoul, South Korea', start: 'Mar 2013', end: 'Feb 2018', details: 'GPA 4.1/4.5 (top 10% of cohort); includes 21 months of national service' },
+      { id: 'e1', qualification: 'BA Business Administration', institution: 'Sungkyunkwan University', location: 'Seoul, South Korea', start: 'Mar 2013', end: 'Feb 2018', details: 'GPA 4.1/4.5 (top 10% of cohort)' },
     ],
     skills: ['Financial modelling', 'Credit analysis', 'Covenant monitoring', 'IFRS 9 expected credit loss', 'Cash flow forecasting', 'Excel (advanced) and VBA', 'Bloomberg', 'SQL', 'Credit committee papers'],
     extras: {
@@ -68,27 +68,25 @@ export const financeExemplars: RoleExemplars = {
       linkedin: 'linkedin.com/in/taeyang-yoon-finance',
       rightToWork: 'Settled status in the UK (indefinite leave to remain)',
       summary:
-        'Finance professional with twelve years in corporate finance and FP&A for a Korean industrial group and a Big Four firm. Led the planning process for a c. £3bn business unit and a team of 8 analysts. Delivered c. £22m of cost savings through forecasting discipline and capital allocation reviews. ACCA member. Seeking a Finance Business Partner or FP&A Manager role in the UK.',
+        'Finance professional with nearly seventeen years in corporate finance and FP&A for a Korean industrial group and a Big Four firm. Led the planning process for a c. £3bn business unit and a team of 8 analysts. Delivered c. £22m of cost savings through forecasting discipline and capital allocation reviews. ACCA member. Seeking a Finance Business Partner or FP&A Manager role in the UK.',
     },
     experience: [
       {
         id: 'x1', title: 'Head of FP&A', officialTitle: 'General Manager', employer: 'Daeyang Industries',
         employerNote: 'Listed Korean industrial group with c. £3bn of revenue in steel, chemicals and logistics', location: 'Seoul, South Korea',
         start: 'Jan 2020', end: 'Present', current: true, managedPeople: true,
-        scope: 'Leads a team of 8; owns planning for a c. £3bn business unit',
         bullets: [
-          'Lead the annual budget and quarterly forecast for a c. £3bn business unit, improving forecast accuracy from 91% to 97%',
+          'Led the annual budget and quarterly forecast for a c. £3bn business unit, improving forecast accuracy from 91% to 97%',
           'Manage a team of 8 analysts across planning, reporting and investment appraisal',
           'Challenge capital expenditure requests worth c. £180m a year, rejecting or deferring c. £25m that failed return thresholds',
-          'Deliver a cost programme identifying c. £22m of annual savings across logistics and procurement',
-          'Present monthly performance to the board and lenders, and cut month-end reporting from 9 working days to 6',
+          'Delivered a cost programme identifying c. £22m of annual savings across logistics and procurement',
+          'Presented monthly performance to the board and lenders, and cut month-end reporting from 9 working days to 6',
         ],
       },
       {
         id: 'x2', title: 'Finance Business Partner', officialTitle: 'Deputy General Manager', employer: 'Daeyang Industries',
         employerNote: 'Listed Korean industrial group with c. £3bn of revenue in steel, chemicals and logistics', location: 'Seoul, South Korea',
         start: 'Mar 2015', end: 'Dec 2019', managedPeople: true,
-        scope: 'Partnered with the chemicals division; team of 4',
         bullets: [
           'Partnered with the chemicals division head, tracking c. £600m of revenue and reporting margin variance each month',
           'Built the financial case for a c. £70m plant expansion, adopted by the board with a projected return of 14%',

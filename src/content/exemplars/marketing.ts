@@ -9,21 +9,20 @@ export const marketingExemplars: RoleExemplars = {
       phone: '+44 7700 900 581',
       location: 'London, UK',
       linkedin: 'linkedin.com/in/hyejinyoon-marketing',
-      rightToWork: 'Full right to work in the UK (Graduate visa until 2027)',
-      summary: 'Digital Marketing Manager with five years in Korean beauty and e-commerce, managing paid media budgets of up to c. £1.1m a year across search, social and CRM. Improved ROAS from 3.1 to 4.6 while reducing cost per acquisition by 24%. Strong in analytics and testing. Seeking a Digital Marketing Manager role in a UK consumer brand or e-commerce business.',
+      rightToWork: 'Full right to work in the UK (no sponsorship required)',
+      summary: 'Digital Marketing Manager with nearly eight years in Korean beauty and e-commerce, managing paid media budgets of up to c. £1.1m a year across search, social and CRM. Improved ROAS from 3.1 to 4.6 while reducing cost per acquisition by 24%. Strong in analytics and testing. Seeking a Digital Marketing Manager role in a UK consumer brand or e-commerce business.',
     },
     experience: [
       {
         id: 'x1', title: 'Digital Marketing Manager', officialTitle: 'Assistant Manager, Digital Marketing', employer: 'Amorepacific',
         employerNote: 'Leading Korean beauty group with brands sold in over 100 countries', location: 'Seoul, South Korea',
         start: 'Mar 2022', end: 'Present', current: true,
-        scope: 'Manages c. £1.1m annual paid media budget; works with 2 agencies and a team of 3',
         bullets: [
-          'Manage c. £1.1m of annual paid media across Google, Meta and Naver, improving ROAS from 3.1 to 4.6',
-          'Reduce cost per acquisition by 24% through audience restructuring and weekly creative testing',
+          'Managed c. £1.1m of annual paid media across Google, Meta and Naver, improving ROAS from 3.1 to 4.6',
+          'Reduced cost per acquisition by 24% through audience restructuring and weekly creative testing',
           'Lead a team of 3 and 2 external agencies, setting monthly targets and reporting results to the Head of Marketing',
-          'Launch a CRM programme in Braze that lifts repeat purchase rate by 15% across 400,000 members',
-          'Build a GA4 and Looker Studio dashboard now used by 6 brand teams for weekly performance reviews',
+          'Launched a CRM programme in Braze that lifted the repeat purchase rate by 15% across 400,000 members',
+          'Built a GA4 and Looker Studio dashboard now used by 6 brand teams for weekly performance reviews',
         ],
       },
       {
@@ -67,14 +66,13 @@ export const marketingExemplars: RoleExemplars = {
       location: 'Manchester, UK',
       linkedin: 'linkedin.com/in/donghyunshin-growth',
       rightToWork: 'Settled status',
-      summary: 'Marketing leader with thirteen years in Korean e-commerce and consumer technology, most recently managing a team of 9 and a c. £6m annual marketing budget. Grew new customer acquisition by 70% over three years while holding CAC flat. Combines performance marketing, CRM and brand experience. Seeking a senior growth or marketing leadership role in a UK consumer business.',
+      summary: 'Marketing leader with nearly fifteen years in Korean e-commerce and consumer technology, most recently managing a team of 9 and a c. £6m annual marketing budget. Grew new customer acquisition by 70% over three years while holding CAC flat. Combines performance marketing, CRM and brand experience. Seeking a senior growth or marketing leadership role in a UK consumer business.',
     },
     experience: [
       {
         id: 'x1', title: 'Head of Growth Marketing', officialTitle: 'General Manager, Growth Marketing', employer: 'Kurly',
         employerNote: 'Premium online grocery service with over 10m registered customers', location: 'Seoul, South Korea',
         start: 'Feb 2020', end: 'Present', current: true,
-        scope: 'Leads a team of 9; c. £6m annual budget across acquisition, CRM and brand',
         bullets: [
           'Lead a team of 9 across performance, CRM and content, with a c. £6m annual marketing budget',
           'Grew new customer acquisition by 70% in three years while holding CAC flat at c. £14',
@@ -87,7 +85,6 @@ export const marketingExemplars: RoleExemplars = {
         id: 'x2', title: 'Marketing Manager', officialTitle: 'Manager', employer: 'Coupang',
         employerNote: 'Major Korean e-commerce platform listed on the NYSE', location: 'Seoul, South Korea',
         start: 'Mar 2016', end: 'Jan 2020',
-        scope: 'Team of 4; c. £3m annual performance budget',
         bullets: [
           'Managed a team of 4 and a c. £3m performance marketing budget across search, display and affiliates',
           'Launched a referral programme that brought in 120,000 customers at a CAC 35% below paid channels',

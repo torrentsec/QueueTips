@@ -10,9 +10,9 @@ export const dataExemplars: RoleExemplars = {
       location: 'London, UK',
       linkedin: 'linkedin.com/in/haeunjung-data',
       github: 'github.com/haeunjung',
-      rightToWork: 'Full right to work in the UK (Graduate visa until 2027)',
+      rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
-        'Data analyst with five years in e-commerce and mobile apps, turning customer data into decisions for product and marketing teams. Built a churn model (AUC 0.86) that cut attrition by 12%, worth c. £450k a year, and ran more than 60 A/B tests. Skilled in SQL, Python and dashboarding. Seeking an analytics role in a London product or retail business.',
+        'Data analyst with nearly nine years in e-commerce and mobile apps, turning customer data into decisions for product and marketing teams. Built a churn model (AUC 0.86) that cut attrition by 12%, worth c. £450k a year, and runs 60+ A/B tests a year. Skilled in SQL, Python and dashboarding. Seeking an analytics role in a UK product or retail business.',
     },
     experience: [
       {
@@ -21,11 +21,11 @@ export const dataExemplars: RoleExemplars = {
         location: 'Seongnam, South Korea', start: 'Apr 2022', end: 'Present', current: true,
         scope: 'Embedded in a commerce team of 25; supports product and marketing',
         bullets: [
-          'Build a churn prediction model in Python (AUC 0.86) that cut customer attrition by 12%, worth c. £450k a year',
-          'Design and analyse 60 A/B tests a year, advising on launches that lifted gift-order revenue by 7%',
-          'Create 15 Tableau dashboards on 40 million rows, replacing weekly manual reports and saving 20 hours a week',
-          'Define a customer lifetime value metric in dbt, now adopted by 3 teams for budget planning',
-          'Present monthly findings to a director-level audience and agree actions with product owners',
+          'Built a churn prediction model in Python (AUC 0.86) that cut customer attrition by 12%, worth c. £450k a year',
+          'Designed and analysed 60 A/B tests a year, advising on launches that lifted gift-order revenue by 7%',
+          'Created 15 Tableau dashboards on 40 million rows, replacing weekly manual reports and saving 20 hours a week',
+          'Defined a customer lifetime value metric in dbt, now adopted by 3 teams for budget planning',
+          'Present monthly findings to a director-level audience and agree next steps with product owners',
         ],
       },
       {
@@ -75,20 +75,19 @@ export const dataExemplars: RoleExemplars = {
       github: 'github.com/taeyanghan',
       rightToWork: 'Settled status',
       summary:
-        'Senior data scientist with 12 years across telecoms, retail and e-commerce, the last four leading a team of 7. Delivered a demand forecasting system that reduced stock waste by c. £2.1m a year and a personalisation model that lifted click-through by 14%. Experienced in taking models into production and advising executives. Seeking a lead data science role in the UK.',
+        'Senior data scientist with nearly sixteen years across telecoms, retail and e-commerce, the last four leading a team of 7. Delivered a demand forecasting system that reduced stock waste by c. £2.1m a year and a personalisation model that lifted click-through by 14%. Experienced in taking models into production and advising executives. Seeking a lead data science role in the UK.',
     },
     experience: [
       {
         id: 'x1', title: 'Lead Data Scientist', officialTitle: 'Deputy General Manager', employer: 'Coupang',
         employerNote: 'Leading South Korean e-commerce company, listed on the NYSE, with over 14 million active customers',
         location: 'Seoul, South Korea', start: 'Mar 2020', end: 'Present', current: true, managedPeople: true,
-        scope: 'Leads 7 data scientists and analysts; owns supply chain forecasting',
         bullets: [
           'Lead a team of 7 data scientists building demand forecasting for 1.5 million products',
-          'Deliver a gradient-boosted forecasting system that reduces stock waste by c. £2.1m a year',
-          'Deploy 9 models to production on Airflow and Vertex AI, with monitoring for drift and accuracy',
+          'Delivered a gradient-boosted forecasting system that reduced stock waste by c. £2.1m a year',
+          'Deployed 9 models to production on Airflow and Vertex AI, with monitoring for drift and accuracy',
           'Present quarterly forecasts and risks to the COO and agree inventory targets with 5 category heads',
-          'Mentor 4 analysts, and 2 have moved into data scientist roles',
+          'Mentored 4 analysts, and 2 have moved into data scientist roles',
         ],
       },
       {
@@ -120,7 +119,7 @@ export const dataExemplars: RoleExemplars = {
       },
       {
         id: 'e2', qualification: 'BSc Statistics', institution: 'Korea University', location: 'Seoul, South Korea',
-        start: 'Mar 2003', end: 'Feb 2009', details: 'GPA 4.2/4.5 (military service Mar 2005 to Dec 2006)',
+        start: 'Mar 2003', end: 'Feb 2009', details: 'GPA 4.2/4.5 (including mandatory military service, Mar 2005 – Dec 2006)',
       },
     ],
     skills: ['Python (scikit-learn, XGBoost, PyTorch)', 'SQL and BigQuery', 'Demand and time-series forecasting', 'Machine learning in production (MLOps)', 'Apache Spark', 'Airflow', 'Experimentation and causal inference', 'Team leadership', 'Stakeholder communication to executives', 'Tableau'],

@@ -9,9 +9,9 @@ export const projectOpsExemplars: RoleExemplars = {
       phone: '+44 7700 900214',
       location: 'London, UK',
       linkedin: 'linkedin.com/in/jihoonpark-pm',
-      rightToWork: 'Full right to work in the UK (Graduate visa until 2027)',
+      rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
-        'Project manager with six years delivering plant upgrade and equipment installation projects of up to £3m for a Korean engineering group. Led cross-functional teams of up to 12 and brought 14 of 17 projects in on time and within budget. PRINCE2 Practitioner and MSc graduate, seeking a project or delivery manager role in the UK.',
+        'Project manager with nearly nine years delivering plant upgrade and equipment installation projects of up to £3m for a Korean engineering group. Led cross-functional teams of up to 12 and brought 14 of 17 projects in on time and on budget. PRINCE2 Practitioner and MSc graduate, seeking a project or delivery manager role in the UK.',
     },
     experience: [
       {
@@ -112,7 +112,7 @@ export const projectOpsExemplars: RoleExemplars = {
       linkedin: 'linkedin.com/in/seoyeonlee-programmes',
       rightToWork: 'Full right to work in the UK (Settled status)',
       summary:
-        'Programme manager with 13 years in manufacturing and infrastructure delivery, most recently running a portfolio of 9 projects worth c. £14m for a Korean industrial group. Leads PMO teams of up to 8 and has delivered 90% of projects on time and within budget. APM Registered Project Professional and MSP Practitioner, seeking a programme or delivery lead role in the UK.',
+        'Programme manager with nearly seventeen years in manufacturing and infrastructure delivery, most recently running a portfolio of 9 projects worth c. £14m for a Korean industrial group. Leads a PMO team of 8, with 90% of projects delivered on time and on budget. APM Registered Project Professional and MSP Practitioner, seeking a programme or delivery lead role in the UK.',
     },
     experience: [
       {
@@ -125,12 +125,11 @@ export const projectOpsExemplars: RoleExemplars = {
         start: 'Jan 2020',
         end: 'Present',
         current: true,
-        scope: 'Portfolio of 9 projects, c. £14m annual budget, PMO team of 8',
         bullets: [
-          'Lead a portfolio of 9 plant modernisation projects worth c. £14m, with 90% delivered on time and within budget',
+          'Lead a portfolio of 9 plant modernisation projects worth c. £14m, with 90% delivered on time and on budget',
           'Manage a PMO team of 8 and run monthly steering committees for 15 senior stakeholders',
           'Introduced a stage-gate governance model that cut average approval time from 6 weeks to 3',
-          'Negotiate with 40 suppliers and have saved c. £1.1m over three years through framework agreements',
+          'Negotiated with 40 suppliers and saved c. £1.1m over three years through framework agreements',
           'Report portfolio risk and benefits to the executive board each quarter, informing a c. £3m reallocation of spend',
         ],
       },

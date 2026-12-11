@@ -13,7 +13,7 @@ export function nativeBrief(c: CountryProfile, roleLabel: string): string {
     `Write exactly as a native-born ${c.adjective} professional would: ${spellingName(c.spelling).en} spelling, dates as "${c.dateFormat}".`,
     `Register: ${s.register.summary.en}`,
     'Keep every fact true. Never invent numbers, employers, titles or results; if a figure is missing, ask me for it or leave a [PLACEHOLDER].',
-    `The output must show no sign of translation from Korean. Avoid: ${TELLS.map((x) => `"${x}"`).join(', ')}. Start bullets with a strong past-tense verb (present tense for my current role), show scope and outcome, and do not over-claim or under-claim.`,
+    `The output must show no sign of translation from Korean. Avoid: ${TELLS.map((x) => `"${x}"`).join(', ')}. Start bullets with a strong past-tense verb (present tense only for ongoing duties in my current role; completed results stay in the past tense), show scope and outcome, and do not over-claim or under-claim.`,
     `Convert Korean won to approximate ${s.currency.code} marked "c.", and do not list English as a skill.`,
   ].join('\n');
 }

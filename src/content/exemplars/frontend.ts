@@ -11,9 +11,9 @@ export const frontendExemplars: RoleExemplars = {
       linkedin: 'linkedin.com/in/jihoonpark-dev',
       github: 'github.com/jihoonpark-dev',
       portfolio: 'jihoonpark.dev',
-      rightToWork: 'Full right to work in the UK (Graduate visa until 2027)',
+      rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
-        'Front-end engineer with six years in e-commerce and fintech, building React and TypeScript interfaces used by several million customers a month. Cut Largest Contentful Paint on a checkout journey from 3.8s to 1.9s and raised conversion by 4%. Experienced in accessibility, testing and design-system work. Seeking a product-focused engineering team in London.',
+        'Front-end engineer with nearly nine years in e-commerce and fintech, building React and TypeScript interfaces used by several million customers a month. Cut Largest Contentful Paint on a checkout journey from 3.8s to 1.9s and raised conversion by 4%. Experienced in accessibility, testing and design-system work. Seeking a product-focused engineering team in the UK.',
     },
     experience: [
       {
@@ -23,10 +23,10 @@ export const frontendExemplars: RoleExemplars = {
         scope: 'Checkout squad of 9 engineers; owns the web payment journey',
         bullets: [
           'Cut Largest Contentful Paint on the checkout page from 3.8s to 1.9s through code-splitting and image optimisation',
-          'Lead the migration of 40 legacy pages from JavaScript to React and TypeScript, reducing production errors by 35%',
-          'Build reusable form components used by 6 teams, saving an estimated 120 engineering hours per quarter',
-          'Raise Lighthouse accessibility scores from 72 to 96 and fix all WCAG 2.2 AA issues on core journeys',
-          'Introduce Playwright end-to-end tests covering 85% of checkout flows, halving regression bugs per release',
+          'Led the migration of 40 legacy pages from JavaScript to React and TypeScript, reducing production errors by 35%',
+          'Built reusable form components used by 6 teams, saving an estimated 120 engineering hours per quarter',
+          'Raised Lighthouse accessibility scores from 72 to 96 and fixed all WCAG 2.2 AA issues on core journeys',
+          'Introduced Playwright end-to-end tests covering 85% of checkout flows, halving regression bugs per release',
         ],
       },
       {
@@ -77,19 +77,18 @@ export const frontendExemplars: RoleExemplars = {
       portfolio: 'seoyeonlee.dev',
       rightToWork: 'Settled status',
       summary:
-        'Senior front-end engineer with 13 years in consumer web platforms, the last five leading a team of 8. Delivered a design system adopted by 14 product teams and a performance programme that lifted mobile conversion by 9%. Experienced in mentoring, architecture decisions and accessibility standards. Looking for a lead or staff front-end role in the UK.',
+        'Senior front-end engineer with nearly sixteen years in consumer web platforms, the last five leading a team of 8. Delivered a design system adopted by 14 product teams and a performance programme that lifted mobile conversion by 9%. Experienced in mentoring, architecture decisions and accessibility standards. Looking for a lead or staff front-end role in the UK.',
     },
     experience: [
       {
         id: 'x1', title: 'Lead Front-end Engineer', officialTitle: 'Deputy General Manager', employer: 'Naver',
         employerNote: 'South Korea\'s largest search and web platform, serving over 40 million users',
         location: 'Seongnam, South Korea', start: 'Apr 2019', end: 'Present', current: true, managedPeople: true,
-        scope: 'Leads 8 engineers; owns front-end architecture for the shopping platform',
         bullets: [
           'Lead a team of 8 engineers delivering the shopping web platform to 20 million monthly users',
-          'Drive a micro-frontend migration of 12 applications, shortening release cycles from two weeks to two days',
+          'Drove a micro-frontend migration of 12 applications, shortening release cycles from two weeks to two days',
           'Set Core Web Vitals budgets and monitoring, lifting mobile conversion by 9% across key journeys',
-          'Mentor 5 engineers through promotion, with 4 progressing to the next grade within two years',
+          'Mentored 5 engineers through promotion, with 4 progressing to the next grade within two years',
           'Partner with product and design leads to set the front-end roadmap and quarterly priorities',
         ],
       },

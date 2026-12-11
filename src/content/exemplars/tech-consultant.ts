@@ -10,21 +10,20 @@ export const techConsultantExemplars: RoleExemplars = {
       location: 'Manchester, UK',
       linkedin: 'linkedin.com/in/minjunchoi-tech',
       github: 'github.com/minjunchoi-dev',
-      rightToWork: 'Full right to work in the UK (Graduate visa until 2027)',
+      rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
-        'Technology consultant with six years delivering cloud migration and ERP programmes for banking and manufacturing clients. Led the migration of 40 applications to AWS, cutting hosting costs by 28%. Comfortable moving between architecture, delivery and client workshops. AWS Certified Solutions Architect Associate. Seeking a Senior Technology Consultant role at a UK consultancy.',
+        'Technology consultant with nearly nine years delivering cloud migration and ERP programmes for banking and manufacturing clients. Led the migration of 40 applications to AWS, cutting hosting costs by 28%. Comfortable moving between architecture, delivery and client workshops. AWS Certified Solutions Architect Associate. Seeking a Senior Technology Consultant role at a UK consultancy.',
     },
     experience: [
       {
         id: 'x1', title: 'Senior Technology Consultant', officialTitle: 'Assistant Manager', employer: 'Sejong Systems',
         employerNote: 'Seoul-based systems integrator of c. 3,000 staff serving banks and manufacturers', location: 'Seoul, South Korea',
         start: 'Feb 2021', end: 'Present', current: true,
-        scope: 'Technical lead on a c. £6m programme with a team of 14 across three vendors',
         bullets: [
-          'Lead the migration of 40 applications to AWS for a retail bank, cutting annual hosting costs by 28% (c. £0.9m)',
-          'Design landing zone, network and identity architecture, passing the client security review at the first attempt',
+          'Led the migration of 40 applications to AWS for a retail bank, cutting annual hosting costs by 28% (c. £0.9m)',
+          'Designed landing zone, network and identity architecture, passing the client security review at the first attempt',
           'Coordinate 14 engineers across three vendors, running weekly risk reviews that kept the programme within 3% of budget',
-          'Introduce infrastructure-as-code with Terraform, reducing environment build time from 5 days to 4 hours',
+          'Introduced infrastructure-as-code with Terraform, reducing environment build time from 5 days to 4 hours',
           'Run fortnightly demonstrations for 20 business stakeholders, agreeing scope changes before they reached the plan',
         ],
       },
@@ -71,7 +70,7 @@ export const techConsultantExemplars: RoleExemplars = {
       github: 'github.com/hwkang-arch',
       rightToWork: 'Settled status in the UK (indefinite leave to remain)',
       summary:
-        'Solutions architect with twelve years designing and delivering data platforms and cloud programmes for telecoms, retail and financial services clients. Architected a platform serving 3m customers and led teams of up to nine engineers. Experienced in vendor selection, technical due diligence and board-level reporting. AWS Certified Solutions Architect - Professional. Seeking a Principal Architect or Senior Manager role at a UK consultancy.',
+        'Solutions architect with over fifteen years designing and delivering data platforms and cloud programmes for telecoms, retail and financial services clients. Architected a platform serving 3m customers and led teams of up to nine engineers. Experienced in vendor selection, technical due diligence and board-level reporting. AWS Certified Solutions Architect - Professional. Seeking a Principal Architect or Senior Manager role at a UK consultancy.',
     },
     experience: [
       {

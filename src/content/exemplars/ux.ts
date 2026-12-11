@@ -10,8 +10,8 @@ export const uxExemplars: RoleExemplars = {
       location: 'London, UK',
       linkedin: 'linkedin.com/in/minjichoi-design',
       portfolio: 'minjichoi.design',
-      rightToWork: 'Full right to work in the UK (Graduate visa until 2027)',
-      summary: 'Product Designer with five years in Korean mobile apps, covering research, interaction design and handoff for services with up to 2.5m users. Redesigned a booking flow that raised task success from 71% to 90% and built a 60-component design system. Comfortable running usability tests and working in agile squads. Seeking a Product Designer role in a UK consumer or health product team.',
+      rightToWork: 'Full right to work in the UK (no sponsorship required)',
+      summary: 'Product Designer with nearly nine years in Korean mobile apps, covering research, interaction design and handoff for services with up to 2.5m users. Redesigned a booking flow that raised task success from 71% to 90% and built a 60-component design system. Comfortable running usability tests and working in agile squads. Seeking a Product Designer role in a UK consumer or health product team.',
     },
     experience: [
       {
@@ -20,8 +20,8 @@ export const uxExemplars: RoleExemplars = {
         start: 'Apr 2022', end: 'Present', current: true,
         scope: 'Sole designer in a squad of 7; owns booking and records journeys',
         bullets: [
-          'Redesign the appointment booking flow after 12 usability sessions, raising task success from 71% to 90%',
-          'Reduce booking drop-off by 28% through simplified form steps validated in three rounds of A/B testing',
+          'Redesigned the appointment booking flow after 12 usability sessions, raising task success from 71% to 90%',
+          'Reduced booking drop-off by 28% through simplified form steps validated in three rounds of A/B testing',
           'Built a design system of 60 components in Figma, cutting handoff time by c. 30%',
           'Run monthly research with 8 to 10 participants and share findings with product and engineering',
           'Fixed 45 accessibility issues against WCAG 2.1 AA, improving the screen reader score from 62 to 94',
@@ -70,20 +70,20 @@ export const uxExemplars: RoleExemplars = {
       linkedin: 'linkedin.com/in/taewookang-design',
       portfolio: 'taewookang.design',
       rightToWork: 'Settled status',
-      summary: 'Lead Product Designer with twelve years in Korean fintech and e-commerce, most recently leading a team of 6 designers across a banking app used by 5m customers. Established a research practice and a shared design system that cut delivery time by a third. Looking for a Lead or Principal Designer role in a UK financial services or consumer product organisation.',
+      summary: 'Lead Product Designer with nearly sixteen years in Korean fintech and e-commerce, most recently leading a team of 6 designers across a banking app used by 5m customers. Established a research practice and a shared design system that cut delivery time by a third. Looking for a Lead or Principal Designer role in a UK financial services or consumer product organisation.',
     },
     experience: [
       {
         id: 'x1', title: 'Lead Product Designer', officialTitle: 'Deputy General Manager, Design', employer: 'KakaoBank',
-        employerNote: 'Digital-only bank with over 20m customers', location: 'Seongnam, South Korea',
+        employerNote: 'Digital-only bank with over 5m customers', location: 'Seongnam, South Korea',
         start: 'May 2019', end: 'Present', current: true,
         scope: 'Leads 6 designers and 1 researcher across payments and lending; app used by 5m customers',
         bullets: [
           'Lead a team of 6 designers and 1 researcher, setting quarterly priorities with product and engineering directors',
-          'Established a research programme of 40+ studies a year, now informing every roadmap decision',
+          'Established a research programme of 40+ studies a year, now feeding into quarterly roadmap planning',
           'Redesigned the loan application journey, lifting completion from 52% to 74% and adding c. £2.1m in annual lending revenue',
           'Scaled a shared design system to 150 components across 5 squads, cutting design-to-build time by 33%',
-          'Hire and coach designers, with 3 promoted in the last two years',
+          'Hired and coached designers, with 3 promoted in the last two years',
         ],
       },
       {

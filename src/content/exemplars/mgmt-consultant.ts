@@ -4,27 +4,27 @@ export const mgmtConsultantExemplars: RoleExemplars = {
   mid: {
     profile: {
       fullName: 'Ji-hoon (James) Park',
-      headline: 'Strategy Consultant',
+      headline: 'Senior Consultant',
       email: 'jihoon.park@example.com',
       phone: '+44 7700 900 214',
       location: 'London, UK',
       linkedin: 'linkedin.com/in/jihoonpark-strategy',
-      rightToWork: 'Full right to work in the UK (Graduate visa until 2027)',
+      rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
-        'Strategy consultant with five years advising consumer, retail and e-commerce clients in Asia. Led pricing and market-entry workstreams that added c. £14m of annual revenue across six engagements. Experienced in building financial models, structuring client workshops and presenting to C-suite sponsors. Seeking a Consultant role at a UK strategy firm working on Asia-Europe expansion.',
+        'Senior consultant with over seven years advising consumer, retail and e-commerce clients in Asia. Led pricing and market-entry workstreams that added c. £14m of annual revenue across six engagements. Experienced in building financial models, structuring client workshops and presenting to C-suite sponsors. Seeking a senior consultant role at a UK strategy firm, supporting clients expanding into Asian markets.',
     },
     experience: [
       {
         id: 'x1', title: 'Senior Consultant', officialTitle: 'Senior Consultant', employer: 'Hanbit Strategy Partners',
         employerNote: 'Seoul-based strategy boutique of c. 120 staff advising consumer and retail groups', location: 'Seoul, South Korea',
         start: 'Mar 2022', end: 'Present', current: true, managedPeople: true,
-        scope: 'Leads workstreams of 3-4 analysts on 12-16 week engagements worth c. £0.4m each',
+        scope: 'Leads workstreams of 3-4 analysts on 12- to 16-week engagements worth c. £0.4m each',
         bullets: [
-          'Lead pricing reviews for three retail clients, lifting gross margin by 3.2 percentage points and adding c. £9m of annual revenue',
-          'Build market-entry cases for Southeast Asian expansion, sizing a c. £420m addressable market and shortlisting two launch cities',
+          'Led pricing reviews for three retail clients, lifting gross margin by 3.2 percentage points and adding c. £9m of annual revenue',
+          'Built market-entry cases for Southeast Asian expansion, sizing a c. £420m addressable market and shortlisting two launch cities',
           'Manage a team of 3 analysts, setting weekly priorities and reviewing models before they reach the client',
           'Present findings to board-level sponsors, with two recommendations adopted in full within the following quarter',
-          'Run a cross-firm benchmarking tool that cut proposal preparation time from 10 days to 6',
+          'Built a firm-wide benchmarking tool that cut proposal preparation time from 10 days to 6',
         ],
       },
       {
@@ -69,7 +69,7 @@ export const mgmtConsultantExemplars: RoleExemplars = {
       linkedin: 'linkedin.com/in/seoyeon-lee-strategy',
       rightToWork: 'Settled status in the UK (indefinite leave to remain)',
       summary:
-        'Management consultant with thirteen years in strategy and transformation for consumer, retail and financial services clients across Asia. Has led engagements worth up to c. £1.6m and teams of up to 12, delivering c. £60m of client value in the last four years. Experienced in winning and growing senior client relationships. Seeking a Principal or Associate Partner role at a UK firm.',
+        'Management consultant with over sixteen years in strategy and transformation for consumer, retail and financial services clients across Asia. Has led engagements worth up to c. £1.6m and teams of up to 12, delivering c. £60m of client value in the last four years. Experienced in winning and growing senior client relationships. Seeking a Principal or Associate Partner role at a UK firm.',
     },
     experience: [
       {
@@ -78,11 +78,11 @@ export const mgmtConsultantExemplars: RoleExemplars = {
         start: 'Apr 2020', end: 'Present', current: true, managedPeople: true,
         scope: 'Leads 3-4 concurrent engagements and a practice team of 12; owns a c. £5m annual book of business',
         bullets: [
-          'Lead the consumer practice growth plan, taking revenue from c. £3m to c. £5m in three years while keeping utilisation above 78%',
-          'Direct a 9-month transformation for a c. £4bn retailer, releasing c. £38m of annual cost savings across sourcing and store operations',
+          'Led the consumer practice growth plan, taking revenue from c. £3m to c. £5m in three years while keeping utilisation above 78%',
+          'Directed a 9-month transformation for a c. £4bn retailer, releasing c. £38m of annual cost savings across sourcing and store operations',
           'Advise two chief executives on Asia-Pacific expansion, with both groups launching in new markets within 12 months',
-          'Coach 12 consultants and managers, with five promoted in the last three years',
-          'Win new engagements from four existing clients, generating c. £2.2m of follow-on work',
+          'Coached 12 consultants and managers, with five promoted in the last three years',
+          'Won new engagements from four existing clients, generating c. £2.2m of follow-on work',
         ],
       },
       {

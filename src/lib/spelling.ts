@@ -72,6 +72,7 @@ export function localise(text: string, c: CountryProfile, lang: 'en' | 'ko' = 'e
   s = s.replace(/\b[Tt]he UK\b(?! ENIC| NARIC)/g, theName).replace(/\bUK\b(?! ENIC| NARIC)/g, c.adjective);
   s = s.replace(/영국/g, c.name.ko);
   s = convertGBP(s, c);
+  if (isNorthAmerican(c.id)) s = s.replace(/\bc\. (?=[\d$])/g, '~');
   if (c.docName === 'résumé') s = lang === 'ko' ? s.replace(/\bCV\b/g, c.docNameKo) : s.replace(/\bCVs\b/g, 'résumés').replace(/\bCV\b/g, 'résumé');
   return s;
 }

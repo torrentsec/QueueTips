@@ -9,9 +9,9 @@ export const otherExemplars: RoleExemplars = {
       phone: '+44 7700 900127',
       location: 'London, UK',
       linkedin: 'linkedin.com/in/minjikim-ops',
-      rightToWork: 'Full right to work in the UK (Graduate visa until 2027)',
+      rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
-        'Operations specialist with five years in Korean freight and manufacturing supply chains. Cut order lead times by 18% and saved c. £120k a year through supplier renegotiation. Experienced in coordinating export shipments across 8 countries and building reporting that managers use. Seeking an operations role in a UK business trading with Asia.',
+        'Operations specialist with nearly eight years in Korean freight and manufacturing supply chains. Cut order lead times by 18% and saved c. £120k a year through supplier renegotiation. Experienced in coordinating export shipments across 8 countries and building reporting that managers use. Seeking an operations role in a UK business trading with Asia.',
     },
     experience: [
       {
@@ -27,8 +27,8 @@ export const otherExemplars: RoleExemplars = {
         scope: 'Owns 35 supplier accounts and weekly reporting for the Europe desk',
         bullets: [
           'Manage 35 supplier accounts and have renegotiated terms to save c. £120k a year',
-          'Reduce average order lead time by 18% after redesigning the booking process with a team of 5',
-          'Automate weekly reporting in Excel, saving the team 6 hours a week',
+          'Reduced average order lead time by 18% after redesigning the booking process with a team of 5',
+          'Automated weekly reporting in Excel, saving the team 6 hours a week',
           'Resolve 60 customer queries a week with a 95% satisfaction score',
           'Train 4 new joiners each year on booking and customs documentation',
         ],
@@ -101,7 +101,7 @@ export const otherExemplars: RoleExemplars = {
       linkedin: 'linkedin.com/in/donghyunchoi',
       rightToWork: 'Full right to work in the UK (Settled status)',
       summary:
-        'Operations manager with 13 years in Korean manufacturing, most recently running supply and planning for a plant of 450 staff. Led a team of 16 and reduced operating cost by c. £2.1m over four years. Strong record in supplier negotiation and continuous improvement, seeking a senior operations role in a UK manufacturing or distribution business.',
+        'Operations manager with nearly seventeen years in Korean manufacturing, most recently running supply and planning for a plant of 450 staff. Led a team of 16 and reduced operating cost by c. £2.1m over four years. Strong record in supplier negotiation and continuous improvement, seeking a senior operations role in a UK manufacturing or distribution business.',
     },
     experience: [
       {
@@ -114,12 +114,11 @@ export const otherExemplars: RoleExemplars = {
         start: 'Jan 2020',
         end: 'Present',
         current: true,
-        scope: 'Plant of 450 staff, team of 16, c. £38m annual spend',
         bullets: [
           'Lead supply and production planning for a plant of 450 staff, with a team of 16 across 3 departments',
-          'Reduce operating cost by c. £2.1m over four years through supplier consolidation and waste reduction',
-          'Negotiate annual contracts with 60 suppliers covering c. £38m of spend',
-          'Raise on-time delivery from 88% to 97% by introducing a weekly sales and operations planning meeting',
+          'Reduced operating cost by c. £2.1m over four years through supplier consolidation and waste reduction',
+          'Negotiated annual contracts with 60 suppliers covering c. £38m of spend',
+          'Raised on-time delivery from 88% to 97% by introducing a weekly sales and operations planning meeting',
           'Report monthly KPIs to the board and agree improvement targets with 5 department heads',
         ],
       },
@@ -132,7 +131,6 @@ export const otherExemplars: RoleExemplars = {
         location: 'Busan, South Korea',
         start: 'Mar 2016',
         end: 'Dec 2019',
-        scope: 'Planning for 3 production lines, team of 6',
         bullets: [
           'Managed planning for 3 production lines and a team of 6, lifting output by 12% without new equipment',
           'Cut average order lead time by 18% after redesigning the order release process',
