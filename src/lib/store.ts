@@ -83,3 +83,39 @@ export function save(cv: CV, immediate = false): void {
   if (immediate) persist(); else timer = window.setTimeout(persist, 400);
 }
 window.addEventListener('beforeunload', () => { clearTimeout(timer); persist(); });
+
+/* ---------- Backup / restore (JSON file) ---------- */
+const BACKUP_KIND = 'queuetips-backup';
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isStr = (v: unknown): boolean => typeof v === 'string';
+const strArr = (v: unknown): boolean => Array.isArray(v) && v.every(isStr);
+
+/** Strict-enough shape check for one CV from a backup file. */
+function validCV(c: unknown): c is CV {
+  if (!isObj(c) || !isStr(c.id) || !isStr(c.label) || !isObj(c.profile) || !isObj(c.extras)) return false;
+  if (!Object.values(c.profile).every((v) => v === undefined || isStr(v))) return false;
+  if (!Object.values(c.extras).every((v) => v === undefined || isStr(v))) return false;
+  if (!strArr(c.skills)) return false;
+  if (!Array.isArray(c.experience) || !c.experience.every((e) => isObj(e) && strArr(e.bullets))) return false;
+  if (!Array.isArray(c.education) || !c.education.every(isObj)) return false;
+  if (c.roleId !== undefined && !isStr(c.roleId)) return false;
+  if (c.layout !== undefined && !isObj(c.layout)) return false;
+  return true;
+}
+
+export function backupJSON(): string {
+  return JSON.stringify({ kind: BACKUP_KIND, version: 1, exportedAt: new Date().toISOString(), cvs: state.cvs }, null, 2);
+}
+
+/** Validate a backup and add its CVs (new ids, so nothing existing is overwritten). Returns the number restored. */
+export function restoreJSON(text: string): number {
+  let data: unknown;
+  try { data = JSON.parse(text); } catch { throw new Error('not-json'); }
+  if (!isObj(data) || data.kind !== BACKUP_KIND || !Array.isArray(data.cvs)) throw new Error('not-backup');
+  const cvs = data.cvs.filter(validCV);
+  if (!cvs.length) throw new Error('no-cvs');
+  for (const c of cvs) state.cvs.push(normalise({ ...c, id: uid() }));
+  state.activeId = state.cvs[state.cvs.length - 1].id;
+  persist();
+  return cvs.length;
+}
