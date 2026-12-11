@@ -1,3 +1,4 @@
+import { EXEMPLAR_LEVELS } from '../types';
 import { EXEMPLARS } from '../content/exemplars';
 import { UI } from '../content/ui';
 import { PHONE_GROUPS, aboutPrompt, linkedinHeadlines, outreachPrompts, starPrompt } from '../content/toolkit';
@@ -28,8 +29,8 @@ let query = '';
 export function renderPhrases(el: HTMLElement): void {
   const { cv, role } = ctx();
   const ex = EXEMPLARS[role.id];
-  const native = ex ? (['graduate', 'mid', 'senior'] as const).flatMap((lvl) => (ex[lvl]?.experience ?? []).flatMap((e) =>
-    e.bullets.map((after) => ({ before: `${t(UI.nativeExample)} · ${lvl === 'mid' ? 'mid-level' : lvl} · ${e.title}`, after: L(after) })))) : [];
+  const native = ex ? EXEMPLAR_LEVELS.flatMap((lvl) => (ex[lvl]?.experience ?? []).flatMap((e) =>
+    e.bullets.map((after) => ({ before: `${t(UI.nativeExample)} · ${t(UI.ex.levels[lvl])} · ${e.title}`, after: L(after) })))) : [];
   const pairs = [...role.bulletPairs, ...role.phraseBank].map((p) => ({ before: p.before, after: L(p.after) })).concat(native);
   const q = query.trim().toLowerCase();
   const shown = q ? pairs.filter((p) => `${p.before} ${p.after}`.toLowerCase().includes(q)) : pairs;

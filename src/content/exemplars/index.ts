@@ -11,6 +11,8 @@ import { projectOpsExemplars } from './project-ops';
 import { techConsultantExemplars } from './tech-consultant';
 import { uxExemplars } from './ux';
 import { GRADUATE } from './graduate';
+import { JUNIOR } from './junior';
+import { EXECUTIVE } from './executive';
 
 const BASE: Record<string, RoleExemplars> = {
   backend: backendExemplars, data: dataExemplars, finance: financeExemplars, frontend: frontendExemplars,
@@ -18,5 +20,6 @@ const BASE: Record<string, RoleExemplars> = {
   'project-ops': projectOpsExemplars, 'tech-consultant': techConsultantExemplars, ux: uxExemplars,
 };
 
-/** Mid-level and senior exemplars for every role, plus a graduate one where written. */
-export const EXEMPLARS: Record<string, RoleExemplars> = Object.fromEntries(Object.entries(BASE).map(([id, ex]) => [id, GRADUATE[id] ? { ...ex, graduate: GRADUATE[id] } : ex]));
+/** Every role at five levels: graduate, junior, mid, senior and executive. */
+export const EXEMPLARS: Record<string, RoleExemplars> = Object.fromEntries(Object.entries(BASE).map(([id, ex]) =>
+  [id, { graduate: GRADUATE[id], junior: JUNIOR[id], ...ex, executive: EXECUTIVE[id] }]));

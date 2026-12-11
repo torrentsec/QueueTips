@@ -91,3 +91,7 @@
 - Page title and share tags name all five countries; a canonical URL and a 1200×630 share image were added for link previews.
 - Contact line: items still move to the next line whole, but a single item longer than the line now wraps instead of being cut off.
 - Disclosure arrows sit inside their summary so they are never clipped by the page edge.
+- Example CVs cover five levels for all 11 roles (55 in total): graduate, junior (1–3 years), mid, senior and executive, each passing the same native-English lint.
+- Executive examples use director, head-of and partner titles only, with no C-suite roles, at the owner's request.
+- At executive level the current employers are fictional, so no real company appears to have a made-up director; earlier roles may name real Korean employers.
+- Junior and executive examples show honest right-to-work lines, including "will need Skilled Worker visa sponsorship", because many Korean applicants do.

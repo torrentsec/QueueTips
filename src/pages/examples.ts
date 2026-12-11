@@ -1,4 +1,4 @@
-/** Make → Examples: every role's graduate, mid-level and senior exemplar CV, shown for the active CV's country. */
+/** Make → Examples: every role's exemplar CV at five levels, from graduate to executive, shown for the active CV's country. */
 import { EXEMPLARS } from '../content/exemplars';
 import { ROLES, getRole } from '../content/roles';
 import { UI } from '../content/ui';
@@ -9,8 +9,8 @@ import { DEFAULT_LAYOUT, getTemplate } from '../templates';
 import { isBlank, renderCV } from '../templates/render';
 import { firstSection, setStep } from './builder';
 import * as store from '../lib/store';
+import { EXEMPLAR_LEVELS, type ExemplarLevel as Level } from '../types';
 
-type Level = 'graduate' | 'mid' | 'senior';
 let roleId = '';
 let level: Level = 'mid';
 
@@ -18,19 +18,19 @@ export function renderExamples(el: HTMLElement): void {
   const cv = store.getActive();
   if (!roleId) roleId = cv.roleId && EXEMPLARS[cv.roleId] ? cv.roleId : 'data';
   const ex = EXEMPLARS[roleId];
-  const levels = (['graduate', 'mid', 'senior'] as Level[]).filter((l) => ex[l]);
+  const levels = EXEMPLAR_LEVELS.filter((l) => ex[l]);
   if (!ex[level]) level = 'mid';
   const role = getRole(roleId), country = countryOf(cv);
   const content = localiseSample(ex[level]!, country);
   const tpl = getTemplate(level === 'graduate' ? 'graduate' : role.recommendedTemplates[0]);
-  const count = Object.values(EXEMPLARS).reduce((n, e) => n + (e.graduate ? 3 : 2), 0);
+  const count = Object.values(EXEMPLARS).reduce((n, e) => n + EXEMPLAR_LEVELS.filter((l) => e[l]).length, 0);
   const E = UI.ex;
 
   el.innerHTML = `<h1>${t(E.title)}</h1>
     <p class="muted">${t(E.intro).replace('{n}', String(count))}</p>
     <div class="grid2">
       <label class="field"><span>${t(E.role)}</span><select id="ex-role">${ROLES.filter((r) => EXEMPLARS[r.id]).map((r) =>
-        `<option value="${r.id}"${r.id === roleId ? ' selected' : ''}>${esc(t(r.label))}${EXEMPLARS[r.id].graduate ? ` · ${t(E.hasGrad)}` : ''}</option>`).join('')}</select></label>
+        `<option value="${r.id}"${r.id === roleId ? ' selected' : ''}>${esc(t(r.label))}</option>`).join('')}</select></label>
       <fieldset class="seg"><legend>${t(E.level)}</legend>${levels.map((l) =>
         `<label><input type="radio" name="lvl" value="${l}"${l === level ? ' checked' : ''}><span>${t(E.levels[l])}</span></label>`).join('')}</fieldset>
     </div>

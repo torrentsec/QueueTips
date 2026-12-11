@@ -174,4 +174,216 @@ export const GRADUATE: Record<string, CVContent> = {
     skills: ['User research and interviews', 'Usability testing', 'Interaction design', 'Figma (prototyping, design systems)', 'Information architecture', 'Accessibility (WCAG 2.2)', 'Workshop facilitation', 'HTML and CSS basics'],
     extras: { languages: 'Korean (native); English (fluent)', certifications: '', interests: 'Volunteer designer for a Bristol refugee charity\'s website', references: refs },
   },
+  frontend: {
+    profile: {
+      fullName: 'Ye-eun (Erin) Seo', headline: 'Graduate Front-end Developer | React and TypeScript',
+      email: 'yeeun.seo@example.com', phone: '+44 7700 900 452', location: 'London, UK', linkedin: 'linkedin.com/in/yeeunseo-dev', github: 'github.com/yeeunseo',
+      rightToWork: 'Youth Mobility Scheme visa, valid to Mar 2028',
+      summary: 'Computer science graduate from Hanyang University with a six-month front-end internship at Kurly, a Korean online grocer. Cut product page load time by 39% on mid-range phones and wrote the tests that kept the cart stable through a redesign. Works in React, TypeScript and CSS, with a habit of checking accessibility before shipping. Looking for a graduate front-end role in a UK product team.',
+    },
+    experience: [
+      {
+        id: 'g1', title: 'Front-end Engineering Intern', employer: 'Kurly', employerNote: 'Korean online grocery app with next-morning delivery',
+        location: 'Seoul, South Korea', start: 'Jul 2024', end: 'Dec 2024',
+        bullets: [
+          'Built 6 React and TypeScript components for the checkout page, which handles about 90,000 orders a day',
+          'Cut the product list page\'s load time from 3.1 to 1.9 seconds on mid-range phones by lazy-loading images and splitting the bundle',
+          'Wrote 140 Jest and Testing Library tests, raising coverage of the cart module from 35% to 72%',
+          'Fixed 25 issues from an axe accessibility audit, including keyboard traps in 2 modal dialogs',
+        ],
+      },
+      {
+        id: 'g2', title: 'Web Developer (part-time)', employer: 'Hanyang University Library', employerNote: 'Library serving about 37,000 students',
+        location: 'Seoul, South Korea', start: 'Mar 2023', end: 'Jun 2024',
+        bullets: [
+          'Rebuilt the study-room booking page in Vue, cutting double bookings from about 40 a month to 3',
+          'Published content updates for the library website within a day of each request, handling about 30 a month',
+        ],
+      },
+    ],
+    education: [
+      { id: 'e1', qualification: 'BSc Computer Science', institution: 'Hanyang University', location: 'Seoul, South Korea', start: 'Mar 2021', end: 'Feb 2025',
+        details: 'GPA 3.8/4.5; final-year project: an offline-first bus timetable app used by 1,100 students' },
+    ],
+    skills: ['React', 'TypeScript', 'JavaScript', 'HTML and CSS', 'Vue', 'Jest and Testing Library', 'Accessibility (WCAG 2.2)', 'Web performance', 'Git', 'Figma (handoff)'],
+    extras: { languages: 'Korean (native); English (fluent)', certifications: '', interests: 'Contributor to an open-source Korean font-loading library', references: refs },
+  },
+
+  'mgmt-consultant': {
+    profile: {
+      fullName: 'Do-yoon (David) Lim', headline: 'Graduate Business Analyst | Strategy and Market Analysis',
+      email: 'doyoon.lim@example.com', phone: '+44 7700 900 563', location: 'London, UK', linkedin: 'linkedin.com/in/doyoonlim',
+      rightToWork: 'Graduate visa, valid to Nov 2027',
+      summary: 'Economics graduate from Seoul National University with an MSc in Management from Imperial College London and a strategy internship at Kearney in Seoul. Built a market model used in a client\'s £40m investment case and found £1.2m of duplicate supplier spend in procurement data. Strong in Excel modelling, interviews and clear written findings. Seeking a graduate consulting or business analyst role.',
+    },
+    experience: [
+      {
+        id: 'g1', title: 'Strategy Intern', employer: 'Kearney', employerNote: 'Global management consultancy; Seoul office of about 60 consultants',
+        location: 'Seoul, South Korea', start: 'Jan 2024', end: 'Jun 2024',
+        bullets: [
+          'Built a market-sizing model for electric bus chargers in 4 Southeast Asian countries, used in the client\'s £40m investment case',
+          'Ran 18 expert interviews and wrote up the findings as a 30-page pack for the partner and client',
+          'Analysed 3 years of procurement data (120,000 lines) in Excel, finding £1.2m of spend split across duplicate suppliers',
+        ],
+      },
+      {
+        id: 'g2', title: 'Research Assistant (part-time)', employer: 'Seoul National University', employerNote: 'South Korea\'s leading national university',
+        location: 'Seoul, South Korea', start: 'Mar 2022', end: 'Dec 2022',
+        bullets: [
+          'Collected and coded survey responses from 1,200 small business owners for a study of minimum wage effects',
+          'Wrote Stata scripts that cut the weekly data-cleaning task from a day to 2 hours',
+        ],
+      },
+    ],
+    education: [
+      { id: 'e1', qualification: 'MSc Management (Merit)', institution: 'Imperial College London', location: 'London, UK', start: 'Sep 2024', end: 'Sep 2025',
+        details: 'Consulting project for a London housing association: 3 changes to repairs scheduling, adopted by the board' },
+      { id: 'e2', qualification: 'BA Economics', institution: 'Seoul National University', location: 'Seoul, South Korea', start: 'Mar 2017', end: 'Feb 2023',
+        details: 'GPA 3.9/4.3; degree paused for two years\' compulsory military service (2018 to 2020)' },
+    ],
+    skills: ['Market sizing', 'Excel modelling', 'PowerPoint storylines', 'Expert interviews', 'Survey analysis', 'Stata', 'SQL (basic)', 'Desk research'],
+    extras: { languages: 'Korean (native); English (fluent)', certifications: '', interests: 'Winner, Korea Case Competition 2022 (140 teams); runs a monthly book club on economic history', references: refs },
+  },
+
+  other: {
+    profile: {
+      fullName: 'Su-bin (Sabrina) Oh', headline: 'Graduate Operations Coordinator',
+      email: 'subin.oh@example.com', phone: '+44 7700 900 618', location: 'London, UK', linkedin: 'linkedin.com/in/subinoh',
+      rightToWork: 'Youth Mobility Scheme visa, valid to Feb 2028',
+      summary: 'International trade graduate from Pusan National University with an operations internship at CJ Logistics and two years supervising shifts in a busy Olive Young store. Cut late outbound shipments at a Busan hub by 18% by fixing how orders were batched. Organised, calm under pressure and confident with Excel. Looking for a graduate operations, supply chain or customer operations role.',
+    },
+    experience: [
+      {
+        id: 'g1', title: 'Operations Intern', employer: 'CJ Logistics', employerNote: 'South Korea\'s largest logistics company',
+        location: 'Busan, South Korea', start: 'Jul 2023', end: 'Dec 2023',
+        bullets: [
+          'Mapped the order batching process at a hub handling 60,000 parcels a day and proposed 2 changes that cut late shipments by 18%',
+          'Built an Excel tracker for 35 delayed import containers, giving the customer service team one daily update instead of 5 calls',
+          'Checked 400 export documents a month against customs rules, catching 22 errors before shipment',
+        ],
+      },
+      {
+        id: 'g2', title: 'Shift Supervisor (part-time)', employer: 'Olive Young', employerNote: 'South Korea\'s largest health and beauty retail chain',
+        location: 'Busan, South Korea', start: 'Mar 2022', end: 'Jun 2023',
+        bullets: [
+          'Supervised shifts of 6 staff in a store taking about £9,000 a day, including opening, cashing up and deliveries',
+          'Reorganised the stockroom by sales speed, cutting the time to restock the top 50 products from 40 to 15 minutes',
+          'Trained 9 new starters on the till and returns process',
+        ],
+      },
+    ],
+    education: [
+      { id: 'e1', qualification: 'BA International Trade', institution: 'Pusan National University', location: 'Busan, South Korea', start: 'Mar 2020', end: 'Feb 2024', details: 'GPA 3.7/4.5; exchange semester at Lancaster University (2022)' },
+    ],
+    skills: ['Process mapping', 'Excel (pivot tables, XLOOKUP)', 'Stock control', 'Customs documentation', 'Customer service', 'Shift scheduling', 'Google Workspace'],
+    extras: { languages: 'Korean (native); English (fluent); Japanese (conversational)', certifications: 'Korean International Trade Specialist certificate (2023)', interests: 'Volunteer at a London food bank, sorting about 2 tonnes of donations a month', references: refs },
+  },
+
+  product: {
+    profile: {
+      fullName: 'Jae-won (Jay) Song', headline: 'Graduate Product Manager | Discovery and Experimentation',
+      email: 'jaewon.song@example.com', phone: '+44 7700 900 731', location: 'London, UK', linkedin: 'linkedin.com/in/jaewonsong-product',
+      rightToWork: 'Graduate visa, valid to Nov 2027',
+      summary: 'Industrial engineering graduate from KAIST with an MSc in Business Analytics from UCL, a product internship at Karrot and a year running a student booking app. Specified a saved-search alert that 410,000 users switched on in its first month. Comfortable with SQL, user interviews and A/B tests, and with writing clear specs for engineers. Seeking an associate or graduate product manager role.',
+    },
+    experience: [
+      {
+        id: 'g1', title: 'Co-founder', employer: 'Gongbang', employerNote: 'Self-funded booking app for craft workshops, run with 2 developers',
+        location: 'Seoul, South Korea', start: 'Sep 2023', end: 'Aug 2024',
+        bullets: [
+          'Launched a booking app for craft workshops that reached 3,400 users and 520 paid bookings in 11 months',
+          'Ran weekly releases and A/B tested 2 pricing pages, raising booking conversion from 2.1% to 3.4%',
+          'Closed the app when repeat bookings stayed below 15%, and wrote up the lessons for the 40 workshop owners who used it',
+        ],
+      },
+      {
+        id: 'g2', title: 'Product Intern', employer: 'Karrot', employerNote: 'South Korea\'s largest local second-hand marketplace app',
+        location: 'Seoul, South Korea', start: 'Mar 2023', end: 'Aug 2023',
+        bullets: [
+          'Wrote the specification for a saved-search alert, which 410,000 users switched on in its first month',
+          'Analysed 2 million listing events in SQL, showing that a suggested price cut unanswered listings by 9%',
+          'Interviewed 12 first-time sellers and turned the findings into 5 prioritised fixes to the listing flow',
+        ],
+      },
+    ],
+    education: [
+      { id: 'e1', qualification: 'MSc Business Analytics (Distinction)', institution: 'University College London', location: 'London, UK', start: 'Sep 2024', end: 'Sep 2025',
+        details: 'Dissertation: predicting subscription churn from in-app behaviour for a London fitness app' },
+      { id: 'e2', qualification: 'BSc Industrial and Systems Engineering', institution: 'KAIST', location: 'Daejeon, South Korea', start: 'Mar 2017', end: 'Feb 2023',
+        details: 'GPA 3.8/4.3; degree paused for two years\' compulsory military service (2019 to 2021)' },
+    ],
+    skills: ['Product discovery', 'User interviews', 'A/B testing', 'SQL', 'Python (pandas)', 'Amplitude', 'Product specs and user stories', 'Figma (wireframes)', 'Jira'],
+    extras: { languages: 'Korean (native); English (fluent)', certifications: '', interests: 'Writes a monthly newsletter on Korean consumer apps (1,800 subscribers)', references: refs },
+  },
+
+  'project-ops': {
+    profile: {
+      fullName: 'Na-yeon (Nancy) Kwon', headline: 'Graduate Project Coordinator | PRINCE2 Foundation',
+      email: 'nayeon.kwon@example.com', phone: '+44 7700 900 846', location: 'Leeds, UK', linkedin: 'linkedin.com/in/nayeonkwon',
+      rightToWork: 'Graduate visa, valid to Nov 2027',
+      summary: 'Business graduate with an MSc in Project Management from the University of Leeds and a PMO internship on 3 plant projects at Hyundai Engineering & Construction. Replaced 9 weekly spreadsheets with one Power BI schedule dashboard for the project directors. Organised, precise with actions and risks, and used to working with contractors. Looking for a graduate project coordinator or PMO role.',
+    },
+    experience: [
+      {
+        id: 'g1', title: 'Events Coordinator (part-time)', employer: 'Leeds University Union', employerNote: 'Students\' union for about 38,000 students',
+        location: 'Leeds, UK', start: 'Nov 2024', end: 'Jul 2025',
+        bullets: [
+          'Planned 14 events for up to 600 students, keeping each within its £3,000 budget',
+          'Recruited and scheduled 25 volunteers on a shared rota, with no unstaffed shifts all year',
+        ],
+      },
+      {
+        id: 'g2', title: 'PMO Intern', employer: 'Hyundai Engineering & Construction', employerNote: 'One of South Korea\'s largest construction and engineering firms',
+        location: 'Seoul, South Korea', start: 'Jul 2023', end: 'Dec 2023',
+        bullets: [
+          'Tracked 240 actions and 60 risks across 3 plant projects in a shared register, chasing owners every week',
+          'Built a Power BI schedule dashboard that replaced 9 weekly spreadsheets for the project directors',
+          'Took minutes at 30 client and subcontractor meetings and issued them within 24 hours',
+        ],
+      },
+    ],
+    education: [
+      { id: 'e1', qualification: 'MSc Project Management (Merit)', institution: 'University of Leeds', location: 'Leeds, UK', start: 'Sep 2024', end: 'Sep 2025',
+        details: 'Dissertation: why rail projects overrun, from 12 UK case studies' },
+      { id: 'e2', qualification: 'BA Business Administration', institution: 'Ewha Womans University', location: 'Seoul, South Korea', start: 'Mar 2020', end: 'Feb 2024', details: 'GPA 3.9/4.5' },
+    ],
+    skills: ['RAID logs', 'Scheduling (MS Project)', 'Power BI', 'Excel', 'Stakeholder updates', 'Meeting minutes', 'Budget tracking', 'PRINCE2 basics'],
+    extras: { languages: 'Korean (native); English (fluent)', certifications: 'PRINCE2 Foundation (2025)', interests: 'Organises a 200-member Korean hiking group in Yorkshire', references: refs },
+  },
+
+  'tech-consultant': {
+    profile: {
+      fullName: 'Woo-jin (Eugene) Bae', headline: 'Graduate Technology Consultant | Cloud and Data',
+      email: 'woojin.bae@example.com', phone: '+44 7700 900 957', location: 'Coventry, UK', linkedin: 'linkedin.com/in/woojinbae',
+      rightToWork: 'Graduate visa, valid to Nov 2027',
+      summary: 'Information systems graduate from Korea University with an MSc from Warwick Business School and a technology consulting internship at Deloitte Anjin. Mapped 90 legacy reports for an insurer\'s data migration and built the test scripts that signed it off. Comfortable with SQL, Azure basics and workshops with business users. Seeking a graduate technology consulting role.',
+    },
+    experience: [
+      {
+        id: 'g1', title: 'IT Service Desk Analyst (part-time)', employer: 'University of Warwick', employerNote: 'University of about 29,000 students',
+        location: 'Coventry, UK', start: 'Jan 2025', end: 'Aug 2025',
+        bullets: [
+          'Resolved about 60 tickets a week on accounts, devices and Microsoft 365, 85% of them at first contact',
+          'Wrote 12 self-help articles for the most common requests, cutting password-reset tickets by 20%',
+        ],
+      },
+      {
+        id: 'g2', title: 'Technology Consulting Intern', employer: 'Deloitte Anjin', employerNote: 'Deloitte\'s member firm in South Korea',
+        location: 'Seoul, South Korea', start: 'Jul 2023', end: 'Dec 2023',
+        bullets: [
+          'Mapped 90 legacy reports to the new data model for an insurer moving to a cloud data warehouse',
+          'Wrote 150 SQL test scripts that compared old and new figures, used to sign off the migration',
+          'Prepared workshop packs for 6 sessions with finance and claims users, recording 70 requirements',
+        ],
+      },
+    ],
+    education: [
+      { id: 'e1', qualification: 'MSc Information Systems and Management (Merit)', institution: 'University of Warwick', location: 'Coventry, UK', start: 'Sep 2024', end: 'Sep 2025',
+        details: 'Group project: a cloud cost review for a Midlands manufacturer, with savings of about 18% identified' },
+      { id: 'e2', qualification: 'BSc Business Informatics', institution: 'Korea University', location: 'Seoul, South Korea', start: 'Mar 2018', end: 'Feb 2024',
+        details: 'GPA 3.7/4.5; degree paused for two years\' compulsory military service (2019 to 2021)' },
+    ],
+    skills: ['SQL', 'Data migration testing', 'Requirements workshops', 'Azure fundamentals', 'Power BI', 'Process mapping', 'Microsoft 365 administration', 'Jira'],
+    extras: { languages: 'Korean (native); English (fluent)', certifications: 'Microsoft Certified: Azure Fundamentals (2025)', interests: 'Plays in a Coventry five-a-side league', references: refs },
+  },
 };
