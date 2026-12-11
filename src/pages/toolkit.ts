@@ -19,7 +19,7 @@ import { UI } from '../content/ui';
 import { PHONE_GROUPS, aboutPrompt, linkedinHeadlines, outreachPrompts, starPrompt } from '../content/toolkit';
 import { L, t } from '../services/i18n';
 import * as store from '../services/store';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { copyBlock, wireCopy } from '../ui/copyBlock';
 import { countryOf, roleOf } from '../core/cvContext';
 import { appendBullet, jobName } from '../core/model';

@@ -10,7 +10,7 @@
 
 import { GUIDES } from '../content/guides';
 import { UI } from '../content/ui';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { textToHtml } from '../ui/richText';
 import { t } from '../services/i18n';
 import { countryOf, roleOf } from '../core/cvContext';

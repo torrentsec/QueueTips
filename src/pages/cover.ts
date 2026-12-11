@@ -17,7 +17,7 @@ import * as store from '../services/store';
 import { t } from '../services/i18n';
 import { UI } from '../content/ui';
 import { coverPrompts } from '../content/toolkit';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { templateOf } from '../ui/cvPreview';
 import { copyBlock, wireCopy } from '../ui/copyBlock';
 import { countryOf, layoutOf, roleOf } from '../core/cvContext';

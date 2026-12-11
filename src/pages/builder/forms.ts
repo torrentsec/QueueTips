@@ -23,7 +23,7 @@ import { TITLE_UI, gradesFor, suggestTitles } from '../../content/toolkit';
 import { ENGLISH_NATIVE_UI, NATIVE_UI, REQUIRED_TESTS, isCurrent, languagesLine } from '../../content/native';
 import { t, L } from '../../services/i18n';
 import { builderStep } from '../../services/builderNav';
-import { esc } from '../../ui/html';
+import { esc } from '../../core/html';
 import { lintPanel } from '../../ui/lintPanel';
 import { countryGrid, roleGrid } from '../../ui/pickers';
 import { countWords, estimatePages, renderFor, templateOf } from '../../ui/cvPreview';

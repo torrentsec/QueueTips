@@ -6,6 +6,7 @@
  *
  * URLs are hash routes: #/<page>/<argument>. For example #/builder, #/guides/uk-vs-korean or
  * #/rewrite/0.2. Hash routes need no server configuration, so the site works as plain static files.
+ * Reading a hash is in core/hashRoute.ts.
  *
  * Navigation has two levels, so no menu shows more than five items at once:
  *   - four task-based groups (Home, Make, Polish, Prepare): top bar on desktop, tab bar on phones;
@@ -67,9 +68,3 @@ export const groupOf = (page: string): NavGroup => GROUPS.find((g) => g.items.so
 /** A group's icon as inline SVG, hidden from screen readers (the label next to it says the same). */
 export const icon = (id: GroupId): string =>
   `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[id]}</svg>`;
-
-/** Split a location hash into the page name and its argument: "#/rewrite/0.2" → { page: 'rewrite', arg: '0.2' }. */
-export function parseHash(hash: string): { page: string; arg?: string } {
-  const [page = '', arg] = hash.replace(/^#\/?/, '').split('/');
-  return { page, arg: arg ? decodeURIComponent(arg) : undefined };
-}

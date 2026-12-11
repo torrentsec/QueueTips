@@ -12,8 +12,6 @@
 
 import type { BuilderStep } from '../types';
 
-export type { BuilderStep };
-
 let step: BuilderStep = 'country';
 /** A CSS selector to focus when the builder next renders (consumed once). */
 let pendingFocus: string | null = null;

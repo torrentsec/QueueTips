@@ -15,7 +15,7 @@ import { runChecks } from '../core/check';
 import { roleOf } from '../core/cvContext';
 import { fixTargetFor } from '../core/fixTarget';
 import { estimatePages } from '../ui/cvPreview';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { t } from '../services/i18n';
 import { getActive } from '../services/store';
 import { setBuilderStep } from '../services/builderNav';

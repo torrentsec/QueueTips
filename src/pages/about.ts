@@ -14,7 +14,7 @@
 import { UI } from '../content/ui';
 import { COUNTRIES } from '../content/countries';
 import { STANDARDS } from '../content/standards';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { tr as t } from '../services/i18n';
 import * as store from '../services/store';
 import { countrySources } from '../core/sources';

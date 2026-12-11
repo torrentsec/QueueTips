@@ -1,6 +1,6 @@
 /** Inline native-language lint under Builder fields: highlighted line, message, one-tap rewrites. */
 import type { CV, LintContext, LintIssue } from '../types';
-import { esc } from './html';
+import { esc } from '../core/html';
 import { t } from '../services/i18n';
 import { lint, applyRewrite, normaliseDate, convertKRW } from '../core/lint';
 import { countryOf, standardsOf } from '../core/cvContext';

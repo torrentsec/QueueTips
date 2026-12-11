@@ -10,7 +10,7 @@
 import { COUNTRIES } from '../content/countries';
 import { ROLES } from '../content/roles';
 import { t } from '../services/i18n';
-import { esc } from './html';
+import { esc } from '../core/html';
 
 /** Grid of country cards. Each card shows the document name, usual length and spelling. Default: UK. */
 export function countryGrid(selected: string | undefined): string {

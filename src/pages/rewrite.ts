@@ -19,7 +19,7 @@
 
 import { UI } from '../content/ui';
 import { isCurrent } from '../content/native';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { getLang, t } from '../services/i18n';
 import * as store from '../services/store';
 import { countryOf, standardsOf } from '../core/cvContext';

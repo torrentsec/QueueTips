@@ -10,7 +10,7 @@
 import { UI } from '../content/ui';
 import { copyText } from '../services/clipboard';
 import { t } from '../services/i18n';
-import { esc } from './html';
+import { esc } from '../core/html';
 
 /** How long the button says "Copied!" before returning to "Copy". */
 const CONFIRM_MS = 1500;

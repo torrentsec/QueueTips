@@ -1,5 +1,5 @@
 /**
- * Tests for reading uploaded CV files (src/core/files).
+ * Tests for reading uploaded CV files (src/core/files and src/services/cvFile.ts).
  *
  * Fixtures in test/fixtures/ are small real files: cv.docx (made with the docx library, with a header
  * and an experience table), cv.hwpx (a minimal Hangul archive), old.doc (an old binary Word header),
@@ -9,8 +9,8 @@
  */
 import { readFileSync } from 'node:fs';
 import { docxToText, hwpxToText, xmlToText } from '../src/core/files/officeText';
-import { itemsToLines } from '../src/core/files/pdfText';
-import { readCvFile } from '../src/core/files';
+import { itemsToLines } from '../src/core/files/pdfLayout';
+import { readCvFile } from '../src/services/cvFile';
 import { convertKoreanCV } from '../src/core/parse';
 
 let fail = 0;

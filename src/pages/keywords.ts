@@ -12,7 +12,7 @@
 
 import { UI } from '../content/ui';
 import { ROLES } from '../content/roles';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { t } from '../services/i18n';
 import * as store from '../services/store';
 import { roleOf } from '../core/cvContext';

@@ -104,11 +104,18 @@
 - Table rows from files are joined with " | " on one line; header rows are skipped and long duty cells become bullets, because Korean CVs are usually tables.
 - Old binary .doc and .hwp, scanned PDFs and password-protected PDFs are detected by their first bytes and get a specific how-to-fix message instead of a generic error.
 - Only the Korean pdf.js character maps (about 240 KB) are shipped, copied at build time, for older Korean PDFs without Unicode font tables.
-- The code is layered (content and core are pure, services hold every browser side effect, ui holds shared view helpers, pages only draw and wire events), and a test fails the build if a layer imports one above it or the pure layers touch the browser.
-- Logic that pages used to do inline (phrase bank, cover letter lines, keyword scoring, import review, rewriter advice, fix targets, builder steps, adding bullets and skills) moved to small core modules, each with unit tests, so there is one copy of each rule.
+- The code is layered (content and core are pure, services are the only code that touches storage, the clipboard, downloads, printing and file reading, ui holds shared view helpers, pages only draw and wire events), and a test in `npm test` fails if a layer imports one above it or the pure layers touch the browser.
+- Logic that pages used to do inline (phrase bank, cover letter lines, keyword scoring, import review, rewriter advice, fix targets, builder steps, adding bullets and skills) moved to small core modules, with unit tests in test/core.test.ts, so there is one copy of each rule.
 - The check rules take the page count as an argument instead of measuring the CV themselves, so they stay pure; the page measures it from the preview.
 - Word export returns a file and the page saves it, so export code never touches the browser's download machinery.
 - The builder step to open is shared state in services/builderNav.ts, so the home, examples and check pages can send people to a step without importing the builder.
-- The builder page is split into its step forms and the page itself, because one 460-line file mixed markup, events and rules.
+- The builder page is split into its step forms and the page itself, because one 493-line file mixed markup, events and rules.
 - Every file has a header comment and every exported function a doc comment, written for someone new to the code, because the code will be maintained by people who did not write it.
 - The check page's Fix button for referees opened the name field on another step, because the rule's title mentions contact details; referee rules are now matched first.
+- Reading the URL hash moved to core/hashRoute.ts with tests, and going from no hash to "#/" now counts as a page change, so clicking the logo on first load moves focus to the heading.
+- The layer test reads imports with a small lexer instead of regexes over raw text, so strings, comments, dynamic imports and `globalThis.localStorage` cannot slip past it; it checks itself against known tricks first.
+- HTML escaping moved from ui to core, because templates need it and ui imports templates; templates and export may now use only core and content.
+- Reading uploaded files is split: detecting the format, .docx/.hwpx text and PDF line layout are pure core code; pdf.js and the upload flow are services, because pdf.js needs a worker and character maps served by the site.
+- The Node tests no longer fake a window object; with the browser code out of core they run without one.
+- The AI prompts page reuses the shared copy helper instead of its own copy of the "Copied" logic.
+- A check's Fix target says whether it is an input or the referees switch, instead of a magic field name; the defaults for a new layout and cover letter are frozen so they cannot be changed by accident.

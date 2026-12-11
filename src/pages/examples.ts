@@ -12,7 +12,7 @@
 import { EXAMPLE_COUNT, EXEMPLARS, levelsFor } from '../content/exemplars';
 import { ROLES, getRole } from '../content/roles';
 import { UI } from '../content/ui';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { t } from '../services/i18n';
 import * as store from '../services/store';
 import { setBuilderStep } from '../services/builderNav';

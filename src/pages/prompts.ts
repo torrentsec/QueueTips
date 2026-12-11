@@ -13,7 +13,7 @@
 
 import { countryOf, roleOf } from '../core/cvContext';
 import { UI } from '../content/ui';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { t } from '../services/i18n';
 import { getActive } from '../services/store';
 import { copyText } from '../services/clipboard';

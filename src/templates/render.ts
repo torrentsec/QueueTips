@@ -19,7 +19,7 @@
 import { officialLine } from '../content/native';
 import type { CVContent, CountryProfile, CoverLetter, LayoutChoice, RoleProfile, SectionKey, TemplateDef } from '../types';
 import { ACCENTS } from './accents';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { refereePlan, workRightsLabel } from '../core/cvContext';
 import { coverLines } from '../core/coverLetter';
 

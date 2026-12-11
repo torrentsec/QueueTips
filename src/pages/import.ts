@@ -15,10 +15,11 @@
  */
 
 import { UI } from '../content/ui';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { t } from '../services/i18n';
 import { getActive, create, save } from '../services/store';
-import { ACCEPTED_FILES, readCvFile } from '../core/files';
+import { ACCEPTED_FILES } from '../core/files';
+import { readCvFile } from '../services/cvFile';
 import { reviewImport, EXCERPT_LENGTH, type FlagMatch } from '../core/importReview';
 import { convertKoreanCV } from '../core/parse';
 

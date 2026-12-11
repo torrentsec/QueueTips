@@ -14,7 +14,7 @@
 
 import { LANDING } from '../content/landing';
 import { UI } from '../content/ui';
-import { esc } from '../ui/html';
+import { esc } from '../core/html';
 import { t } from '../services/i18n';
 import * as store from '../services/store';
 import { setBuilderStep } from '../services/builderNav';

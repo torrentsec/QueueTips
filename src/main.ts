@@ -22,7 +22,8 @@ import { getActive } from './services/store';
 import { localise } from './core/spelling';
 import { countryOf } from './core/cvContext';
 import { UI } from './content/ui';
-import { GROUPS, ROUTES, groupOf, icon, parseHash } from './routes';
+import { GROUPS, ROUTES, groupOf, icon } from './routes';
+import { pageChanged, parseHash } from './core/hashRoute';
 
 // Every t() call passes its text through the active CV's country: CV → résumé, British → American spelling.
 setTransform((text, lang) => localise(text, countryOf(getActive()), lang));
@@ -112,9 +113,8 @@ let lastHash = location.hash;
 window.addEventListener('hashchange', () => {
   // Only a new page gets the transition and the focus move; a new argument on the same page
   // (#/rewrite/0.1 → #/rewrite/0.2) just redraws.
-  const pageChanged = parseHash(location.hash).page !== parseHash(lastHash).page;
   // Two frames: one for the transition to start, one for the new page to lay out.
-  if (pageChanged) transition(() => { route(); requestAnimationFrame(() => requestAnimationFrame(focusView)); });
+  if (pageChanged(lastHash, location.hash)) transition(() => { route(); requestAnimationFrame(() => requestAnimationFrame(focusView)); });
   else route();
   if (location.hash !== lastHash) window.scrollTo(0, 0);
   lastHash = location.hash;

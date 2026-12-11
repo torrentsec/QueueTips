@@ -12,7 +12,7 @@
  * Everything is escaped, so guide text can never inject markup.
  */
 
-import { esc } from './html';
+import { esc } from '../core/html';
 
 /** Convert guide text to paragraphs and bullet lists. */
 export function textToHtml(text: string): string {

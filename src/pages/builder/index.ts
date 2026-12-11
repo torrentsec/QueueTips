@@ -25,7 +25,7 @@ import * as store from '../../services/store';
 import { printAs } from '../../services/print';
 import { downloadBlob, downloadText } from '../../services/download';
 import { builderStep, setBuilderStep, takePendingFocus } from '../../services/builderNav';
-import { esc } from '../../ui/html';
+import { esc } from '../../core/html';
 import { applyLintAction, isLintPath, lintBody } from '../../ui/lintPanel';
 import { renderFor, templateOf } from '../../ui/cvPreview';
 import { countryOf, firstSection, layoutOf, roleOf } from '../../core/cvContext';
