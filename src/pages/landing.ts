@@ -18,7 +18,7 @@ export function renderLanding(el: HTMLElement): void {
           <a class="btn btn-lg" href="#/import">${t(UI.importLink)}</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="sheet">${renderFor(store.getActive(), { sampleIfBlank: true })}</div></div>
+      <div class="hero-art" aria-hidden="true"><div class="sheet">${renderFor(store.getActive(), { sampleIfSparse: true })}</div></div>
     </section>
     <section class="pick"><h2><span class="num">1</span>${t(UI.pickCountry).replace(/^\d+\.\s*/, '')}</h2><p class="muted small">${t(UI.countryIntro)}</p>${countryGrid(store.getActive().countryId)}</section>
     <section class="pick"><h2><span class="num">2</span>${t(UI.pickRole).replace(/^\d+\.\s*/, '')}</h2><p class="muted small">${t(UI.roleIntro)}</p>${roleGrid(store.getActive().roleId)}

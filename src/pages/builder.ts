@@ -17,6 +17,7 @@ let step: Step = 'country';
 /** Open the builder on a given step (used by the landing page role picker). */
 export const setStep = (s: Step): void => { step = s; };
 let pendingFocus: string | null = null;
+let nextFocus: string | null = null;
 /** Open a step and focus a field in it (used by the checker's Fix buttons). */
 export const setStepFocus = (s: Step, selector: string): void => { step = s; pendingFocus = selector; };
 /** First content step after picking a role, so a new user walks the steps in order. */
@@ -24,8 +25,8 @@ export const firstSection = (cv: CV): Step => roleOf(cv).sectionOrder[0];
 const motion = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 const focusKey = (a: HTMLElement): string | null => {
   if (a.id) return `#${CSS.escape(a.id)}`;
-  for (const at of Array.from(a.attributes)) if (at.name.startsWith('data-')) return `[${at.name}="${CSS.escape(at.value)}"]`;
-  return null;
+  const sel = Array.from(a.attributes).filter((at) => at.name.startsWith('data-')).map((at) => `[${at.name}="${CSS.escape(at.value)}"]`).join('');
+  return sel || null;
 };
 const en = (s: string): Bi => ({ en: s, ko: s });
 const list = (items: string[]): string => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
@@ -322,10 +323,13 @@ export function renderBuilder(el: HTMLElement): void {
   /** Re-render, then put focus back on the same control (by id or data-* key) so keyboard users keep their place. */
   const rerender = (): void => {
     const a = document.activeElement as HTMLElement | null;
-    const key = a && el.contains(a) ? focusKey(a) : null;
+    const key = nextFocus ?? (a && el.contains(a) ? focusKey(a) : null);
+    nextFocus = null;
     renderBuilder(el);
     const back = key ? el.querySelector<HTMLElement>(key) : null;
     if (back) back.focus({ preventScroll: true });
+    // The control is gone (e.g. a role card after moving on): land on the step's first field instead of <body>.
+    else if (key) el.querySelector<HTMLElement>('.form input, .form textarea, .form select, .form button')?.focus({ preventScroll: true });
   };
   const commit = (): void => { store.save(cv, true); rerender(); };
   let pcTimer: number | undefined;
@@ -406,12 +410,18 @@ export function renderBuilder(el: HTMLElement): void {
     if (!b) return;
     const items = (b.dataset.kind === 'experience' ? cv.experience : cv.education) as unknown[];
     const i = Number(b.dataset.i);
+    const k = b.dataset.kind!;
     if (b.dataset.act === 'add') items.push(b.dataset.kind === 'experience' ? store.emptyExperience() : store.emptyEducation());
-    else if (b.dataset.act === 'remove') { if (!confirm(t(UI.confirmRemove))) return; items.splice(i, 1); }
-    else {
+    else if (b.dataset.act === 'remove') {
+      if (!confirm(t(UI.confirmRemove))) return;
+      items.splice(i, 1);
+      nextFocus = items.length ? `[data-act="remove"][data-kind="${k}"][data-i="${Math.min(i, items.length - 1)}"]` : `[data-act="add"][data-kind="${k}"]`;
+    } else {
       const j = b.dataset.act === 'up' ? i - 1 : i + 1;
       if (j < 0 || j >= items.length) return;
       [items[i], items[j]] = [items[j], items[i]];
+      const dir = (j === 0 && b.dataset.act === 'up') || (j === items.length - 1 && b.dataset.act === 'down') ? (b.dataset.act === 'up' ? 'down' : 'up') : b.dataset.act;
+      nextFocus = `[data-act="${dir}"][data-kind="${k}"][data-i="${j}"]`; // follow the entry that moved
     }
     commit();
   });
@@ -448,7 +458,12 @@ export function renderBuilder(el: HTMLElement): void {
     try { const n = store.restoreJSON(await file.text()); alert(`${n} ${t(UI.restored)}`); rerender(); }
     catch { alert(t(UI.restoreFail)); }
   });
-  el.querySelector('#fab')!.addEventListener('click', () => {
+  const fab = el.querySelector<HTMLElement>('#fab')!;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { fab.classList.toggle('is-hidden', e.isIntersecting); }, { threshold: 0.15 })
+      .observe(el.querySelector('#preview')!);
+  }
+  fab.addEventListener('click', () => {
     const pv = el.querySelector<HTMLElement>('#preview')!;
     pv.scrollIntoView({ block: 'start', behavior: motion() });
   });

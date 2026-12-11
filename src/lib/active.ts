@@ -23,9 +23,13 @@ export const displayContent = (cv: CV): CVContent => (isBlank(cv) ? localiseSamp
 
 
 /** Render with an explicit template/layout (gallery) or the CV's own (preview). */
-export function renderFor(cv: CV, opts: { tpl?: TemplateDef; layout?: LayoutChoice; sampleIfBlank?: boolean } = {}): string {
+/** Enough written to be worth showing off (a summary and a job with a title); otherwise showcases use the sample. */
+export const isShowable = (cv: CV): boolean => !!cv.profile.summary.trim() && cv.experience.some((e) => e.title.trim());
+
+export function renderFor(cv: CV, opts: { tpl?: TemplateDef; layout?: LayoutChoice; sampleIfBlank?: boolean; sampleIfSparse?: boolean } = {}): string {
   const tpl = opts.tpl ?? templateOf(cv);
   const layout = { ...layoutOf(cv), ...opts.layout, templateId: tpl.id };
+  if (opts.sampleIfSparse && !isShowable(cv)) return renderCV(localiseSample(roleOf(cv).sample, countryOf(cv)), roleOf(cv), tpl, layout, countryOf(cv));
   return renderCV(opts.sampleIfBlank ? displayContent(cv) : cv, roleOf(cv), tpl, layout, countryOf(cv));
 }
 

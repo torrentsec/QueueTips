@@ -46,3 +46,5 @@
 - UX: control borders are ≥3:1 against the background (WCAG 1.4.11); quiet dividers stay light.
 - UX: picking a role continues to the first content step, not the last; the landing page selects the role and offers an explicit Continue.
 - UX: no Korean webfont is bundled (keeps the worker small); Korean falls back to Apple SD Gothic Neo / Malgun Gothic / Noto Sans KR.
+- UX: after a re-render that removes the focused control (role picked, entry deleted), focus lands on the nearest sensible control, never <body>.
+- UX: the landing hero shows the sample CV until the user's CV has a summary and a titled job.
