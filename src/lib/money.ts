@@ -1,0 +1,8 @@
+/** Approximate money for a CV: British style "c. £1.2m", North American style "~$1.2M". */
+export function fmtMoney(v: number, symbol: string, northAmerican: boolean): string {
+  const [n, u] = v >= 1e9 ? [+(v / 1e9).toFixed(1), 'bn'] : v >= 1e8 ? [Math.round(v / 1e6), 'm'] : v >= 1e6 ? [+(v / 1e6).toFixed(1), 'm']
+    : v >= 1e4 ? [Math.round(v / 1e3), 'k'] : [Math.round(v), ''];
+  const num = u ? `${n}${northAmerican ? (u === 'bn' ? 'B' : u.toUpperCase()) : u}` : (n as number).toLocaleString('en-GB');
+  return northAmerican ? `~${symbol}${num}` : `c. ${symbol}${num}`;
+}
+export const isNorthAmerican = (countryId: string): boolean => countryId === 'us' || countryId === 'ca';

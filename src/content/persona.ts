@@ -1,6 +1,7 @@
 /** Shared native-standard brief prepended to every AI prompt: persona, spelling, register, truthfulness, no Korean-English tells. */
 import type { CountryProfile } from '../types';
 import { getStandards } from './standards';
+import { spellingName } from '../lib/spelling';
 
 export const TELLS = ['in charge of', 'responsible for', 'participated in', 'as a member of', 'etc.', 'various', 'handphone', 'skill-up', 'had meetings with', 'made a plan', 'successfully', 'actively', 'best', 'outstanding', 'English (fluent)', 'TOEIC', 'OPIc'];
 
@@ -9,7 +10,7 @@ export function nativeBrief(c: CountryProfile, roleLabel: string): string {
   const role = /^other/i.test(roleLabel) ? 'my target role' : `${roleLabel} roles`;
   return [
     `You are a senior recruiter and native-speaking hiring manager in ${/^United/.test(c.name.en) ? 'the ' : ''}${c.name.en} for ${role}.`,
-    `Write exactly as a native-born ${c.adjective} professional would: ${c.spelling === 'en-US' ? 'US' : 'British'} spelling, dates as "${c.dateFormat}".`,
+    `Write exactly as a native-born ${c.adjective} professional would: ${spellingName(c.spelling).en} spelling, dates as "${c.dateFormat}".`,
     `Register: ${s.register.summary.en}`,
     'Keep every fact true. Never invent numbers, employers, titles or results; if a figure is missing, ask me for it or leave a [PLACEHOLDER].',
     `The output must show no sign of translation from Korean. Avoid: ${TELLS.map((x) => `"${x}"`).join(', ')}. Start bullets with a strong past-tense verb (present tense for my current role), show scope and outcome, and do not over-claim or under-claim.`,

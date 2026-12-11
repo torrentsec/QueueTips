@@ -1,4 +1,4 @@
-import { localise } from './spelling';
+import { localiseSample } from './sample';
 import { getStandards } from '../content/standards';
 import type { CountryStandards } from '../types';
 import type { CV, CVContent, CountryProfile, LayoutChoice, RoleProfile, TemplateDef, TemplateId } from '../types';
@@ -18,16 +18,9 @@ export const layoutOf = (cv: CV): LayoutChoice => ({ ...DEFAULT_LAYOUT, ...cv.la
 export const templateOf = (cv: CV): TemplateDef => getTemplate(layoutOf(cv).templateId);
 
 /** Content to show: the user's own, or the role's sample if nothing has been written yet. */
-export const displayContent = (cv: CV): CVContent => (isBlank(cv) ? localiseDeep(roleOf(cv).sample, countryOf(cv)) : cv);
+export const displayContent = (cv: CV): CVContent => (isBlank(cv) ? localiseSample(roleOf(cv).sample, countryOf(cv)) : cv);
 
-/** Samples are written in UK English; other countries see them through the spelling + currency transform. */
-function localiseDeep<T>(v: T, c: CountryProfile): T {
-  if (c.id === 'uk') return v;
-  if (typeof v === 'string') return localise(v, c) as T;
-  if (Array.isArray(v)) return v.map((x) => localiseDeep(x, c)) as T;
-  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, localiseDeep(x, c)])) as T;
-  return v;
-}
+
 
 /** Render with an explicit template/layout (gallery) or the CV's own (preview). */
 export function renderFor(cv: CV, opts: { tpl?: TemplateDef; layout?: LayoutChoice; sampleIfBlank?: boolean } = {}): string {

@@ -167,7 +167,7 @@ export interface DocxConfig {
 
 /* ---------- Countries ---------- */
 export type CountryId = 'uk' | 'us' | 'ca' | 'au' | 'nz';
-export type Spelling = 'en-GB' | 'en-US';
+export type Spelling = 'en-GB' | 'en-US' | 'en-CA';
 export interface OfficialLink {
   label: Bi; url: string;
   /** ISO date the link was last checked */

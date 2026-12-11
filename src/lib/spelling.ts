@@ -1,4 +1,5 @@
 import { getStandards } from '../content/standards';
+import { fmtMoney, isNorthAmerican } from './money';
 import type { CountryProfile, Spelling } from '../types';
 
 /** en-GB -> en-US pairs (stems are matched as whole words, with simple suffixes). */
@@ -37,15 +38,22 @@ US2GB.delete('learned'); US2GB.delete('judgment');
 const keepCase = (src: string, out: string): string =>
   src === src.toUpperCase() && src.length > 1 ? out.toUpperCase() : src[0] === src[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;
 
+/** Canadian: -ize/-yze and "program" like the US, but -our/-re like Britain. */
+const caZe = (g: string): boolean => /(?:is|ys)(?:e|ed|es|ing|er|ers|ation|ations)$/.test(g) || /^programmes?$/.test(g);
+const CA = new Map<string, string>([...PAIRS.filter(([g]) => caZe(g)), ...[...US2GB].filter(([, g]) => !caZe(g))]);
+const mapFor = (s: Spelling): Map<string, string> => (s === 'en-US' ? GB2US : s === 'en-CA' ? CA : US2GB);
+export const spellingName = (s: Spelling): { en: string; ko: string } =>
+  s === 'en-US' ? { en: 'US', ko: '미국식' } : s === 'en-CA' ? { en: 'Canadian', ko: '캐나다식' } : { en: 'British', ko: '영국식' };
+
 /** Convert spelling of free text to the target variety. */
 export function respell(text: string, to: Spelling): string {
-  const map = to === 'en-US' ? GB2US : US2GB;
+  const map = mapFor(to);
   return text.replace(/[A-Za-z]+/g, (w) => { const r = map.get(w.toLowerCase()); return r ? keepCase(w, r) : w; });
 }
 
 /** Words written in the other variety, for the checker. */
 export function foreignSpellings(text: string, target: Spelling): string[] {
-  const map = target === 'en-US' ? GB2US : US2GB;
+  const map = mapFor(target);
   const found = new Set<string>();
   for (const w of text.match(/[A-Za-z]+/g) ?? []) { const r = map.get(w.toLowerCase()); if (r) found.add(`${w} → ${r}`); }
   return [...found];
@@ -59,6 +67,8 @@ export function localise(text: string, c: CountryProfile, lang: 'en' | 'ko' = 'e
   if (c.id === 'uk') return text;
   let s = respell(text, c.spelling);
   const theName = c.id === 'us' ? 'the US' : c.short;
+  const an = /^[AEIO]/.test(c.adjective) ? 'an' : 'a';
+  s = s.replace(/\b([Aa]) UK\b(?! ENIC| NARIC)/g, (_m, a: string) => `${a === 'A' ? an[0].toUpperCase() + an.slice(1) : an} ${c.adjective}`);
   s = s.replace(/\b[Tt]he UK\b(?! ENIC| NARIC)/g, theName).replace(/\bUK\b(?! ENIC| NARIC)/g, c.adjective);
   s = s.replace(/영국/g, c.name.ko);
   s = convertGBP(s, c);
@@ -74,7 +84,6 @@ export function convertGBP(text: string, c: CountryProfile): string {
   return text.replace(/(?:c\.\s*|~)?£(\d[\d,]*(?:\.\d+)?)(bn|m|k)?\b/g, (_m, n: string, u: string | undefined) => {
     const mult = u === 'bn' ? 1e9 : u === 'm' ? 1e6 : u === 'k' ? 1e3 : 1;
     const v = parseFloat(n.replace(/,/g, '')) * mult * rate;
-    const f = v >= 1e9 ? `${+(v / 1e9).toFixed(1)}bn` : v >= 1e6 ? `${+(v / 1e6).toFixed(1)}m` : v >= 1e4 ? `${Math.round(v / 1e3)}k` : Math.round(v).toLocaleString('en-GB');
-    return `c. ${symbol}${f}`;
+    return fmtMoney(v, symbol, isNorthAmerican(c.id));
   });
 }

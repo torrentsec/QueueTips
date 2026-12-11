@@ -2,7 +2,7 @@ import type { CountryProfile } from '../../types';
 import { standardChecks } from './rules';
 
 const CHECKED = '2026-12-11';
-const base = { maxPages: 2, docName: 'résumé', spelling: 'en-GB', short: 'Canada', referees: 'on-request' } as const;
+const base = { maxPages: 2, docName: 'résumé', spelling: 'en-CA', short: 'Canada', referees: 'on-request' } as const;
 
 export const ca: CountryProfile = {
   ...base,

@@ -1,6 +1,6 @@
 import type { CheckRule, CountryProfile, RefereesMode, Spelling } from '../../types';
 import { allText } from '../checker';
-import { foreignSpellings } from '../../lib/spelling';
+import { foreignSpellings, spellingName } from '../../lib/spelling';
 
 /** Country rule factories, so every CountryProfile states its rules the same way. */
 export const lengthRule = (maxPages: number, docName: string): CheckRule => ({
@@ -18,12 +18,14 @@ export const lengthRule = (maxPages: number, docName: string): CheckRule => ({
 
 export const spellingRule = (spelling: Spelling): CheckRule => ({
   id: 'spelling', weight: 8,
-  title: spelling === 'en-US' ? { en: 'US spelling', ko: '미국식 철자' } : { en: 'British spelling', ko: '영국식 철자' },
+  title: { en: `${spellingName(spelling).en} spelling`, ko: `${spellingName(spelling).ko} 철자` },
   run: (cv) => {
     const found = foreignSpellings(allText(cv), spelling);
     return {
       pass: found.length === 0,
-      fix: spelling === 'en-US'
+      fix: spelling === 'en-CA'
+        ? { en: 'Use Canadian spelling (-ize and "program", but -our and -re) and set your spell checker to English (Canada).', ko: '캐나다식 철자(-ize, program, 그러나 -our, -re)를 쓰고 맞춤법 검사 언어를 English (Canada)로 설정하세요.' }
+        : spelling === 'en-US'
         ? { en: 'Use US spelling (-ize, -or, -er) and set your spell checker to English (US).', ko: '미국식 철자(-ize, -or, -er)를 쓰고 맞춤법 검사 언어를 English (US)로 설정하세요.' }
         : { en: 'Use British spelling (-ise, -our, -re) and set your spell checker to English (UK).', ko: '영국식 철자(-ise, -our, -re)를 쓰고 맞춤법 검사 언어를 English (UK)로 설정하세요.' },
       detail: found.length ? `Change: ${found.slice(0, 8).join('; ')}` : undefined,

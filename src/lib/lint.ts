@@ -4,7 +4,8 @@
  */
 import type { LintContext, LintIssue, StandardRuleId } from '../types';
 import { PHRASES, WEAK_OPENERS } from '../content/lint';
-import { foreignSpellings, respell } from './spelling';
+import { foreignSpellings, respell, spellingName } from './spelling';
+import { fmtMoney } from './money';
 import { CV_VERBS, cap, fromIng, fromPast, fromPresent, past } from './verbs';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -79,7 +80,7 @@ function spellingIssues(text: string, ctx: LintContext): LintIssue[] {
   const re = /[A-Za-z]+/g;
   for (let m = re.exec(text); m; m = re.exec(text)) {
     if (wrong.has(m[0].toLowerCase())) out.push({ rule: 'spelling', start: m.index, end: m.index + m[0].length,
-      message: { en: `Use ${ctx.country.spelling === 'en-US' ? 'US' : 'British'} spelling.`, ko: `${ctx.country.spelling === 'en-US' ? '미국식' : '영국식'} 철자를 쓰세요.` },
+      message: { en: `Use ${spellingName(ctx.country.spelling).en} spelling.`, ko: `${spellingName(ctx.country.spelling).ko} 철자를 쓰세요.` },
       rewrites: [respell(m[0], ctx.country.spelling)] });
   }
   return out;
@@ -127,7 +128,9 @@ export function lint(text: string, ctx: LintContext): LintIssue[] {
 
 /** Apply one rewrite and tidy spacing/capitalisation. */
 export function applyRewrite(text: string, issue: LintIssue, choice = 0): string {
-  const rep = issue.rewrites[choice] ?? '';
+  let rep = issue.rewrites[choice] ?? '';
+  // mid-sentence: keep the original lower case ("… and made a plan" -> "… and developed a plan")
+  if (issue.start > 0 && /^[a-z]/.test(text[issue.start] ?? '') && /^[A-Z][a-z]/.test(rep)) rep = rep[0].toLowerCase() + rep.slice(1);
   let s = text.slice(0, issue.start) + rep + text.slice(issue.end);
   s = s.replace(/\s{2,}/g, ' ').replace(/\s+([,.;:])/g, '$1').replace(/^[,;:\s]+/, '').replace(/\bthe the\b/gi, 'the');
   return s ? s[0].toUpperCase() + s.slice(1) : s;
@@ -155,13 +158,12 @@ export function normaliseDate(d: string): string | null {
 }
 
 /** Convert a KRW amount in text to the local currency (approximate, "c."). */
-export function convertKRW(text: string, krwPerUnit: number, symbol: string): { match: string; replacement: string } | null {
+export function convertKRW(text: string, krwPerUnit: number, symbol: string, northAmerican = false): { match: string; replacement: string } | null {
   const m = /(?:₩|KRW\s?)\s?([\d,.]+)\s*(억|만|billion|bn|million|m)?|([\d,.]+)\s*(억|만)?\s*(?:원|KRW|won)(?![A-Za-z])/i.exec(text);
   if (!m) return null;
   const num = parseFloat((m[1] ?? m[3]).replace(/,/g, ''));
   const unit = (m[2] ?? m[4] ?? '').toLowerCase();
   const mult = unit === '억' ? 1e8 : unit === '만' ? 1e4 : unit === 'billion' || unit === 'bn' ? 1e9 : unit === 'million' || unit === 'm' ? 1e6 : 1;
   const local = (num * mult) / krwPerUnit;
-  const fmt = local >= 1e6 ? `${(local / 1e6).toFixed(local >= 1e7 ? 0 : 1).replace(/\.0$/, '')}m` : local >= 1e4 ? `${Math.round(local / 1e3)}k` : Math.round(local).toLocaleString('en-GB');
-  return { match: m[0], replacement: `c. ${symbol}${fmt}` };
+  return { match: m[0], replacement: fmtMoney(local, symbol, northAmerican) };
 }

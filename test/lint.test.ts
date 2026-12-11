@@ -59,7 +59,7 @@ eq(normaliseDate('03/2021'), 'Mar 2021', 'date mm/yyyy');
 eq(convertKRW('Managed a ₩850만 budget', 1850, '£')?.replacement, 'c. £4,595', 'krw 만');
 eq(convertKRW('Managed a 20억 원 budget', 1850, '£')?.replacement, 'c. £1.1m', 'krw 억');
 eq(lint('Led a team of 6 engineers to cut costs by 15%', ctx('uk')).length, 0, 'clean sentence passes');
-eq(convertGBP('saving c. £1.4m a year', getCountry('us')), 'saving c. $1.9m a year', 'gbp->usd');
+eq(convertGBP('saving c. £1.4m a year', getCountry('us')), 'saving ~$1.9M a year', 'gbp->usd');
 eq(convertGBP('a £500k budget', getCountry('au')), 'a c. A$1m budget', 'gbp->aud');
 console.log(fail ? `${fail} failure(s)` : `all ${CASES.length} sentences + helpers pass`);
 process.exit(fail ? 1 : 0);
