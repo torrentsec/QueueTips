@@ -137,7 +137,9 @@ export const UI = {
     done: b('done', '완료'), stepOf: b('Step', '단계'), showPreview: b('Preview', '미리보기'), backToForm: b('Back to editing', '편집으로'),
     fix: b('Fix', '고치기'), toFix: b('To fix', '고칠 항목'), passed: b('Passed', '통과'), allPass: b('Everything passes. Ready to send.', '모든 항목 통과. 보내도 좋아요.'),
     impact: b('impact', '영향도'), autosave: b('Saved on this device', '이 기기에 저장됨'), saving: b('Saving…', '저장 중…'),
-    skip: b('Skip to content', '본문으로 건너뛰기'),
+    skip: b('Skip to content', '본문으로 건너뛰기'), steps: b('CV steps', 'CV 작성 단계'),
+    impactLevels: [b('Low impact', '영향 낮음'), b('Medium impact', '영향 보통'), b('High impact', '영향 높음')],
+    continueRole: b('Continue with this role', '이 직무로 계속하기'),
   },
   nav2: {
     phrases: b('Phrases', '표현 모음'), interview: b('Interview', '면접'), phone: b('Phone screen', '전화 면접'),

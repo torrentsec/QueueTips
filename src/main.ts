@@ -41,7 +41,7 @@ const icon = (id: GroupId): string =>
 
 setTransform((text, lang) => localise(text, countryOf(getActive()), lang));
 const app = document.getElementById('app')!;
-app.innerHTML = `<a class="skip" href="#view"></a>
+app.innerHTML = `<a class="skip" href="#/"></a>
 <header class="site-head no-print">
   <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">Q</span>QueueTips</a>
   <nav class="gnav" aria-label="Main"></nav>
@@ -56,6 +56,16 @@ const gnav = app.querySelector<HTMLElement>('.gnav')!;
 const tabbar = app.querySelector<HTMLElement>('.tabbar')!;
 const lnav = app.querySelector<HTMLElement>('.lnav')!;
 const view = app.querySelector<HTMLElement>('#view')!;
+
+// The skip link must not change the hash (the router would read it as a page name).
+app.querySelector('.skip')!.addEventListener('click', (ev) => { ev.preventDefault(); focusView(); });
+const focusView = (): void => {
+  const a = document.activeElement;
+  if (a && a !== document.body && view.contains(a)) return; // the page already placed focus (e.g. a Fix link)
+  const target = view.querySelector<HTMLElement>('h1') ?? view;
+  target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+};
 
 app.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) =>
   btn.addEventListener('click', () => setLang(btn.dataset.lang === 'en' ? 'en' : 'ko')));
@@ -77,6 +87,8 @@ function route(): void {
   view.className = `page page-${name || 'home'}`;
   if (page) page(view, arg ? decodeURIComponent(arg) : undefined);
   else view.innerHTML = `<p>${t(UI.notFound)}</p>`;
+  const item = g.items.find(([r]) => r === name);
+  document.title = item && name ? `${t(item[1])} · QueueTips` : 'QueueTips';
 }
 
 /** Cross-fade between pages where View Transitions are supported; plain swap elsewhere. */
@@ -89,7 +101,8 @@ const transition = (fn: () => void): void => {
 let lastHash = location.hash;
 window.addEventListener('hashchange', () => {
   const pageChanged = location.hash.split('/')[1] !== lastHash.split('/')[1];
-  if (pageChanged) transition(route); else route();
+  // Move focus to the new page so keyboard and screen-reader users start at its heading.
+  if (pageChanged) transition(() => { route(); requestAnimationFrame(() => requestAnimationFrame(focusView)); }); else route();
   if (location.hash !== lastHash) window.scrollTo(0, 0);
   lastHash = location.hash;
 });
