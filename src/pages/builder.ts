@@ -69,7 +69,7 @@ function roleHelp(role: RoleProfile, s: SectionKey): string {
   switch (s) {
     case 'profile': return `<div class="tip"><h4>${t(UI.profileTips)}</h4><p>${esc(t(role.profileGuidance))}</p>
       <details class="help"><summary>${t(UI.examples)}</summary>${role.exampleProfiles.map((x) => `<p class="small">${esc(L(x))}</p>`).join('')}</details></div>`;
-    case 'experience': return `<div class="tip"><details class="help" open><summary>${t(UI.bulletPairsH)}</summary>
+    case 'experience': return `<div class="tip"><details class="help"><summary>${t(UI.bulletPairsH)}</summary>
         <table class="pairs">${role.bulletPairs.map((b) => `<tr><td>${esc(b.before)}</td><td>→</td><td>${esc(L(b.after))}</td></tr>`).join('')}</table></details>
       <details class="help"><summary>${t(UI.titleMapH)}</summary>
         <table class="pairs">${role.titleMap.map((m) => `<tr><td>${esc(m.ko)}</td><td>→</td><td><strong>${esc(L(m.uk))}</strong>${m.note ? ` <span class="muted">${esc(m.note)}</span>` : ''}</td></tr>`).join('')}</table></details>
@@ -233,39 +233,78 @@ async function exportWord(cv: CV): Promise<void> {
   } catch (e) { console.error(e); alert(t(UI.wordFail)); }
 }
 
+/** Completion state per step, for the stepper and progress bar (goal-gradient). */
+function stepDone(cv: CV, s: Step): boolean {
+  const has = (x?: string) => !!x && x.trim().length > 0;
+  switch (s) {
+    case 'country': return !!cv.countryId;
+    case 'role': return !!cv.roleId;
+    case 'profile': return has(cv.profile.fullName) && has(cv.profile.email) && has(cv.profile.summary);
+    case 'experience': return cv.experience.some((e) => has(e.title) && e.bullets.filter(has).length >= 2);
+    case 'education': return cv.education.some((e) => has(e.qualification));
+    case 'skills': return cv.skills.filter(has).length >= 3;
+    case 'extras': return has(cv.extras.languages);
+    case 'layout': return !!cv.layout;
+  }
+}
+
 export function renderBuilder(el: HTMLElement): void {
   const cv = store.getActive();
   const role = roleOf(cv);
   const steps: Step[] = ['country', 'role', ...role.sectionOrder, 'layout'];
   const label = (s: Step): string => s === 'country' ? t(UI.countryStep) : s === 'role' ? t(UI.roleStep) : s === 'layout' ? t(UI.layoutStep) : t(UI.steps[s]);
+  const i = steps.indexOf(step);
+  const doneCount = steps.filter((x) => stepDone(cv, x)).length;
+  const prev = steps[i - 1], next = steps[i + 1];
   el.innerHTML = `<div class="toolbar no-print">
-      <label class="field inline"><span>${t(UI.version)}</span><select id="ver">${store.list().map((c) =>
-        `<option value="${c.id}"${c.id === cv.id ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}</select></label>
-      <button class="btn btn-sm" data-v="new">${t(UI.newCv)}</button>
-      <button class="btn btn-sm" data-v="dup">${t(UI.duplicate)}</button>
-      <button class="btn btn-sm" data-v="ren">${t(UI.rename)}</button>
-      <button class="btn btn-sm btn-danger" data-v="del">${t(UI.del)}</button>
-      <button class="btn btn-sm" data-v="backup">${t(UI.backup)}</button>
-      <label class="btn btn-sm">${t(UI.restore)}<input type="file" id="restore" accept="application/json,.json" hidden></label>
-      <button class="btn" id="word">${t(UI.downloadWord)}</button>
-      <button class="btn btn-primary" id="print" title="${esc(t(UI.printHint))}">${t(UI.download)}</button>
+      <div class="tb-group">
+        <select id="ver" aria-label="${esc(t(UI.version))}">${store.list().map((c) =>
+          `<option value="${c.id}"${c.id === cv.id ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}</select>
+        <button type="button" class="btn btn-icon" popovertarget="vmenu" aria-label="${esc(t(UI.ux.manage))}" title="${esc(t(UI.ux.manage))}">⋯</button>
+        <div id="vmenu" popover class="menu" role="menu">
+          <button class="menu-item" data-v="new">${t(UI.newCv)}</button>
+          <button class="menu-item" data-v="dup">${t(UI.duplicate)}</button>
+          <button class="menu-item" data-v="ren">${t(UI.rename)}</button>
+          <hr><button class="menu-item" data-v="backup">${t(UI.backup)}</button>
+          <label class="menu-item">${t(UI.restore)}<input type="file" id="restore" accept="application/json,.json" hidden></label>
+          <hr><button class="menu-item danger" data-v="del">${t(UI.del)}</button>
+        </div>
+        <span class="save-chip" id="saved" aria-live="polite">${t(UI.ux.autosave)}</span>
+      </div>
+      <div class="tb-group tb-export">
+        <button class="btn" id="word">Word</button>
+        <button class="btn btn-primary" id="print" title="${esc(t(UI.printHint))}">PDF</button>
+      </div>
     </div>
     <dialog id="worddlg"><p>${t(UI.wordTwoCol)}</p><form method="dialog" class="actions">
       <button class="btn" value="cancel">${t(UI.cancel)}</button><button class="btn btn-primary" value="go">${t(UI.wordGo)}</button></form></dialog>
     <div class="builder">
       <div class="editor no-print">
-        <p class="small">${t(UI.countryNow)}: <strong>${esc(t(countryOf(cv).name))}</strong> · ${t(UI.roleNow)}: <strong>${esc(t(role.label))}</strong></p>
-        <div class="tabs" role="tablist">${steps.map((s) =>
-          `<button role="tab" data-step="${s}" aria-selected="${s === step}">${label(s)}</button>`).join('')}</div>
-        <p class="muted small">${t(UI.englishOnly)} <span id="saved"></span></p>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${doneCount}"
+          aria-label="${doneCount}/${steps.length} ${esc(t(UI.ux.done))}"><span style="--p:${(doneCount / steps.length) * 100}%"></span></div>
+        <div class="stepper" role="tablist">${steps.map((s, n) =>
+          `<button role="tab" data-step="${s}" aria-selected="${s === step}" class="${stepDone(cv, s) ? 'is-done' : ''}">
+            <span class="dot" aria-hidden="true">${stepDone(cv, s) ? '✓' : n + 1}</span>${label(s)}</button>`).join('')}</div>
+        <p class="context small"><span>${esc(t(countryOf(cv).name))}</span><span>${esc(t(role.label))}</span><span class="muted">${t(UI.englishOnly)}</span></p>
         <form class="form" autocomplete="off">${stepForm(cv, role)}</form>
-        <p class="muted small">${t(UI.printHint)}</p>
+        <div class="step-nav">
+          ${prev ? `<button type="button" class="btn btn-ghost" data-step="${prev}">← ${label(prev)}</button>` : '<span></span>'}
+          ${next ? `<button type="button" class="btn btn-primary" data-step="${next}">${t(UI.ux.next)}: ${label(next)} →</button>`
+            : `<a class="btn btn-primary" href="#/check">${t(UI.nav.check)} →</a>`}
+        </div>
       </div>
-      <div class="preview-wrap"><div class="muted small no-print">${t(UI.previewTitle)}</div>
-        <div id="pc">${pageInfo(cv)}</div>
+      <div class="preview-wrap" id="preview"><div class="preview-head no-print"><span>${t(UI.previewTitle)}</span><span id="pc">${pageInfo(cv)}</span></div>
         <div class="sheet" id="sheet">${renderFor(cv)}</div></div>
-    </div>`;
+    </div>
+    <a class="fab no-print" href="#preview" id="fab">${t(UI.ux.showPreview)}</a>`;
 
+  const vmenu = el.querySelector<HTMLElement>('#vmenu')!;
+  vmenu.addEventListener('toggle', (ev) => {
+    if ((ev as ToggleEvent).newState !== 'open') return;
+    const r = el.querySelector<HTMLElement>('[popovertarget="vmenu"]')!.getBoundingClientRect();
+    vmenu.style.top = `${r.bottom + 6}px`;
+    vmenu.style.left = `${Math.max(8, Math.min(r.left, innerWidth - vmenu.offsetWidth - 8))}px`;
+  });
   const sheet = el.querySelector<HTMLElement>('#sheet')!;
   const pc = el.querySelector<HTMLElement>('#pc')!;
   const saved = el.querySelector<HTMLElement>('#saved')!;
@@ -290,7 +329,8 @@ export function renderBuilder(el: HTMLElement): void {
         if (box) box.innerHTML = lintBody(cv, lp);
       }, 400);
     }
-    saved.textContent = `· ${t(UI.saved)}`;
+    saved.textContent = t(UI.ux.autosave);
+    saved.classList.remove('pulse'); void saved.offsetWidth; saved.classList.add('pulse');
   });
   el.querySelector('.form')!.addEventListener('submit', (ev) => ev.preventDefault());
   // selects, checkboxes and the English helper commit on change (they also re-render dependent hints)
@@ -359,7 +399,12 @@ export function renderBuilder(el: HTMLElement): void {
   });
 
   el.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-    b.addEventListener('click', () => { step = b.dataset.step as Step; rerender(); }));
+    b.addEventListener('click', () => {
+      const fromBottom = !!b.closest('.step-nav');
+      step = b.dataset.step as Step; rerender();
+      if (fromBottom) el.querySelector('.stepper')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      el.querySelector<HTMLElement>(`.stepper [data-step="${step}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }));
 
   el.querySelector<HTMLSelectElement>('#ver')!.addEventListener('change', (ev) => {
     store.save(cv, true);
