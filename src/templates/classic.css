@@ -2,7 +2,7 @@
 .cv.tpl-classic .cv-head { text-align: center; padding-bottom: 3mm; border-bottom: .75pt solid #555; }
 .cv.tpl-classic .cv-name { font-size: 22pt; font-weight: 600; letter-spacing: .02em; }
 .cv.tpl-classic .cv-headline { color: #444; font-style: italic; }
-.cv.tpl-classic .cv-contact { color: #444; }
+.cv.tpl-classic .cv-contact { color: #444; width: fit-content; max-width: 100%; margin-inline: auto; } /* centred as a block so wrapped lines start at its left edge, where a leading separator is clipped */
 .cv.tpl-classic .cv-sec > h2 { color: #111; font-size: 11pt; letter-spacing: .1em; border-bottom: .5pt solid #888; }
 .cv.tpl-classic .cv-role { font-weight: 700; }
 .cv.tpl-classic .cv-org { font-style: italic; }

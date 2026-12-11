@@ -46,8 +46,9 @@ export function renderCV(cv: CVContent, role: RoleProfile, tpl: TemplateDef, lay
   const style = `--accent:${accent};--font-head:${fonts.heading};--font-body:${fonts.body}`;
 
   const links = [p.linkedin, p.github, p.portfolio].filter(has).map((l) => `<span class="cv-link">${esc(l)}</span>`);
+  // Each item carries its own separator, so the line can wrap between items; a separator that would start a line is clipped (base.css).
   const contact = [p.location, p.phone, p.email].filter(has).map((x) => `<span>${esc(x)}</span>`).concat(links)
-    .join('<span class="sep">|</span>');
+    .map((x, i) => `<span class="ci">${i ? '<span class="sep"> | </span>' : ''}${x}</span>`).join('');
   const head = `<header class="cv-head">
     <h1 class="cv-name">${has(p.fullName) ? esc(p.fullName) : '<span class="cv-ph">Your Name</span>'}</h1>
     ${has(p.headline) ? `<div class="cv-headline">${esc(p.headline)}</div>` : ''}

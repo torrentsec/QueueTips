@@ -14,9 +14,9 @@
 .cv-head { margin-bottom: var(--gap); break-inside: avoid; }
 .cv-name { font-size: 20pt; line-height: 1.1; margin: 0; font-weight: 700; }
 .cv-headline { font-size: 11.5pt; color: #333; margin-top: 1mm; }
-.cv-contact { font-size: 9.5pt; color: #444; margin-top: 1.5mm; overflow-wrap: anywhere; }
-.cv-contact > span { white-space: nowrap; }
-.cv-contact .sep { color: #999; padding: 0 1.2mm; }
+.cv-contact { font-size: 9.5pt; color: #444; margin-top: 1.5mm; display: flex; flex-wrap: wrap; column-gap: 3.4mm; overflow: hidden; }
+.cv-contact .ci { position: relative; white-space: nowrap; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.cv-contact .sep { position: absolute; left: -3.4mm; width: 3.4mm; text-align: center; color: #999; white-space: pre; }
 .cv-ph { color: #bbb; }
 .cv-sec { margin-top: var(--gap); }
 .cv-sec > h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .07em; color: var(--accent);
