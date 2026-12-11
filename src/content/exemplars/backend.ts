@@ -53,7 +53,7 @@ export const backendExemplars: RoleExemplars = {
     education: [
       {
         id: 'e1', qualification: 'BSc Computer Science and Engineering', institution: 'Seoul National University', location: 'Seoul, South Korea',
-        start: 'Mar 2012', end: 'Feb 2018', details: 'GPA 3.8/4.3 (including mandatory military service, Mar 2014 – Dec 2015)',
+        start: 'Mar 2012', end: 'Feb 2018', details: 'Studies interrupted by mandatory military service (Mar 2014–Dec 2015). GPA 3.8/4.3',
       },
     ],
     skills: ['Java 17', 'Spring Boot', 'PostgreSQL', 'Redis', 'Apache Kafka', 'AWS (EC2, RDS, EKS)', 'Kubernetes and Docker', 'Terraform', 'Distributed systems design', 'OpenTelemetry and Grafana', 'REST and gRPC', 'CI/CD (Jenkins, GitHub Actions)'],
@@ -120,7 +120,7 @@ export const backendExemplars: RoleExemplars = {
       },
       {
         id: 'e2', qualification: 'BSc Computer Science', institution: 'Hanyang University', location: 'Seoul, South Korea',
-        start: 'Mar 2003', end: 'Feb 2009', details: 'GPA 4.1/4.5 (including mandatory military service, Mar 2005 – Dec 2006)',
+        start: 'Mar 2003', end: 'Feb 2009', details: 'Studies interrupted by mandatory military service (Mar 2005–Dec 2006). GPA 4.1/4.5',
       },
     ],
     skills: ['Go', 'Java', 'Distributed systems architecture', 'Apache Kafka', 'PostgreSQL and DynamoDB', 'AWS', 'Kubernetes', 'Site reliability engineering', 'Service-level objectives', 'API design (gRPC and REST)', 'Capacity planning', 'Technical mentoring'],

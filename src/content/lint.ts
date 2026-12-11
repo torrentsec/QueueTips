@@ -18,6 +18,8 @@ export interface PhraseRule {
 
 const b = (en: string, ko: string): Bi => ({ en, ko });
 /** "TF" (task force) is a Korean abbreviation. */
+/** "12-person team" -> "a team of 12" */
+const teamOf = (s: string): string => s.replace(/^(\d+)-(?:person|people|member|strong) (team|group|squad)$/i, 'a $2 of $1').replace(/^(?!a |an )(team|group|squad)\b/i, 'the $1');
 const tf = (s: string): string => s.replace(/\bTF(?:\s+team)?\b/g, 'taskforce').replace(/\s+/g, ' ').trim();
 
 export const PHRASES: PhraseRule[] = [
@@ -27,13 +29,16 @@ export const PHRASES: PhraseRule[] = [
     message: b('"Responsible for / in charge of" reads as a translated job description. Lead with a verb such as Managed, Led or Owned.', '번역된 직무 설명처럼 읽힙니다. Managed, Led, Owned 같은 동사로 시작하세요.') },
   { id: 'participated', rules: ['konglish', 'strong-verbs'], start: true, pattern: /^(?:participated in|took part in|was involved in|joined) (?:the (?=\d))?(the )?/i, rewrite: (m) => ['Contributed to ', 'Supported '].map((v) => v + (m[1] ?? '')),
     message: b('"Participated in" hides your contribution. Say what you delivered.', '"Participated in"은 내 기여를 감춥니다. 무엇을 해냈는지 쓰세요.') },
+  { id: 'worked-on-for', rules: ['strong-verbs', 'konglish'], start: true, pattern: /^worked on (?:the |a |an )?(.+?) for (\d[\d,.]*(?: million| thousand|m|k)? (?:users|customers|clients|members|merchants|subscribers))\b/i,
+    rewrite: (m) => [`Contributed to a ${m[1]} serving ${m[2]}`],
+    message: b('"Worked on" hides your part, and "for N users" is a literal translation. Say what you contributed and what the system serves.', '"Worked on"은 내 역할을 감추고, "for N users"는 직역투입니다. 기여한 바와 서비스 규모를 쓰세요.') },
   { id: 'panels', rules: ['konglish', 'strong-verbs'], start: true, pattern: /^(?:participated in|took part in|was involved in|joined) ((?:\d+ |the )?(?:hiring|interview|recruitment|selection) panels?)(?: per (week|month|year))?/i,
     rewrite: (m) => [`Sat on ${m[1]}${m[2] ? ` a ${m[2].toLowerCase()}` : ''}`],
     message: b('"Participated in" panels is translated phrasing. Native CVs say "sat on" or "served on" a panel.', '패널 "participated in"은 번역투입니다. "sat on / served on"을 쓰세요.') },
   { id: 'as-member-start', rules: ['konglish'], start: true, pattern: /^as (?:a|an) (?:member|part) of (?:the )?([\w&/ -]*?(?:team|taskforce|task force|TF|committee|project)\b(?:\s+team\b)?),?\s*(.+)$/i,
-    rewrite: (m) => [`${m[2][0].toUpperCase()}${m[2].slice(1).replace(/[.\s]+$/, '')} as part of the ${tf(m[1])}`],
+    rewrite: (m) => [`${m[2][0].toUpperCase()}${m[2].slice(1).replace(/[.\s]+$/, '')} as part of a ${tf(m[1])}`],
     message: b('Lead with what you did; keep the team context at the end ("… as part of the taskforce").', '한 일로 시작하고, 팀 맥락은 끝에 붙이세요 ("… as part of the taskforce").') },
-  { id: 'as-member', rules: ['konglish'], pattern: /\bas (?:a|an) (?:member|part) of (?:the )?([\w&/ -]*?(?:team|taskforce|task force|TF|committee|project)\b(?:\s+team\b)?)/i, rewrite: (m) => [`as part of the ${tf(m[1])}`],
+  { id: 'as-member', rules: ['konglish'], pattern: /\bas (?:a|an) (?:member|part) of (?:the )?([\w&/ -]*?(?:team|taskforce|task force|TF|committee|project)\b(?:\s+team\b)?)/i, rewrite: (m) => [`as part of a ${tf(m[1])}`],
     message: b('"As a member of the … team" is a Korean framing; native CVs simply state the action (the team is implied).', '"As a member of the … team"은 한국식 표현입니다. 행동만 쓰면 팀 맥락은 자연스럽게 전달됩니다.') },
   { id: 'etc-list', rules: ['konglish'], pattern: /\b([\w-]+), ([\w-]+),? etc\.?(\s+(?=\w))?/i, rewrite: (m) => [`${m[1]} and ${m[2]}${m[3] ? ', ' : ''}`],
     message: b('"etc." reads as unfinished. List the two or three that matter and stop.', '"etc."는 미완성처럼 보입니다. 중요한 2~3개만 쓰고 끝내세요.') },
@@ -54,7 +59,7 @@ export const PHRASES: PhraseRule[] = [
   { id: 'actively', rules: ['konglish', 'over-claiming'], pattern: /\bactively\s+/i, rewrite: 'delete',
     message: b('"Actively" is filler in a CV. Remove it.', '"Actively"는 CV에서 군더더기입니다. 빼세요.') },
   { id: 'best-in-team', rules: ['superlatives', 'over-claiming'], start: true, pattern: /^(?:achieved|delivered|recorded|produced) the (?:best|highest|top) (?:results?|performance|sales)(?: in| among| across) (?:the |my |a )?(.+)$/i,
-    rewrite: (m) => [`Ranked first for results in the ${m[1].replace(/[.\s]+$/, '')}`],
+    rewrite: (m) => [`Ranked first for results in ${teamOf(m[1].replace(/[.\s]+$/, ''))}`],
     message: b('"The best results" is an unsupported superlative. State the ranking or the measure.', '"the best results"는 근거 없는 최상급입니다. 순위나 측정 기준을 쓰세요.') },
   { id: 'achieved-growth', rules: ['superlatives', 'strong-verbs'], start: true, pattern: /^achieved (?:an? )?(?:\w+ )?(growth|increase|improvement|reduction) of (\d+(?:\.\d+)?%)/i,
     rewrite: (m) => [`Drove ${m[2]} ${m[1].toLowerCase()}`],

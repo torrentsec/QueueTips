@@ -18,7 +18,7 @@ export const mgmtConsultantExemplars: RoleExemplars = {
         id: 'x1', title: 'Senior Consultant', officialTitle: 'Senior Consultant', employer: 'Hanbit Strategy Partners',
         employerNote: 'Seoul-based strategy boutique of c. 120 staff advising consumer and retail groups', location: 'Seoul, South Korea',
         start: 'Mar 2022', end: 'Present', current: true, managedPeople: true,
-        scope: 'Leads workstreams of 3-4 analysts on 12- to 16-week engagements worth c. £0.4m each',
+        scope: '12- to 16-week engagements worth c. £0.4m each',
         bullets: [
           'Led pricing reviews for three retail clients, lifting gross margin by 3.2 percentage points and adding c. £9m of annual revenue',
           'Built market-entry cases for Southeast Asian expansion, sizing a c. £420m addressable market and shortlisting two launch cities',
@@ -34,7 +34,7 @@ export const mgmtConsultantExemplars: RoleExemplars = {
         bullets: [
           'Analysed sales data for a c. £2bn consumer goods group, identifying a promotion mix change worth c. £3m a year',
           'Built a customer segmentation model from 1.2m loyalty records that redirected marketing spend towards three priority segments',
-          'Facilitated 8 client workshops with category and sales leads to agree a three-year channel strategy',
+          'Facilitated 8 client workshops with category and sales leads to agree on a three-year channel strategy',
           'Supported due diligence on a c. £60m e-commerce acquisition, validating growth forecasts against market data',
         ],
       },

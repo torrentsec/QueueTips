@@ -12,7 +12,7 @@ export const dataExemplars: RoleExemplars = {
       github: 'github.com/haeunjung',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
-        'Data analyst with nearly nine years in e-commerce and mobile apps, turning customer data into decisions for product and marketing teams. Built a churn model (AUC 0.86) that cut attrition by 12%, worth c. £450k a year, and runs 60+ A/B tests a year. Skilled in SQL, Python and dashboarding. Seeking an analytics role in a UK product or retail business.',
+        'Data analyst with nearly nine years in e-commerce and mobile apps, turning customer data into decisions for product and marketing teams. Built a churn model (AUC 0.86) that cut attrition by 12%, worth c. £450k a year. Designs and analyses 60+ A/B tests a year. Skilled in SQL, Python and dashboarding. Seeking an analytics role in a UK product or retail business.',
     },
     experience: [
       {
@@ -22,8 +22,8 @@ export const dataExemplars: RoleExemplars = {
         scope: 'Embedded in a commerce team of 25; supports product and marketing',
         bullets: [
           'Built a churn prediction model in Python (AUC 0.86) that cut customer attrition by 12%, worth c. £450k a year',
-          'Designed and analysed 60 A/B tests a year, advising on launches that lifted gift-order revenue by 7%',
-          'Created 15 Tableau dashboards on 40 million rows, replacing weekly manual reports and saving 20 hours a week',
+          'Design and analyse 60+ A/B tests a year, advising on launches that lifted gift-order revenue by 7%',
+          'Built 15 Tableau dashboards on 40 million+ rows of data, replacing weekly manual reports and saving 20 hours a week',
           'Defined a customer lifetime value metric in dbt, now adopted by 3 teams for budget planning',
           'Present monthly findings to a director-level audience and agree next steps with product owners',
         ],
@@ -119,7 +119,7 @@ export const dataExemplars: RoleExemplars = {
       },
       {
         id: 'e2', qualification: 'BSc Statistics', institution: 'Korea University', location: 'Seoul, South Korea',
-        start: 'Mar 2003', end: 'Feb 2009', details: 'GPA 4.2/4.5 (including mandatory military service, Mar 2005 – Dec 2006)',
+        start: 'Mar 2003', end: 'Feb 2009', details: 'Studies interrupted by mandatory military service (Mar 2005–Dec 2006). GPA 4.2/4.5',
       },
     ],
     skills: ['Python (scikit-learn, XGBoost, PyTorch)', 'SQL and BigQuery', 'Demand and time-series forecasting', 'Machine learning in production (MLOps)', 'Apache Spark', 'Airflow', 'Experimentation and causal inference', 'Team leadership', 'Stakeholder communication to executives', 'Tableau'],

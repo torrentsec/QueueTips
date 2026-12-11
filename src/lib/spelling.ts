@@ -26,7 +26,7 @@ const PAIRS: [string, string][] = [
   ['licence', 'license'], ['defence', 'defense'], ['offence', 'offense'], ['practise', 'practice'],
   ['travelled', 'traveled'], ['travelling', 'traveling'], ['modelled', 'modeled'], ['modelling', 'modeling'], ['labelled', 'labeled'], ['labelling', 'labeling'],
   ['cancelled', 'canceled'], ['cancelling', 'canceling'], ['fulfil', 'fulfill'], ['enrolment', 'enrollment'], ['enrol', 'enroll'], ['instalment', 'installment'],
-  ['judgement', 'judgment'], ['ageing', 'aging'], ['cheque', 'check'], ['grey', 'gray'], ['tyre', 'tire'], ['aluminium', 'aluminum'], ['learnt', 'learned'],
+  ['judgement', 'judgment'], ['ageing', 'aging'], ['cheque', 'check'], ['grey', 'gray'], ['tyre', 'tire'], ['aluminium', 'aluminum'], ['learnt', 'learned'], ['organiser', 'organizer'], ['organisers', 'organizers'],
 ];
 const GB2US = new Map(PAIRS);
 const US2GB = new Map(PAIRS.map(([g, u]) => [u, g]));

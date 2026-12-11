@@ -75,9 +75,9 @@ export const uxExemplars: RoleExemplars = {
     experience: [
       {
         id: 'x1', title: 'Lead Product Designer', officialTitle: 'Deputy General Manager, Design', employer: 'KakaoBank',
-        employerNote: 'Digital-only bank with over 5m customers', location: 'Seongnam, South Korea',
+        employerNote: 'Digital-only bank with over 20m customers', location: 'Seongnam, South Korea',
         start: 'May 2019', end: 'Present', current: true,
-        scope: 'Leads 6 designers and 1 researcher across payments and lending; app used by 5m customers',
+        scope: 'Payments and lending products used by 5m customers',
         bullets: [
           'Lead a team of 6 designers and 1 researcher, setting quarterly priorities with product and engineering directors',
           'Established a research programme of 40+ studies a year, now feeding into quarterly roadmap planning',

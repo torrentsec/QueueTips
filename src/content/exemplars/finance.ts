@@ -16,7 +16,7 @@ export const financeExemplars: RoleExemplars = {
     experience: [
       {
         id: 'x1', title: 'Senior Credit Analyst', officialTitle: 'Assistant Manager', employer: 'Hanil Bank',
-        employerNote: 'Top-five Korean commercial bank with c. £250bn of assets; strong in corporate lending', location: 'Seoul, South Korea',
+        employerNote: 'One of Korea\'s five largest commercial banks, with c. £250bn in assets and a strong corporate lending franchise', location: 'Seoul, South Korea',
         start: 'Jan 2022', end: 'Present', current: true,
         scope: 'Covers 38 corporate borrowers with c. £250m of exposure',
         bullets: [
@@ -29,7 +29,7 @@ export const financeExemplars: RoleExemplars = {
       },
       {
         id: 'x2', title: 'Credit Analyst', officialTitle: 'Associate', employer: 'Hanil Bank',
-        employerNote: 'Top-five Korean commercial bank with c. £250bn of assets; strong in corporate lending', location: 'Seoul, South Korea',
+        employerNote: 'One of Korea\'s five largest commercial banks, with c. £250bn in assets and a strong corporate lending franchise', location: 'Seoul, South Korea',
         start: 'Mar 2020', end: 'Dec 2021',
         bullets: [
           'Assessed 60 loan applications from mid-sized manufacturers, with an average facility size of c. £4m',
