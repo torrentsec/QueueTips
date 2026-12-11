@@ -60,16 +60,18 @@ Interview question kits per role (behavioural, technical, case), phone-screen sc
 | Dependencies | Two runtime dependencies: `docx` for Word export and `pdfjs-dist` for reading PDFs (loaded only when a PDF is chosen). Self-hosted fonts. |
 
 The code is split into layers. Each layer may only use the layers below it, and the two pure
-layers never touch the browser, so all the logic can be tested in Node. `test/architecture.test.mjs`
+layers never touch the browser, so all the logic can be tested in Node. Pages may still use
+simple browser features directly (confirm dialogs, focus, scrolling, the URL). `test/architecture.test.mjs`
 enforces this on every `npm test`.
 
 ```
 pages/       one module per screen: draws HTML and handles events, nothing else
   ↓
-ui/          shared view helpers: preview, pickers, copy blocks, lint panel, HTML escaping
+ui/          shared view helpers: preview, pickers, copy blocks, lint panel, rich text
 templates/   the 8 CV layouts and the shared renderer      export/   Word files
+             (templates and export use only core and content)
   ↓
-services/    browser side effects: storage, i18n, clipboard, downloads, printing, builder navigation
+services/    browser services: storage, i18n, clipboard, downloads, printing, file reading, builder navigation
   ↓
 core/        pure logic: parsing, lint, rewriting, keywords, checks, the CV model
 content/     data and copy a non-developer may want to edit
@@ -91,17 +93,21 @@ src/
     lint.ts            native-English lint (rules switched on per country)
     parse.ts           Korean CV → structured CV, with an import report
     importReview.ts    the review shown before an import is saved
-    files/             text from uploaded PDF, .docx and .hwpx files (read on the device)
+    files/             file type detection, .docx/.hwpx text, PDF line layout (pure)
+    html.ts            escaping text for HTML
+    hashRoute.ts       reading the URL hash and telling when the page changed
     rewrite.ts         duty → achievement bullet builder
     bulletAdvice.ts    advice on a rewritten bullet
     keywords.ts        job advert keyword extraction and matching
     coverLetter.ts     greeting, sign-off and word count for the country
     phrases.ts         the phrase bank
     romanise.ts, spelling.ts, verbs.ts, money.ts, sample.ts, sources.ts, ...
-  services/            the only code that touches storage and other browser APIs
+  services/            the only code that touches storage, the clipboard, downloads, printing and file reading
     store.ts           CV versions, autosave, backup, delete, cross-tab wipe
     i18n.ts            Korean/English, and the per-country wording swap
     builderNav.ts      which builder step to open, shared by other pages
+    cvFile.ts          reads an uploaded CV file and returns its text
+    pdfReader.ts       PDF text with pdf.js (loaded only when a PDF is chosen)
     clipboard.ts, download.ts, print.ts
   ui/                  shared view helpers (HTML strings and event wiring)
   content/             everything a non-developer may want to edit
