@@ -85,3 +85,9 @@
 - Rewriter: a number with a result is written in the past tense even in the current job, because a result means the work is done.
 - Rewriter: estimates say "about" (not "c."), $ amounts use M, and won amounts are refused because the currency sign is added for the reader's country.
 - Rewriter: with a source line, both buttons write to that line's job and the status names it; buttons stay disabled until there is a verb and a "what".
+- Graduate examples: men's degrees include two years' military service, and Graduate visas end two years after the MSc, so the timelines survive a recruiter's arithmetic.
+- Graduate examples: summaries state the pilot scale and avoid self-praise; ACCA progress is shown as exams passed, not a qualification date.
+- Long button labels wrap instead of pushing the page sideways on 320px phones.
+- Page title and share tags name all five countries; a canonical URL and a 1200×630 share image were added for link previews.
+- Contact line: items still move to the next line whole, but a single item longer than the line now wraps instead of being cut off.
+- Disclosure arrows sit inside their summary so they are never clipped by the page edge.

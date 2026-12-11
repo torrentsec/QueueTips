@@ -125,6 +125,7 @@ p { text-wrap: pretty; }
 .btn-icon { width: 40px; padding: 0; font-size: 1.2rem; }
 @media (pointer: coarse) { .btn { min-height: var(--tap); } .btn-sm { min-height: 38px; } }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0; }
+.actions .btn { white-space: normal; max-width: 100%; text-align: center; }
 input, textarea, select { font: inherit; font-size: 1rem; width: 100%; min-height: 44px; padding: .55rem .8rem; border: 1px solid var(--line-strong);
   border-radius: 12px; background: var(--surface); color: var(--fg); transition: border-color .15s var(--ease), box-shadow .15s var(--ease); }
 textarea { min-height: 0; resize: vertical; line-height: 1.5; }
@@ -294,7 +295,7 @@ blockquote { overflow-wrap: anywhere; margin: .5rem 0; padding: .4rem .8rem; bor
   border-radius: 999px; padding: 0 .75rem; cursor: pointer; transition: background .15s, border-color .15s; }
 .chip:hover { border-color: var(--accent); background: var(--accent-soft); }
 details.help { margin: .3rem 0; } details.help summary { cursor: pointer; font-weight: 650; font-size: .9rem; padding: .25rem 0; }
-summary { list-style-position: outside; }
+summary { list-style-position: inside; }
 dialog { border: 1px solid var(--line); border-radius: var(--radius-l); max-width: 28rem; padding: 1.4rem; background: var(--surface); color: var(--fg); box-shadow: var(--shadow-2); }
 dialog::backdrop { background: oklch(15% 0.02 var(--hue) / .45); backdrop-filter: blur(3px); }
 

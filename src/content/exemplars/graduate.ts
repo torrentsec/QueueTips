@@ -11,7 +11,7 @@ export const GRADUATE: Record<string, CVContent> = {
     profile: {
       fullName: 'Min-jun (Daniel) Park', headline: 'Graduate Software Engineer | Java, Python and AWS',
       email: 'minjun.park@example.com', phone: '+44 7700 900 214', location: 'Manchester, UK', linkedin: 'linkedin.com/in/minjunpark-dev', github: 'github.com/minjunpark',
-      rightToWork: 'Graduate visa, valid to Nov 2028 (no sponsorship needed until then)',
+      rightToWork: 'Graduate visa, valid to Nov 2027 (no sponsorship needed until then)',
       summary: 'Computer science graduate with a 2025 MSc from the University of Manchester and a six-month backend internship at a Korean fintech. Built a payments reconciliation service in Java and Spring Boot that now handles 40,000 transactions a day. Comfortable with SQL, Docker and AWS, and used to code review and on-call rotas. Looking for a graduate backend role in a UK product team.',
     },
     experience: [
@@ -37,8 +37,8 @@ export const GRADUATE: Record<string, CVContent> = {
     education: [
       { id: 'e1', qualification: 'MSc Advanced Computer Science (Merit)', institution: 'University of Manchester', location: 'Manchester, UK', start: 'Sep 2024', end: 'Sep 2025',
         details: 'Dissertation: an event-sourced order service on AWS Lambda, load-tested to 2,000 requests a second' },
-      { id: 'e2', qualification: 'BSc Computer Science', institution: 'Yonsei University', location: 'Seoul, South Korea', start: 'Mar 2019', end: 'Feb 2024',
-        details: 'GPA 3.9/4.5; two years\' compulsory military service taken during the degree' },
+      { id: 'e2', qualification: 'BSc Computer Science', institution: 'Yonsei University', location: 'Seoul, South Korea', start: 'Mar 2018', end: 'Feb 2024',
+        details: 'GPA 3.9/4.5; degree paused for two years\' compulsory military service (2019 to 2021)' },
     ],
     skills: ['Java', 'Spring Boot', 'Python', 'PostgreSQL', 'REST APIs', 'Docker', 'AWS (Lambda, ECS, RDS)', 'Git', 'JUnit', 'CI/CD (GitHub Actions)'],
     extras: { languages: 'Korean (native); English (fluent, IELTS Academic 7.5)', certifications: 'AWS Certified Cloud Practitioner (2025)', interests: 'Maintainer of a small open-source Korean address parser (300 GitHub stars)', references: refs },
@@ -49,7 +49,7 @@ export const GRADUATE: Record<string, CVContent> = {
       fullName: 'Seo-yeon (Sophie) Lee', headline: 'Graduate Data Analyst | SQL, Python and Power BI',
       email: 'seoyeon.lee@example.com', phone: '+44 7700 900 452', location: 'London, UK', linkedin: 'linkedin.com/in/seoyeonlee-data',
       rightToWork: 'Youth Mobility Scheme visa, valid to Aug 2028',
-      summary: 'Statistics graduate with an MSc in Business Analytics from Warwick and two analytics internships in Korean retail. Built a demand forecast for a 140-store chain that cut stock write-offs by 11%. Strong in SQL, Python and Power BI, and at explaining findings to non-technical teams. Seeking a graduate analyst role in retail, consumer or financial services.',
+      summary: 'Statistics graduate with an MSc in Business Analytics from Warwick and two analytics internships in Korean retail. Built a demand forecast that cut stock write-offs by 11% in a 12-store pilot at a 140-store chain. Strong in SQL, Python and Power BI, and at explaining findings to non-technical teams. Seeking a graduate analyst role in retail, consumer or financial services.',
     },
     experience: [
       {
@@ -117,8 +117,8 @@ export const GRADUATE: Record<string, CVContent> = {
     profile: {
       fullName: 'Hyun-woo (Henry) Kang', headline: 'Graduate Finance Analyst | ACCA student',
       email: 'hyunwoo.kang@example.com', phone: '+44 7700 900 377', location: 'Edinburgh, UK', linkedin: 'linkedin.com/in/hyunwookang',
-      rightToWork: 'Graduate visa, valid to Jan 2028',
-      summary: 'Accounting and finance graduate (MSc, University of Edinburgh) with an audit internship at Samjong KPMG and ACCA exams in progress (6 of 13 passed). Comfortable with month-end tasks, reconciliations and building models in Excel. Known for accurate, well-documented work under deadlines. Seeking a graduate finance or audit role with ACCA study support.',
+      rightToWork: 'Graduate visa, valid to Nov 2027',
+      summary: 'Accounting and finance graduate (MSc, University of Edinburgh) with an audit internship at Samjong KPMG and ACCA exams in progress (6 of 13 passed). Comfortable with month-end tasks, reconciliations and building models in Excel. Met every reporting deadline in both roles. Seeking a graduate finance or audit role with ACCA study support.',
     },
     experience: [
       {
@@ -142,10 +142,10 @@ export const GRADUATE: Record<string, CVContent> = {
     education: [
       { id: 'e1', qualification: 'MSc Accounting and Finance (Merit)', institution: 'University of Edinburgh', location: 'Edinburgh, UK', start: 'Sep 2024', end: 'Sep 2025',
         details: 'Modules: financial reporting (IFRS), corporate finance, auditing' },
-      { id: 'e2', qualification: 'BA Business Administration', institution: 'Sungkyunkwan University', location: 'Seoul, South Korea', start: 'Mar 2019', end: 'Feb 2024', details: 'GPA 3.9/4.5' },
+      { id: 'e2', qualification: 'BA Business Administration', institution: 'Sungkyunkwan University', location: 'Seoul, South Korea', start: 'Mar 2018', end: 'Feb 2024', details: 'GPA 3.9/4.5; degree paused for two years\' compulsory military service (2019 to 2021)' },
     ],
     skills: ['Financial reporting (IFRS)', 'Reconciliations', 'Month-end close', 'Excel (pivot tables, XLOOKUP, Power Query)', 'Xero', 'Financial modelling', 'Audit sampling'],
-    extras: { languages: 'Korean (native); English (fluent)', certifications: 'ACCA: 6 of 13 exams passed (FA, MA, LW, PM, TX, FR); expected to qualify in 2027', interests: 'Treasurer of the university Korean Society (£14k annual budget)', references: refs },
+    extras: { languages: 'Korean (native); English (fluent)', certifications: 'ACCA: 6 of 13 exams passed (FA, MA, LW, PM, TX, FR); working towards the remaining 7', interests: 'Treasurer of the university Korean Society (£14k annual budget)', references: refs },
   },
 
   ux: {
