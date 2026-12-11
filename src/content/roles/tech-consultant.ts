@@ -104,9 +104,9 @@ export const techConsultant = defineRole({
   recommendedTemplates: ['consultant', 'modern', 'tech'],
   sample: {
     profile: {
-      fullName: 'Seung-min Lee', headline: 'Senior Technology Consultant, Cloud & ERP', email: 'seungmin.lee@example.com', phone: '+44 7700 900342',
-      location: 'Manchester', linkedin: 'linkedin.com/in/seungminlee', rightToWork: 'Skilled Worker visa sponsorship required',
-      github: 'github.com/seungminlee', portfolio: '',
+      fullName: 'Cheol-soo Kim', headline: 'Senior Technology Consultant, Cloud & ERP', email: 'cheolsoo.kim@example.com', phone: '+44 7700 900342',
+      location: 'Manchester', linkedin: 'linkedin.com/in/cheolsookim', rightToWork: 'Skilled Worker visa sponsorship required',
+      github: 'github.com/cheolsookim', portfolio: '',
       summary: 'Technology consultant with six years delivering cloud migration and ERP programmes for banking and manufacturing clients. Led the migration of 40 applications to AWS, cutting hosting costs by 28%. Seeking a Senior Technology Consultant role at a UK consultancy.',
     },
     experience: [

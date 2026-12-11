@@ -11,14 +11,14 @@ import type { RoleExemplars } from '../../types';
 export const frontendExemplars: RoleExemplars = {
   mid: {
     profile: {
-      fullName: 'Ji-hoon (James) Park',
+      fullName: 'Gil-dong (James) Hong',
       headline: 'Front-end Engineer | React, TypeScript and Web Performance',
-      email: 'jihoon.park@example.com',
+      email: 'gildong.hong@example.com',
       phone: '+44 7700 900 214',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/jihoonpark-dev',
-      github: 'github.com/jihoonpark-dev',
-      portfolio: 'jihoonpark.dev',
+      linkedin: 'linkedin.com/in/gildonghong-dev',
+      github: 'github.com/gildonghong-dev',
+      portfolio: 'gildonghong.dev',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
         'Front-end engineer with nearly nine years in e-commerce and fintech, building React and TypeScript interfaces used by several million customers a month. Cut Largest Contentful Paint on a checkout journey from 3.8s to 1.9s and raised conversion by 4%. Experienced in accessibility, testing and design-system work. Seeking a product-focused engineering team in the UK.',
@@ -75,14 +75,14 @@ export const frontendExemplars: RoleExemplars = {
   },
   senior: {
     profile: {
-      fullName: 'Seo-yeon Lee',
+      fullName: 'Young-hee Lee',
       headline: 'Senior Front-end Engineer | React, Design Systems and Accessibility',
-      email: 'seoyeon.lee@example.com',
+      email: 'younghee.lee@example.com',
       phone: '+44 7700 900 387',
       location: 'Manchester, UK',
-      linkedin: 'linkedin.com/in/seoyeonlee-frontend',
-      github: 'github.com/seoyeonlee',
-      portfolio: 'seoyeonlee.dev',
+      linkedin: 'linkedin.com/in/youngheelee-frontend',
+      github: 'github.com/youngheelee',
+      portfolio: 'youngheelee.dev',
       rightToWork: 'Settled status',
       summary:
         'Senior front-end engineer with nearly sixteen years in consumer web platforms, the last five leading a team of 8. Delivered a design system adopted by 14 product teams and a performance programme that lifted mobile conversion by 9%. Experienced in mentoring, architecture decisions and accessibility standards. Looking for a lead or staff front-end role in the UK.',

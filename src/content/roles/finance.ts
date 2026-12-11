@@ -123,8 +123,8 @@ export const finance = defineRole(
     recommendedTemplates: ['classic', 'compact', 'modern'],
     sample: {
       profile: {
-        fullName: 'Ji-hoon Park', headline: 'Credit Analyst, CFA Level II candidate', email: 'jihoon.park@example.com', phone: '+44 7700 900231',
-        location: 'London', linkedin: 'linkedin.com/in/jihoonpark', rightToWork: 'Full right to work in the UK (Skilled Worker visa)',
+        fullName: 'Gil-dong Hong', headline: 'Credit Analyst, CFA Level II candidate', email: 'gildong.hong@example.com', phone: '+44 7700 900231',
+        location: 'London', linkedin: 'linkedin.com/in/gildonghong', rightToWork: 'Full right to work in the UK (Skilled Worker visa)',
         summary: 'Credit analyst with six years in Korean corporate banking, covering manufacturing and shipping clients with £400m exposure. Built an internal rating model adopted across 12 branches and cut approval time by 30%. CFA Level II candidate seeking a credit or risk analyst role in London.',
       },
       experience: [

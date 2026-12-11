@@ -11,13 +11,13 @@ import type { RoleExemplars } from '../../types';
 export const backendExemplars: RoleExemplars = {
   mid: {
     profile: {
-      fullName: 'Min-jun (Daniel) Choi',
+      fullName: 'Gil-dong (Daniel) Hong',
       headline: 'Software Engineer | Java, Spring Boot and AWS',
-      email: 'minjun.choi@example.com',
+      email: 'gildong.hong@example.com',
       phone: '+44 7700 900 452',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/minjunchoi-eng',
-      github: 'github.com/minjunchoi',
+      linkedin: 'linkedin.com/in/gildonghong-eng',
+      github: 'github.com/gildonghong',
       rightToWork: 'Full right to work in the UK (Skilled Worker visa until 2028)',
       summary:
         'Back-end engineer with nearly nine years in payments and e-commerce, building Java and Spring Boot services that process over 30 million transactions a month. Reduced p95 API latency from 480ms to 190ms and cut cloud spend by c. £110k a year. Comfortable with AWS, Kafka and on-call ownership. Seeking a software engineering role in a UK product team.',
@@ -74,13 +74,13 @@ export const backendExemplars: RoleExemplars = {
   },
   senior: {
     profile: {
-      fullName: 'Hyun-woo Kim',
+      fullName: 'Cheol-soo Kim',
       headline: 'Senior Software Engineer | Distributed Systems, Go and Cloud Platforms',
-      email: 'hyunwoo.kim@example.com',
+      email: 'cheolsoo.kim@example.com',
       phone: '+44 7700 900 618',
       location: 'Edinburgh, UK',
-      linkedin: 'linkedin.com/in/hyunwookim-platform',
-      github: 'github.com/hyunwookim',
+      linkedin: 'linkedin.com/in/cheolsookim-platform',
+      github: 'github.com/cheolsookim',
       rightToWork: 'Settled status',
       summary:
         'Senior back-end engineer with nearly sixteen years building high-volume platforms in gaming and e-commerce, the last seven as technical lead, now for a team of 10. Designed a messaging platform handling 2 billion events a day and led a migration to AWS that saved c. £1.4m a year. Experienced in architecture, mentoring and reliability. Seeking a staff or principal engineering role in the UK.',

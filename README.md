@@ -26,7 +26,7 @@ The site is organised around four tasks, each with its own section in the naviga
 |---|---|
 | **CV builder** | Step-by-step editor with a live A4 preview. 8 layouts (Classic, Modern, Compact, Tech, Consultant, Graduate, Sidebar, Editorial), 5 accent colours, 3 densities. Multiple CV versions per person. |
 | **Korean CV import** | Upload a PDF, Word (.docx) or Hangul (.hwpx) file, or paste the text. Files are read on the device and never uploaded. Table layouts are kept row by row, and scanned PDFs, old .doc/.hwp files and password-protected PDFs get a clear explanation of what to do. From the text, it finds the name, contact details, jobs, education, languages and certificates, then reports what it **left out** (photo, age, military details, TOEIC), what it **translated** (직급 → title, 학과 → degree, 50+ employers with a one-line explanation, 30 universities) and what is **still to do**. It never claims a degree that wasn't completed (중퇴, 수료, 재학). |
-| **Romanised names** | Revised Romanisation with the spellings Koreans actually use in passports (김지우 → Ji-woo Kim, 남궁민수 → Min-soo Namgung). |
+| **Romanised names** | Revised Romanisation with the spellings Koreans actually use in passports (홍길동 → Gil-dong Hong, 남궁민수 → Min-soo Namgung). |
 | **Cover letters** | Builder tied to the CV and the job advert. |
 | **Example CVs** | 44 complete CVs for Korean applicants: 11 roles × 4 levels (graduate 신입, junior 1–3 years, mid-level, senior). They show believable Korean career timelines, military service and honest visa lines. |
 

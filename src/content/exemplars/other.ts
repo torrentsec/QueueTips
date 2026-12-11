@@ -11,12 +11,12 @@ import type { RoleExemplars } from '../../types';
 export const otherExemplars: RoleExemplars = {
   mid: {
     profile: {
-      fullName: 'Min-ji (Grace) Kim',
+      fullName: 'Young-hee (Grace) Lee',
       headline: 'Operations Specialist',
-      email: 'minji.kim@example.com',
+      email: 'younghee.lee@example.com',
       phone: '+44 7700 900127',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/minjikim-ops',
+      linkedin: 'linkedin.com/in/youngheelee-ops',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
         'Operations specialist with nearly eight years in Korean freight and manufacturing supply chains. Cut order lead times by 18% and saved c. £120k a year through supplier renegotiation. Experienced in coordinating export shipments across 8 countries and building reporting that managers use. Seeking an operations role in a UK business trading with Asia.',
@@ -101,12 +101,12 @@ export const otherExemplars: RoleExemplars = {
   },
   senior: {
     profile: {
-      fullName: 'Dong-hyun (Daniel) Choi',
+      fullName: 'Gil-dong (Daniel) Hong',
       headline: 'Operations Manager',
-      email: 'donghyun.choi@example.com',
+      email: 'gildong.hong@example.com',
       phone: '+44 7700 900461',
       location: 'Edinburgh, UK',
-      linkedin: 'linkedin.com/in/donghyunchoi',
+      linkedin: 'linkedin.com/in/gildonghong',
       rightToWork: 'Full right to work in the UK (Settled status)',
       summary:
         'Operations manager with nearly seventeen years in Korean manufacturing, most recently running supply and planning for a plant of 450 staff. Led a team of 16 and reduced operating cost by c. £2.1m over four years. Strong record in supplier negotiation and continuous improvement, seeking a senior operations role in a UK manufacturing or distribution business.',

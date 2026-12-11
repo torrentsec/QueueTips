@@ -116,8 +116,8 @@ export const marketing = defineRole({
   recommendedTemplates: ['modern', 'sidebar', 'editorial'],
   sample: {
     profile: {
-      fullName: 'Ha-eun Lee', headline: 'Digital Marketing Manager, Beauty and E-commerce', email: 'haeun.lee@example.com', phone: '+44 7700 900453',
-      location: 'London', linkedin: 'linkedin.com/in/haeunlee', rightToWork: 'Graduate visa, valid until 2028',
+      fullName: 'Young-hee Lee', headline: 'Digital Marketing Manager, Beauty and E-commerce', email: 'younghee.lee@example.com', phone: '+44 7700 900453',
+      location: 'London', linkedin: 'linkedin.com/in/youngheelee', rightToWork: 'Graduate visa, valid until 2028',
       summary: 'Digital Marketing Manager with five years in Korean beauty e-commerce, managing a £90k monthly paid media budget across Google, Meta and Naver. Raised ROAS from 2.8 to 4.1 and cut CPA by 22%. Seeking a performance marketing role at a UK beauty or DTC brand expanding into Asia.',
     },
     experience: [

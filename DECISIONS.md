@@ -124,3 +124,4 @@
 - A dynamic import must use a plain string and `import.meta.glob` is not allowed in layered code, since neither can be checked.
 - A badly encoded link argument is kept as typed instead of crashing the router.
 - The home page link fills in the role count as well as the CV count, so adding a role keeps it right.
+- Sample and example CVs use the names Koreans use as placeholders (홍길동 Gil-dong Hong, 김철수 Cheol-soo Kim, 이영희 Young-hee Lee), spelled as the app romanises them, so nobody mistakes a sample for a real person; preferred English names are kept to show that convention.

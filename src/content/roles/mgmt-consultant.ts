@@ -105,8 +105,8 @@ export const mgmtConsultant = defineRole({
   recommendedTemplates: ['consultant', 'classic', 'compact'],
   sample: {
     profile: {
-      fullName: 'Ji-woo Park', headline: 'Senior Consultant, Strategy & Operations', email: 'jiwoo.park@example.com', phone: '+44 7700 900231',
-      location: 'London', linkedin: 'linkedin.com/in/jiwoopark', rightToWork: 'Skilled Worker visa eligible; Graduate visa until 2027',
+      fullName: 'Gil-dong Hong', headline: 'Senior Consultant, Strategy & Operations', email: 'gildong.hong@example.com', phone: '+44 7700 900231',
+      location: 'London', linkedin: 'linkedin.com/in/gildonghong', rightToWork: 'Skilled Worker visa eligible; Graduate visa until 2027',
       summary: 'Strategy consultant with five years advising consumer, retail and logistics clients across Asia. Led pricing and cost workstreams worth £14m in annual client impact. Seeking a Senior Consultant role at a UK firm working on Asia-Europe growth.',
     },
     experience: [

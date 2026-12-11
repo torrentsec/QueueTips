@@ -11,12 +11,12 @@ import type { RoleExemplars } from '../../types';
 export const marketingExemplars: RoleExemplars = {
   mid: {
     profile: {
-      fullName: 'Hye-jin (Hannah) Yoon',
+      fullName: 'Young-hee (Hannah) Lee',
       headline: 'Digital Marketing Manager',
-      email: 'hyejin.yoon@example.com',
+      email: 'younghee.lee@example.com',
       phone: '+44 7700 900 581',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/hyejinyoon-marketing',
+      linkedin: 'linkedin.com/in/youngheelee-marketing',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary: 'Digital Marketing Manager with nearly eight years in Korean beauty and e-commerce, managing paid media budgets of up to c. £1.1m a year across search, social and CRM. Improved ROAS from 3.1 to 4.6 while reducing cost per acquisition by 24%. Strong in analytics and testing. Seeking a Digital Marketing Manager role in a UK consumer brand or e-commerce business.',
     },
@@ -67,12 +67,12 @@ export const marketingExemplars: RoleExemplars = {
   },
   senior: {
     profile: {
-      fullName: 'Dong-hyun (Daniel) Shin',
+      fullName: 'Gil-dong (Daniel) Hong',
       headline: 'Head of Growth Marketing',
-      email: 'donghyun.shin@example.com',
+      email: 'gildong.hong@example.com',
       phone: '+44 7700 900 693',
       location: 'Manchester, UK',
-      linkedin: 'linkedin.com/in/donghyunshin-growth',
+      linkedin: 'linkedin.com/in/gildonghong-growth',
       rightToWork: 'Settled status',
       summary: 'Marketing leader with nearly fifteen years in Korean e-commerce and consumer technology, most recently managing a team of 9 and a c. £6m annual marketing budget. Grew new customer acquisition by 70% over three years while holding CAC flat. Combines performance marketing, CRM and brand experience. Seeking a senior growth or marketing leadership role in a UK consumer business.',
     },

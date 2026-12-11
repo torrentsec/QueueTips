@@ -112,10 +112,10 @@ export const ux = defineRole({
   recommendedTemplates: ['editorial', 'sidebar', 'modern'],
   sample: {
     profile: {
-      fullName: 'Seo-yeon Choi', headline: 'Product Designer, E-commerce and Mobile', email: 'seoyeon.choi@example.com', phone: '+44 7700 900342',
-      location: 'London', linkedin: 'linkedin.com/in/seoyeonchoi', rightToWork: 'Graduate visa, valid until 2028',
+      fullName: 'Young-hee Lee', headline: 'Product Designer, E-commerce and Mobile', email: 'younghee.lee@example.com', phone: '+44 7700 900342',
+      location: 'London', linkedin: 'linkedin.com/in/youngheelee', rightToWork: 'Graduate visa, valid until 2028',
       summary: 'Product Designer with four years in Korean e-commerce, designing checkout and search for an app with 5m users. Lifted payment task success from 71% to 92% and conversion by 6% after moderated testing with 18 users. Seeking a Product Designer role in a UK retail or marketplace team.',
-      portfolio: 'seoyeonchoi.example.com',
+      portfolio: 'youngheelee.example.com',
     },
     experience: [
       { id: 'u1', title: 'Product Designer', employer: 'Mirae Market', employerNote: 'Korean online marketplace, 5m users', location: 'Seoul, South Korea', start: 'Apr 2022', end: 'Present',

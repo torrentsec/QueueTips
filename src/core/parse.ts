@@ -163,7 +163,7 @@ function educationHead(line: string, rep: ImportReport): Education | null {
 }
 
 const TITLE_LINE = /^(이\s*력\s*서|입\s*사\s*지\s*원\s*서|자\s*기\s*소\s*개\s*서|경\s*력\s*기\s*술\s*서|履歷書|resume|résumé|cv|curriculum vitae)$/i;
-/** Latin name if the line has one ("이하늘 / Haneul Lee", "김지우 (Jiwoo Kim)"), else the Hangul part. */
+/** Latin name if the line has one ("이영희 / Younghee Lee", "홍길동 (Gildong Hong)"), else the Hangul part. */
 function splitName(line: string): { latin: string; ko: string } {
   const parts = line.split(/[/|()（）,]/).map((x) => x.trim()).filter(Boolean);
   const latin = parts.find((x) => /^[A-Za-z][A-Za-z .'-]+$/.test(x) && /[A-Za-z]{2}/.test(x)) ?? '';
@@ -196,7 +196,7 @@ export function convertKoreanCV(text: string): { cv: Partial<CV>; report: Import
   const phone = !digits ? '' : digits.startsWith('82') ? `+82 ${digits.slice(2, 4)} ${digits.slice(4, -4)} ${digits.slice(-4)}` : `+82 ${digits.slice(1, 3)} ${digits.slice(3, -4)} ${digits.slice(-4)}`;
   if (phone) rep.converted.push({ from: phoneRaw, to: phone });
 
-  // name: "이름: 김지우 (Jiwoo Kim)", "성명 이하늘 / Haneul Lee", or a first line that looks like a name (not "이력서")
+  // name: "이름: 홍길동 (Gildong Hong)", "성명 이영희 / Younghee Lee", or a first line that looks like a name (not "이력서")
   const labelled = text.match(/^\s*(?:이름|성명|name)\s*[:：]?\s*(.+)/im)?.[1];
   const first = lines.find((l) => !TITLE_LINE.test(l.replace(/\s+/g, ' ').trim()));
   const candidate = labelled ?? (first && (/^[가-힣\s]{2,8}$/.test(first) || splitName(first).latin) ? first : '');

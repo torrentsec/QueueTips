@@ -121,9 +121,9 @@ export const data = defineRole({
   recommendedTemplates: ['tech', 'modern', 'graduate'],
   sample: {
     profile: {
-      fullName: 'Da-eun Jung', headline: 'Data Analyst | SQL, Python, Tableau', email: 'daeun.jung@example.com', phone: '+44 7700 900163',
-      location: 'Bristol', linkedin: 'linkedin.com/in/daeunjung', rightToWork: 'Full right to work in the UK (Graduate visa)',
-      github: 'github.com/daeunjung', portfolio: 'daeunjung.example.com',
+      fullName: 'Young-hee Lee', headline: 'Data Analyst | SQL, Python, Tableau', email: 'younghee.lee@example.com', phone: '+44 7700 900163',
+      location: 'Bristol', linkedin: 'linkedin.com/in/youngheelee', rightToWork: 'Full right to work in the UK (Graduate visa)',
+      github: 'github.com/youngheelee', portfolio: 'youngheelee.example.com',
       summary: 'Data analyst with four years in retail analytics, skilled in SQL, Python and Tableau. Built a churn model (AUC 0.86) that reduced attrition by 12%, worth £450k a year. Seeking a data analyst role in a UK consumer business.',
     },
     experience: [

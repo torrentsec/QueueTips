@@ -35,7 +35,7 @@ const GIVEN: Record<string, string> = { 수: 'soo', 희: 'hee', 훈: 'hoon', 윤
 
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** "김지우" → "Ji-woo Kim"; null when the text is not a 2–5 syllable Hangul name. */
+/** "홍길동" → "Gil-dong Hong"; null when the text is not a 2–5 syllable Hangul name. */
 export function romaniseName(ko: string): string | null {
   const name = ko.replace(/\s+/g, '');
   if (!/^[가-힣]{2,5}$/.test(name)) return null;

@@ -118,8 +118,8 @@ export const projectOps = defineRole(
     recommendedTemplates: ['modern', 'compact', 'classic'],
     sample: {
       profile: {
-        fullName: 'Seung-woo Lee', headline: 'Project Manager, PRINCE2 Practitioner', email: 'seungwoo.lee@example.com', phone: '+44 7700 900342',
-        location: 'Manchester', linkedin: 'linkedin.com/in/seungwoolee', rightToWork: 'Full right to work in the UK (Skilled Worker visa)',
+        fullName: 'Gil-dong Hong', headline: 'Project Manager, PRINCE2 Practitioner', email: 'gildong.hong@example.com', phone: '+44 7700 900342',
+        location: 'Manchester', linkedin: 'linkedin.com/in/gildonghong', rightToWork: 'Full right to work in the UK (Skilled Worker visa)',
         summary: 'Project manager with eight years delivering manufacturing and infrastructure programmes of up to £6m for Korean conglomerates. Led cross-functional teams of 15 and brought 11 of 12 projects in on time and within budget. PRINCE2 Practitioner seeking a delivery or programme manager role in the UK.',
       },
       experience: [

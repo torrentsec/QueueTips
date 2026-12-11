@@ -9,8 +9,8 @@ const refs = 'Available on request';
 export const GRADUATE: Record<string, CVContent> = {
   backend: {
     profile: {
-      fullName: 'Min-jun (Daniel) Park', headline: 'Graduate Software Engineer | Java, Python and AWS',
-      email: 'minjun.park@example.com', phone: '+44 7700 900 214', location: 'Manchester, UK', linkedin: 'linkedin.com/in/minjunpark-dev', github: 'github.com/minjunpark',
+      fullName: 'Cheol-soo (Daniel) Kim', headline: 'Graduate Software Engineer | Java, Python and AWS',
+      email: 'cheolsoo.kim@example.com', phone: '+44 7700 900 214', location: 'Manchester, UK', linkedin: 'linkedin.com/in/cheolsookim-dev', github: 'github.com/cheolsookim',
       rightToWork: 'Graduate visa, valid to Nov 2027 (no sponsorship needed until then)',
       summary: 'Computer science graduate with a 2025 MSc from the University of Manchester and a six-month backend internship at a Korean fintech. Built a payments reconciliation service in Java and Spring Boot that now handles 40,000 transactions a day. Comfortable with SQL, Docker and AWS, and used to code review and on-call rotas. Looking for a graduate backend role in a UK product team.',
     },
@@ -46,8 +46,8 @@ export const GRADUATE: Record<string, CVContent> = {
 
   data: {
     profile: {
-      fullName: 'Seo-yeon (Sophie) Lee', headline: 'Graduate Data Analyst | SQL, Python and Power BI',
-      email: 'seoyeon.lee@example.com', phone: '+44 7700 900 452', location: 'London, UK', linkedin: 'linkedin.com/in/seoyeonlee-data',
+      fullName: 'Young-hee (Sophie) Lee', headline: 'Graduate Data Analyst | SQL, Python and Power BI',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 452', location: 'London, UK', linkedin: 'linkedin.com/in/youngheelee-data',
       rightToWork: 'Youth Mobility Scheme visa, valid to Aug 2028',
       summary: 'Statistics graduate with an MSc in Business Analytics from Warwick and two analytics internships in Korean retail. Built a demand forecast that cut stock write-offs by 11% in a 12-store pilot at a 140-store chain. Strong in SQL, Python and Power BI, and at explaining findings to non-technical teams. Seeking a graduate analyst role in retail, consumer or financial services.',
     },
@@ -81,8 +81,8 @@ export const GRADUATE: Record<string, CVContent> = {
 
   marketing: {
     profile: {
-      fullName: 'Ji-won (Jenny) Choi', headline: 'Graduate Marketing Executive | Social, Content and CRM',
-      email: 'jiwon.choi@example.com', phone: '+44 7700 900 618', location: 'London, UK', linkedin: 'linkedin.com/in/jiwonchoi-mktg',
+      fullName: 'Young-hee (Jenny) Lee', headline: 'Graduate Marketing Executive | Social, Content and CRM',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 618', location: 'London, UK', linkedin: 'linkedin.com/in/youngheelee-mktg',
       rightToWork: 'Youth Mobility Scheme visa, valid to Mar 2028',
       summary: 'Marketing graduate with a year of agency and in-house experience in Seoul, mostly in beauty and fashion. Ran a TikTok series that grew a skincare brand\'s UK-facing account from 2,000 to 38,000 followers in five months. Confident with Meta Ads, Klaviyo and GA4, and writes copy in English and Korean. Seeking a graduate marketing role with a consumer brand in London.',
     },
@@ -115,8 +115,8 @@ export const GRADUATE: Record<string, CVContent> = {
 
   finance: {
     profile: {
-      fullName: 'Hyun-woo (Henry) Kang', headline: 'Graduate Finance Analyst | ACCA student',
-      email: 'hyunwoo.kang@example.com', phone: '+44 7700 900 377', location: 'Edinburgh, UK', linkedin: 'linkedin.com/in/hyunwookang',
+      fullName: 'Gil-dong (Henry) Hong', headline: 'Graduate Finance Analyst | ACCA student',
+      email: 'gildong.hong@example.com', phone: '+44 7700 900 377', location: 'Edinburgh, UK', linkedin: 'linkedin.com/in/gildonghong',
       rightToWork: 'Graduate visa, valid to Nov 2027',
       summary: 'Accounting and finance graduate (MSc, University of Edinburgh) with an audit internship at Samjong KPMG and ACCA exams in progress (6 of 13 passed). Comfortable with month-end tasks, reconciliations and building models in Excel. Met every reporting deadline in both roles. Seeking a graduate finance or audit role with ACCA study support.',
     },
@@ -150,8 +150,8 @@ export const GRADUATE: Record<string, CVContent> = {
 
   ux: {
     profile: {
-      fullName: 'Yu-na (Yuna) Jang', headline: 'Junior Product Designer | User research and interaction design',
-      email: 'yuna.jang@example.com', phone: '+44 7700 900 885', location: 'Bristol, UK', linkedin: 'linkedin.com/in/yunajang', portfolio: 'yunajang.design',
+      fullName: 'Young-hee Lee', headline: 'Junior Product Designer | User research and interaction design',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 885', location: 'Bristol, UK', linkedin: 'linkedin.com/in/youngheelee', portfolio: 'youngheelee.design',
       rightToWork: 'Graduate visa, valid to Oct 2027',
       summary: 'Product designer with an MA in User Experience Design and a design internship at Kakao. Redesigned a hospital booking flow that cut drop-off by a quarter in testing. Runs interviews and usability tests, prototypes in Figma and designs to WCAG 2.2 AA. Seeking a junior product or UX design role in a UK digital team.',
     },
@@ -176,8 +176,8 @@ export const GRADUATE: Record<string, CVContent> = {
   },
   frontend: {
     profile: {
-      fullName: 'Ye-eun (Erin) Seo', headline: 'Graduate Front-end Developer | React and TypeScript',
-      email: 'yeeun.seo@example.com', phone: '+44 7700 900 452', location: 'London, UK', linkedin: 'linkedin.com/in/yeeunseo-dev', github: 'github.com/yeeunseo',
+      fullName: 'Young-hee (Erin) Lee', headline: 'Graduate Front-end Developer | React and TypeScript',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 452', location: 'London, UK', linkedin: 'linkedin.com/in/youngheelee-dev', github: 'github.com/youngheelee',
       rightToWork: 'Youth Mobility Scheme visa, valid to Mar 2028',
       summary: 'Computer science graduate from Hanyang University with a six-month front-end internship at Kurly, a Korean online grocer. Cut product page load time by 39% on mid-range phones and wrote the tests that kept the cart stable through a redesign. Works in React, TypeScript and CSS, with a habit of checking accessibility before shipping. Looking for a graduate front-end role in a UK product team.',
     },
@@ -211,8 +211,8 @@ export const GRADUATE: Record<string, CVContent> = {
 
   'mgmt-consultant': {
     profile: {
-      fullName: 'Do-yoon (David) Lim', headline: 'Graduate Business Analyst | Strategy and Market Analysis',
-      email: 'doyoon.lim@example.com', phone: '+44 7700 900 563', location: 'London, UK', linkedin: 'linkedin.com/in/doyoonlim',
+      fullName: 'Cheol-soo (David) Kim', headline: 'Graduate Business Analyst | Strategy and Market Analysis',
+      email: 'cheolsoo.kim@example.com', phone: '+44 7700 900 563', location: 'London, UK', linkedin: 'linkedin.com/in/cheolsookim',
       rightToWork: 'Graduate visa, valid to Nov 2027',
       summary: 'Economics graduate from Seoul National University with an MSc in Management from Imperial College London and a strategy internship at Kearney in Seoul. Built a market model used in a client\'s £40m investment case and found £1.2m of duplicate supplier spend in procurement data. Strong in Excel modelling, interviews and clear written findings. Seeking a graduate consulting or business analyst role.',
     },
@@ -247,8 +247,8 @@ export const GRADUATE: Record<string, CVContent> = {
 
   other: {
     profile: {
-      fullName: 'Su-bin (Sabrina) Oh', headline: 'Graduate Operations Coordinator',
-      email: 'subin.oh@example.com', phone: '+44 7700 900 618', location: 'London, UK', linkedin: 'linkedin.com/in/subinoh',
+      fullName: 'Young-hee (Sabrina) Lee', headline: 'Graduate Operations Coordinator',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 618', location: 'London, UK', linkedin: 'linkedin.com/in/youngheelee',
       rightToWork: 'Youth Mobility Scheme visa, valid to Feb 2028',
       summary: 'International trade graduate from Pusan National University with an operations internship at CJ Logistics and two years supervising shifts in a busy Olive Young store. Cut late outbound shipments at a Busan hub by 18% by fixing how orders were batched. Organised, calm under pressure and confident with Excel. Looking for a graduate operations, supply chain or customer operations role.',
     },
@@ -281,8 +281,8 @@ export const GRADUATE: Record<string, CVContent> = {
 
   product: {
     profile: {
-      fullName: 'Jae-won (Jay) Song', headline: 'Graduate Product Manager | Discovery and Experimentation',
-      email: 'jaewon.song@example.com', phone: '+44 7700 900 731', location: 'London, UK', linkedin: 'linkedin.com/in/jaewonsong-product',
+      fullName: 'Gil-dong (Jay) Hong', headline: 'Graduate Product Manager | Discovery and Experimentation',
+      email: 'gildong.hong@example.com', phone: '+44 7700 900 731', location: 'London, UK', linkedin: 'linkedin.com/in/gildonghong-product',
       rightToWork: 'Graduate visa, valid to Nov 2027',
       summary: 'Industrial engineering graduate from KAIST with an MSc in Business Analytics from UCL, a product internship at Karrot and a year running a student booking app. Specified a saved-search alert that 410,000 users switched on in its first month. Comfortable with SQL, user interviews and A/B tests, and with writing clear specs for engineers. Seeking an associate or graduate product manager role.',
     },
@@ -318,8 +318,8 @@ export const GRADUATE: Record<string, CVContent> = {
 
   'project-ops': {
     profile: {
-      fullName: 'Na-yeon (Nancy) Kwon', headline: 'Graduate Project Coordinator | PRINCE2 Foundation',
-      email: 'nayeon.kwon@example.com', phone: '+44 7700 900 846', location: 'Leeds, UK', linkedin: 'linkedin.com/in/nayeonkwon',
+      fullName: 'Young-hee (Nancy) Lee', headline: 'Graduate Project Coordinator | PRINCE2 Foundation',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 846', location: 'Leeds, UK', linkedin: 'linkedin.com/in/youngheelee',
       rightToWork: 'Graduate visa, valid to Nov 2027',
       summary: 'Business graduate with an MSc in Project Management from the University of Leeds and a PMO internship on 3 plant projects at Hyundai Engineering & Construction. Replaced 9 weekly spreadsheets with one Power BI schedule dashboard for the project directors. Organised, precise with actions and risks, and used to working with contractors. Looking for a graduate project coordinator or PMO role.',
     },
@@ -353,8 +353,8 @@ export const GRADUATE: Record<string, CVContent> = {
 
   'tech-consultant': {
     profile: {
-      fullName: 'Woo-jin (Eugene) Bae', headline: 'Graduate Technology Consultant | Cloud and Data',
-      email: 'woojin.bae@example.com', phone: '+44 7700 900 957', location: 'Coventry, UK', linkedin: 'linkedin.com/in/woojinbae',
+      fullName: 'Cheol-soo (Eugene) Kim', headline: 'Graduate Technology Consultant | Cloud and Data',
+      email: 'cheolsoo.kim@example.com', phone: '+44 7700 900 957', location: 'Coventry, UK', linkedin: 'linkedin.com/in/cheolsookim',
       rightToWork: 'Graduate visa, valid to Nov 2027',
       summary: 'Information systems graduate from Korea University with an MSc from Warwick Business School and a technology consulting internship at Deloitte Anjin. Mapped 90 legacy reports for an insurer\'s data migration and built the test scripts that signed it off. Comfortable with SQL, Azure basics and workshops with business users. Seeking a graduate technology consulting role.',
     },

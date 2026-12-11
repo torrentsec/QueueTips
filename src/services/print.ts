@@ -4,7 +4,7 @@
  *
  * The PDF export is the browser's own "Print → Save as PDF" with a print stylesheet. Browsers name
  * the PDF after the page title, so for the duration of the print the title becomes the document's
- * file name ("Min-Ji-Kim-CV") and is restored afterwards.
+ * file name ("Gildong-Hong-CV") and is restored afterwards.
  */
 
 import { documentStem, type DocumentKind } from '../core/fileName';

@@ -16,7 +16,7 @@ export const EMPTY_COVER: Readonly<CoverLetter> = Object.freeze({ recipientName:
 
 /** The lines around the letter's body that depend on whether the reader's name is known. */
 export interface CoverLines {
-  /** "Dear Ms Kim," when the reader is known, otherwise the country's neutral greeting. */
+  /** "Dear Ms Smith," when the reader is known, otherwise the country's neutral greeting. */
   greeting: string;
   /** "Yours sincerely" when the reader is known, "Yours faithfully" (UK) or the local equivalent when not. */
   signOff: string;

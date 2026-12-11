@@ -11,13 +11,13 @@ import type { RoleExemplars } from '../../types';
 export const techConsultantExemplars: RoleExemplars = {
   mid: {
     profile: {
-      fullName: 'Min-jun (Daniel) Choi',
+      fullName: 'Cheol-soo (Daniel) Kim',
       headline: 'Technology Consultant',
-      email: 'minjun.choi@example.com',
+      email: 'cheolsoo.kim@example.com',
       phone: '+44 7700 900 452',
       location: 'Manchester, UK',
-      linkedin: 'linkedin.com/in/minjunchoi-tech',
-      github: 'github.com/minjunchoi-dev',
+      linkedin: 'linkedin.com/in/cheolsookim-tech',
+      github: 'github.com/cheolsookim-dev',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
         'Technology consultant with nearly nine years delivering cloud migration and ERP programmes for banking and manufacturing clients. Led the migration of 40 applications to AWS, cutting hosting costs by 28%. Comfortable moving between architecture, delivery and client workshops. AWS Certified Solutions Architect Associate. Seeking a Senior Technology Consultant role at a UK consultancy.',
@@ -69,13 +69,13 @@ export const techConsultantExemplars: RoleExemplars = {
   },
   senior: {
     profile: {
-      fullName: 'Hyun-woo (Henry) Kang',
+      fullName: 'Gil-dong (Henry) Hong',
       headline: 'Solutions Architect and Delivery Lead',
-      email: 'hyunwoo.kang@example.com',
+      email: 'gildong.hong@example.com',
       phone: '+44 7700 900 619',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/hyunwoo-kang-architect',
-      github: 'github.com/hwkang-arch',
+      linkedin: 'linkedin.com/in/gildong-hong-architect',
+      github: 'github.com/gdhong-arch',
       rightToWork: 'Settled status in the UK (indefinite leave to remain)',
       summary:
         'Solutions architect with over fifteen years designing and delivering data platforms and cloud programmes for telecoms, retail and financial services clients. Architected a platform serving 3m customers and led teams of up to nine engineers. Experienced in vendor selection, technical due diligence and board-level reporting. AWS Certified Solutions Architect - Professional. Seeking a Principal Architect or Senior Manager role at a UK consultancy.',

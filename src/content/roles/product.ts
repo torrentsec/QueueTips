@@ -117,10 +117,10 @@ export const product = defineRole({
   recommendedTemplates: ['modern', 'consultant', 'compact'],
   sample: {
     profile: {
-      fullName: 'Ji-woo Park', headline: 'Product Manager, Fintech and Mobile', email: 'jiwoo.park@example.com', phone: '+44 7700 900231',
-      location: 'London', linkedin: 'linkedin.com/in/jiwoopark', rightToWork: 'Skilled Worker visa eligible; sponsorship required',
+      fullName: 'Cheol-soo Kim', headline: 'Product Manager, Fintech and Mobile', email: 'cheolsoo.kim@example.com', phone: '+44 7700 900231',
+      location: 'London', linkedin: 'linkedin.com/in/cheolsookim', rightToWork: 'Skilled Worker visa eligible; sponsorship required',
       summary: 'Product Manager with five years in Korean fintech, owning onboarding and savings journeys for an app with 3.2m monthly users. Lifted activation from 41% to 58% and added £600k annual revenue through structured experimentation. Seeking a Senior Product Manager role in a UK banking or payments team.',
-      portfolio: 'jiwoopark.example.com',
+      portfolio: 'cheolsookim.example.com',
     },
     experience: [
       { id: 'p1', title: 'Product Manager', employer: 'Hana Digital Bank', employerNote: 'Korean digital bank, 3.2m monthly users', location: 'Seoul, South Korea', start: 'Jan 2022', end: 'Present',

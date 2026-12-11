@@ -11,13 +11,13 @@ import type { RoleExemplars } from '../../types';
 export const dataExemplars: RoleExemplars = {
   mid: {
     profile: {
-      fullName: 'Ha-eun (Hannah) Jung',
+      fullName: 'Young-hee (Hannah) Lee',
       headline: 'Data Analyst | SQL, Python and Experimentation',
-      email: 'haeun.jung@example.com',
+      email: 'younghee.lee@example.com',
       phone: '+44 7700 900 731',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/haeunjung-data',
-      github: 'github.com/haeunjung',
+      linkedin: 'linkedin.com/in/youngheelee-data',
+      github: 'github.com/youngheelee',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
         'Data analyst with nearly nine years in e-commerce and mobile apps, turning customer data into decisions for product and marketing teams. Built a churn model (AUC 0.86) that cut attrition by 12%, worth c. £450k a year. Designs and runs 60+ A/B tests a year. Skilled in SQL, Python and dashboarding. Seeking an analytics role in a UK product or retail business.',
@@ -74,13 +74,13 @@ export const dataExemplars: RoleExemplars = {
   },
   senior: {
     profile: {
-      fullName: 'Tae-yang (Terry) Han',
+      fullName: 'Gil-dong (Terry) Hong',
       headline: 'Senior Data Scientist | Machine Learning, Forecasting and Analytics Leadership',
-      email: 'taeyang.han@example.com',
+      email: 'gildong.hong@example.com',
       phone: '+44 7700 900 846',
       location: 'Manchester, UK',
-      linkedin: 'linkedin.com/in/taeyanghan-ds',
-      github: 'github.com/taeyanghan',
+      linkedin: 'linkedin.com/in/gildonghong-ds',
+      github: 'github.com/gildonghong',
       rightToWork: 'Settled status',
       summary:
         'Senior data scientist with nearly sixteen years across telecoms, retail and e-commerce, the last four leading a team of 7. Delivered a demand forecasting system that reduced stock waste by c. £2.1m a year and a personalisation model that lifted click-through by 14%. Experienced in taking models into production and advising executives. Seeking a lead data science role in the UK.',

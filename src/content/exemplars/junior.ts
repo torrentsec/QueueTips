@@ -9,8 +9,8 @@ const refs = 'Available on request';
 export const JUNIOR: Record<string, CVContent> = {
   backend: {
     profile: {
-      fullName: 'Seung-hyun (Sean) Yoo', headline: 'Software Engineer | Kotlin, Spring and AWS',
-      email: 'seunghyun.yoo@example.com', phone: '+44 7700 900 163', location: 'Seoul, South Korea', linkedin: 'linkedin.com/in/seunghyunyoo', github: 'github.com/seunghyunyoo',
+      fullName: 'Gil-dong (Sean) Hong', headline: 'Software Engineer | Kotlin, Spring and AWS',
+      email: 'gildong.hong@example.com', phone: '+44 7700 900 163', location: 'Seoul, South Korea', linkedin: 'linkedin.com/in/gildonghong', github: 'github.com/gildonghong',
       rightToWork: 'Will need Skilled Worker visa sponsorship',
       summary: 'Backend engineer with two and a half years at Baemin, South Korea\'s largest food delivery app, building the services that assign riders to orders. Cut rider assignment time by 22% at peak and moved 2 services from a monolith to Kotlin microservices without downtime. Works in Kotlin, Spring Boot, MySQL and AWS. Looking for a backend role in a UK product company.',
     },
@@ -50,8 +50,8 @@ export const JUNIOR: Record<string, CVContent> = {
 
   data: {
     profile: {
-      fullName: 'Ji-eun (Jane) Hwang', headline: 'Data Analyst | SQL, Python and Tableau',
-      email: 'jieun.hwang@example.com', phone: '+44 7700 900 274', location: 'London, UK', linkedin: 'linkedin.com/in/jieunhwang-data',
+      fullName: 'Young-hee (Jane) Lee', headline: 'Data Analyst | SQL, Python and Tableau',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 274', location: 'London, UK', linkedin: 'linkedin.com/in/youngheelee-data',
       rightToWork: 'Youth Mobility Scheme visa, valid to Jan 2028',
       summary: 'Data analyst with two years at Musinsa, South Korea\'s largest online fashion retailer, supporting the pricing and promotions teams. Built the discount analysis that cut unprofitable promotions by a third and saved about £1.1m a year. Strong in SQL, Python and Tableau, and used to presenting to commercial teams. Looking for a data analyst role in UK retail or e-commerce.',
     },
@@ -82,8 +82,8 @@ export const JUNIOR: Record<string, CVContent> = {
 
   finance: {
     profile: {
-      fullName: 'Min-seo (Michelle) Cho', headline: 'Assistant Accountant | ACCA Part-qualified',
-      email: 'minseo.cho@example.com', phone: '+44 7700 900 385', location: 'Manchester, UK', linkedin: 'linkedin.com/in/minseocho',
+      fullName: 'Young-hee (Michelle) Lee', headline: 'Assistant Accountant | ACCA Part-qualified',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 385', location: 'Manchester, UK', linkedin: 'linkedin.com/in/youngheelee',
       rightToWork: 'Graduate visa, valid to Nov 2027',
       summary: 'Assistant accountant with two years in the finance team of a Korean electronics parts maker, plus an MSc in Accounting and Finance from the University of Manchester. Cut the month-end close from 9 to 6 working days by automating the accruals and intercompany checks. ACCA part-qualified (9 of 13 exams). Seeking an assistant accountant or management accountant role in the UK.',
     },
@@ -109,8 +109,8 @@ export const JUNIOR: Record<string, CVContent> = {
 
   frontend: {
     profile: {
-      fullName: 'Hyun-jun (Harry) Ahn', headline: 'Front-end Developer | React, Next.js and TypeScript',
-      email: 'hyunjun.ahn@example.com', phone: '+44 7700 900 496', location: 'Seoul, South Korea', linkedin: 'linkedin.com/in/hyunjunahn', github: 'github.com/hyunjunahn',
+      fullName: 'Cheol-soo (Harry) Kim', headline: 'Front-end Developer | React, Next.js and TypeScript',
+      email: 'cheolsoo.kim@example.com', phone: '+44 7700 900 496', location: 'Seoul, South Korea', linkedin: 'linkedin.com/in/cheolsookim', github: 'github.com/cheolsookim',
       rightToWork: 'Will need Skilled Worker visa sponsorship',
       summary: 'Front-end developer with two years at Yanolja, a Korean travel booking platform, working on the hotel search and booking pages. Raised mobile booking conversion by 7% by rebuilding the date picker and room selection in React. Works in React, Next.js and TypeScript, and cares about speed and accessibility. Looking for a front-end role in a UK product team.',
     },
@@ -145,8 +145,8 @@ export const JUNIOR: Record<string, CVContent> = {
 
   marketing: {
     profile: {
-      fullName: 'Ha-yoon (Hailey) Moon', headline: 'Marketing Executive | Social, CRM and Paid Media',
-      email: 'hayoon.moon@example.com', phone: '+44 7700 900 517', location: 'London, UK', linkedin: 'linkedin.com/in/hayoonmoon',
+      fullName: 'Young-hee (Hailey) Lee', headline: 'Marketing Executive | Social, CRM and Paid Media',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 517', location: 'London, UK', linkedin: 'linkedin.com/in/youngheelee',
       rightToWork: 'Youth Mobility Scheme visa, valid to Sep 2027',
       summary: 'Marketing executive with two and a half years at Amorepacific, South Korea\'s largest beauty company, running social and CRM campaigns for a skincare brand. Grew the brand\'s Instagram following from 180,000 to 310,000 and raised email revenue by 24%. Confident with Meta Ads, Braze and creator partnerships. Looking for a marketing executive role in UK beauty, retail or consumer brands.',
     },
@@ -177,8 +177,8 @@ export const JUNIOR: Record<string, CVContent> = {
 
   'mgmt-consultant': {
     profile: {
-      fullName: 'Joon-young (Jason) Nam', headline: 'Business Analyst | Strategy Consulting',
-      email: 'joonyoung.nam@example.com', phone: '+44 7700 900 628', location: 'Seoul, South Korea', linkedin: 'linkedin.com/in/joonyoungnam',
+      fullName: 'Gil-dong (Jason) Hong', headline: 'Business Analyst | Strategy Consulting',
+      email: 'gildong.hong@example.com', phone: '+44 7700 900 628', location: 'Seoul, South Korea', linkedin: 'linkedin.com/in/gildonghong',
       rightToWork: 'Will need Skilled Worker visa sponsorship',
       summary: 'Business analyst with two years at Roland Berger in Seoul, on 7 projects for automotive, battery and retail clients. Built the cost model behind a battery maker\'s decision to move a £300m plant to Hungary. Strong in Excel modelling, interviews and turning analysis into slides a board can follow. Looking for a consultant role at a UK strategy or operations consultancy.',
     },
@@ -210,8 +210,8 @@ export const JUNIOR: Record<string, CVContent> = {
 
   other: {
     profile: {
-      fullName: 'Ye-rin (Irene) Baek', headline: 'Operations Coordinator | Customer and Supplier Operations',
-      email: 'yerin.baek@example.com', phone: '+44 7700 900 739', location: 'Glasgow, UK', linkedin: 'linkedin.com/in/yerinbaek',
+      fullName: 'Young-hee (Irene) Lee', headline: 'Operations Coordinator | Customer and Supplier Operations',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 739', location: 'Glasgow, UK', linkedin: 'linkedin.com/in/youngheelee',
       rightToWork: 'Full right to work in the UK (spouse visa)',
       summary: 'Operations coordinator with two years at Coupang, South Korea\'s largest online retailer, keeping 120 marketplace sellers stocked and on time. Cut late seller deliveries by 31% with a weekly scorecard and a shared issue log. Organised, good with numbers and calm with difficult suppliers. Looking for an operations, supply chain or customer operations role in Glasgow or remotely.',
     },
@@ -242,8 +242,8 @@ export const JUNIOR: Record<string, CVContent> = {
 
   product: {
     profile: {
-      fullName: 'Da-eun (Diana) Shin', headline: 'Associate Product Manager | Growth and Onboarding',
-      email: 'daeun.shin@example.com', phone: '+44 7700 900 841', location: 'London, UK', linkedin: 'linkedin.com/in/daeunshin-pm',
+      fullName: 'Young-hee (Diana) Lee', headline: 'Associate Product Manager | Growth and Onboarding',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 841', location: 'London, UK', linkedin: 'linkedin.com/in/youngheelee-pm',
       rightToWork: 'Graduate visa, valid to Nov 2027',
       summary: 'Associate product manager with two years at Ridi, a Korean e-book and webtoon platform, owning the free-trial and onboarding journey, followed by an MSc from LSE. Lifted trial-to-paid conversion from 11% to 15% through 14 onboarding experiments. Confident with SQL, user research and writing specs engineers can build from. Seeking an associate or product manager role in a UK consumer product.',
     },
@@ -270,8 +270,8 @@ export const JUNIOR: Record<string, CVContent> = {
 
   'project-ops': {
     profile: {
-      fullName: 'Tae-hoon (Tony) Ryu', headline: 'Project Coordinator | Construction and Infrastructure',
-      email: 'taehoon.ryu@example.com', phone: '+44 7700 900 952', location: 'Birmingham, UK', linkedin: 'linkedin.com/in/taehoonryu',
+      fullName: 'Cheol-soo (Tony) Kim', headline: 'Project Coordinator | Construction and Infrastructure',
+      email: 'cheolsoo.kim@example.com', phone: '+44 7700 900 952', location: 'Birmingham, UK', linkedin: 'linkedin.com/in/cheolsookim',
       rightToWork: 'Graduate visa, valid to Nov 2027',
       summary: 'Project coordinator with two years at Samsung C&T on a £400m semiconductor plant build, then an MSc in Construction Project Management from the University of Birmingham. Ran the change log and progress reports for a package of 35 subcontractors and helped recover a 6-week delay. Organised, firm on actions and comfortable on site. Seeking a project coordinator or assistant project manager role in UK construction or infrastructure.',
     },
@@ -299,8 +299,8 @@ export const JUNIOR: Record<string, CVContent> = {
 
   'tech-consultant': {
     profile: {
-      fullName: 'So-yeon (Sophia) Jeon', headline: 'Associate Consultant | Salesforce and CRM',
-      email: 'soyeon.jeon@example.com', phone: '+44 7700 900 064', location: 'London, UK', linkedin: 'linkedin.com/in/soyeonjeon',
+      fullName: 'Young-hee (Sophia) Lee', headline: 'Associate Consultant | Salesforce and CRM',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 064', location: 'London, UK', linkedin: 'linkedin.com/in/youngheelee',
       rightToWork: 'Youth Mobility Scheme visa, valid to Apr 2028',
       summary: 'Associate consultant with two and a half years at Accenture Korea, delivering Salesforce projects for a bank and a carmaker. Configured the service console that cut a bank\'s average complaint handling time by 26%. Salesforce Certified Administrator and Platform App Builder, confident in workshops with business users. Looking for a CRM or Salesforce consultant role in London.',
     },
@@ -326,8 +326,8 @@ export const JUNIOR: Record<string, CVContent> = {
 
   ux: {
     profile: {
-      fullName: 'Eun-ji (Ellie) Ha', headline: 'Product Designer | Research-led Mobile Design',
-      email: 'eunji.ha@example.com', phone: '+44 7700 900 175', location: 'Seoul, South Korea', linkedin: 'linkedin.com/in/eunjiha', portfolio: 'eunjiha.design',
+      fullName: 'Young-hee (Ellie) Lee', headline: 'Product Designer | Research-led Mobile Design',
+      email: 'younghee.lee@example.com', phone: '+44 7700 900 175', location: 'Seoul, South Korea', linkedin: 'linkedin.com/in/youngheelee', portfolio: 'youngheelee.design',
       rightToWork: 'Will need Skilled Worker visa sponsorship',
       summary: 'Product designer with two and a half years at Kakao Bank, designing savings and loan journeys for an app with 24m customers. Redesigned the loan application, raising completion from 38% to 51%. Runs her own usability tests and works closely with engineers on Figma components. Looking for a product designer role in a UK fintech or consumer product.',
     },

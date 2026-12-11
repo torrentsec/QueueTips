@@ -120,9 +120,9 @@ export const backend = defineRole({
   recommendedTemplates: ['tech', 'compact', 'modern'],
   sample: {
     profile: {
-      fullName: 'Seo-yeon Choi', headline: 'Back-end Engineer | Java, Spring Boot, AWS', email: 'seoyeon.choi@example.com', phone: '+44 7700 900152',
-      location: 'Manchester', linkedin: 'linkedin.com/in/seoyeonchoi', rightToWork: 'Skilled Worker visa sponsorship required',
-      github: 'github.com/seoyeonchoi', portfolio: 'seoyeonchoi.example.com',
+      fullName: 'Young-hee Lee', headline: 'Back-end Engineer | Java, Spring Boot, AWS', email: 'younghee.lee@example.com', phone: '+44 7700 900152',
+      location: 'Manchester', linkedin: 'linkedin.com/in/youngheelee', rightToWork: 'Skilled Worker visa sponsorship required',
+      github: 'github.com/youngheelee', portfolio: 'youngheelee.example.com',
       summary: 'Back-end engineer with six years designing Java and Spring Boot services for payments platforms handling 2M transactions a day. Cut p95 latency by 60% and led a zero-downtime migration to AWS. Seeking a senior engineering role at a UK fintech.',
     },
     experience: [

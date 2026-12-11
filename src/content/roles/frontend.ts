@@ -119,9 +119,9 @@ export const frontend = defineRole({
   recommendedTemplates: ['tech', 'modern', 'compact'],
   sample: {
     profile: {
-      fullName: 'Ji-hoon Park', headline: 'Front-end Engineer | React, TypeScript, Accessibility', email: 'jihoon.park@example.com', phone: '+44 7700 900141',
-      location: 'London', linkedin: 'linkedin.com/in/jihoonpark', rightToWork: 'Skilled Worker visa eligible; sponsorship required',
-      github: 'github.com/jihoonpark', portfolio: 'jihoonpark.example.com',
+      fullName: 'Cheol-soo Kim', headline: 'Front-end Engineer | React, TypeScript, Accessibility', email: 'cheolsoo.kim@example.com', phone: '+44 7700 900141',
+      location: 'London', linkedin: 'linkedin.com/in/cheolsookim', rightToWork: 'Skilled Worker visa eligible; sponsorship required',
+      github: 'github.com/cheolsookim', portfolio: 'cheolsookim.example.com',
       summary: 'Front-end engineer with five years building React and TypeScript applications for high-traffic e-commerce platforms. Improved Largest Contentful Paint by 50% and lifted mobile conversion by 8%. Advocates accessibility and testing; seeking a mid-to-senior role at a UK product company.',
     },
     experience: [

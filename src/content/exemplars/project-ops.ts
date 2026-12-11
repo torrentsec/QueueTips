@@ -11,12 +11,12 @@ import type { RoleExemplars } from '../../types';
 export const projectOpsExemplars: RoleExemplars = {
   mid: {
     profile: {
-      fullName: 'Ji-hoon (James) Park',
+      fullName: 'Gil-dong (James) Hong',
       headline: 'Project Manager',
-      email: 'jihoon.park@example.com',
+      email: 'gildong.hong@example.com',
       phone: '+44 7700 900214',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/jihoonpark-pm',
+      linkedin: 'linkedin.com/in/gildonghong-pm',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
         'Project manager with nearly nine years delivering plant upgrade and equipment installation projects of up to £3m for a Korean engineering group. Led cross-functional teams of up to 12 and brought 14 of 17 projects in on time and on budget. PRINCE2 Practitioner and MSc graduate, seeking a project or delivery manager role in the UK.',
@@ -112,12 +112,12 @@ export const projectOpsExemplars: RoleExemplars = {
   },
   senior: {
     profile: {
-      fullName: 'Seo-yeon Lee',
+      fullName: 'Young-hee Lee',
       headline: 'Programme Manager',
-      email: 'seoyeon.lee@example.com',
+      email: 'younghee.lee@example.com',
       phone: '+44 7700 900358',
       location: 'Manchester, UK',
-      linkedin: 'linkedin.com/in/seoyeonlee-programmes',
+      linkedin: 'linkedin.com/in/youngheelee-programmes',
       rightToWork: 'Full right to work in the UK (Settled status)',
       summary:
         'Programme manager with nearly seventeen years in manufacturing and infrastructure delivery, most recently running a portfolio of 9 projects worth c. £14m for a Korean industrial group. Leads a PMO team of 8, with 90% of projects delivered on time and on budget. APM Registered Project Professional and MSP Practitioner, seeking a programme or delivery lead role in the UK.',

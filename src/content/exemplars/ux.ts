@@ -11,13 +11,13 @@ import type { RoleExemplars } from '../../types';
 export const uxExemplars: RoleExemplars = {
   mid: {
     profile: {
-      fullName: 'Min-ji (Mia) Choi',
+      fullName: 'Young-hee (Mia) Lee',
       headline: 'Product Designer',
-      email: 'minji.choi@example.com',
+      email: 'younghee.lee@example.com',
       phone: '+44 7700 900 126',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/minjichoi-design',
-      portfolio: 'minjichoi.design',
+      linkedin: 'linkedin.com/in/youngheelee-design',
+      portfolio: 'youngheelee.design',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary: 'Product Designer with nearly nine years in Korean mobile apps, covering research, interaction design and handoff for services with up to 2.5m users. Redesigned a booking flow that raised task success from 71% to 90% and built a 60-component design system. Comfortable running usability tests and working in agile squads. Seeking a Product Designer role in a UK consumer or health product team.',
     },
@@ -70,13 +70,13 @@ export const uxExemplars: RoleExemplars = {
   },
   senior: {
     profile: {
-      fullName: 'Tae-woo Kang',
+      fullName: 'Cheol-soo Kim',
       headline: 'Lead Product Designer',
-      email: 'taewoo.kang@example.com',
+      email: 'cheolsoo.kim@example.com',
       phone: '+44 7700 900 472',
       location: 'Edinburgh, UK',
-      linkedin: 'linkedin.com/in/taewookang-design',
-      portfolio: 'taewookang.design',
+      linkedin: 'linkedin.com/in/cheolsookim-design',
+      portfolio: 'cheolsookim.design',
       rightToWork: 'Settled status',
       summary: 'Lead Product Designer with nearly sixteen years in Korean fintech and e-commerce, most recently leading a team of 6 designers across a banking app used by 5m customers. Established a research practice and a shared design system that cut delivery time by a third. Looking for a Lead or Principal Designer role in a UK financial services or consumer product organisation.',
     },

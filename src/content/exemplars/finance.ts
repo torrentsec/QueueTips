@@ -11,12 +11,12 @@ import type { RoleExemplars } from '../../types';
 export const financeExemplars: RoleExemplars = {
   mid: {
     profile: {
-      fullName: 'Ye-jin (Grace) Han',
+      fullName: 'Young-hee (Grace) Lee',
       headline: 'Senior Credit Analyst | CFA Level II Candidate',
-      email: 'yejin.han@example.com',
+      email: 'younghee.lee@example.com',
       phone: '+44 7700 900 128',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/yejinhan-credit',
+      linkedin: 'linkedin.com/in/youngheelee-credit',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
         'Senior credit analyst with nearly nine years in audit and Korean corporate banking, covering manufacturing and shipping borrowers. Cut provisioning variance by 12% across a c. £250m loan portfolio through improved forecasting. Skilled in financial modelling, covenant monitoring and credit committee papers. CFA Level II candidate. Seeking a senior credit analyst role at a UK bank.',
@@ -68,12 +68,12 @@ export const financeExemplars: RoleExemplars = {
   },
   senior: {
     profile: {
-      fullName: 'Tae-yang (Thomas) Yoon',
+      fullName: 'Cheol-soo (Thomas) Kim',
       headline: 'Finance Business Partner',
-      email: 'taeyang.yoon@example.com',
+      email: 'cheolsoo.kim@example.com',
       phone: '+44 7700 900 745',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/taeyang-yoon-finance',
+      linkedin: 'linkedin.com/in/cheolsoo-kim-finance',
       rightToWork: 'Settled status in the UK (indefinite leave to remain)',
       summary:
         'Finance professional with nearly seventeen years in corporate finance and FP&A for a Korean industrial group and a Big Four firm. Led the planning process for a c. £3bn business unit and a team of 8 analysts. Delivered c. £22m of cost savings through forecasting discipline and capital allocation reviews. ACCA member. Seeking a Finance Business Partner or FP&A Manager role in the UK.',

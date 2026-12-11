@@ -11,12 +11,12 @@ import type { RoleExemplars } from '../../types';
 export const productExemplars: RoleExemplars = {
   mid: {
     profile: {
-      fullName: 'Ji-hoon (James) Park',
+      fullName: 'Cheol-soo (James) Kim',
       headline: 'Product Manager',
-      email: 'jihoon.park@example.com',
+      email: 'cheolsoo.kim@example.com',
       phone: '+44 7700 900 214',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/jihoonpark-pm',
+      linkedin: 'linkedin.com/in/cheolsookim-pm',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary: 'Product Manager with nearly eight years in Korean fintech, owning the onboarding and payments journeys of an app with 3.2m monthly users. Lifted activation from 41% to 58% through a redesigned identity-verification flow and a structured experimentation programme. Works closely with engineering, design and compliance. Seeking a Product Manager role in a UK payments or banking product team.',
     },
@@ -69,12 +69,12 @@ export const productExemplars: RoleExemplars = {
   },
   senior: {
     profile: {
-      fullName: 'Seo-yeon Lee',
+      fullName: 'Young-hee Lee',
       headline: 'Senior Product Manager',
-      email: 'seoyeon.lee@example.com',
+      email: 'younghee.lee@example.com',
       phone: '+44 7700 900 348',
       location: 'Manchester, UK',
-      linkedin: 'linkedin.com/in/seoyeonlee-product',
+      linkedin: 'linkedin.com/in/youngheelee-product',
       rightToWork: 'Settled status',
       summary: 'Senior Product Manager with nearly fifteen years across Korean e-commerce and SaaS, most recently leading a product area of 4 squads and 3 product managers. Grew subscription revenue from c. £9m to c. £16m in three years and built a discovery practice that halved the time from idea to validated roadmap item. Looking to lead a product area in a UK B2B software or marketplace business.',
     },

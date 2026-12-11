@@ -58,8 +58,8 @@ export const other = defineRole({
   recommendedTemplates: ['modern', 'classic', 'compact'],
   sample: {
     profile: {
-      fullName: 'Min-ji Kim', headline: 'Operations Specialist', email: 'minji.kim@example.com', phone: '+44 7700 900123',
-      location: 'London', linkedin: 'linkedin.com/in/minjikim', rightToWork: 'Full right to work in the UK (Graduate visa)',
+      fullName: 'Young-hee Lee', headline: 'Operations Specialist', email: 'younghee.lee@example.com', phone: '+44 7700 900123',
+      location: 'London', linkedin: 'linkedin.com/in/youngheelee', rightToWork: 'Full right to work in the UK (Graduate visa)',
       summary: 'Operations specialist with five years in Korean manufacturing and logistics. Cut order lead times by 18% and saved £120k a year through supplier renegotiation. Seeking an operations role in a UK business trading with Asia.',
     },
     experience: [

@@ -11,12 +11,12 @@ import type { RoleExemplars } from '../../types';
 export const mgmtConsultantExemplars: RoleExemplars = {
   mid: {
     profile: {
-      fullName: 'Ji-hoon (James) Park',
+      fullName: 'Cheol-soo (James) Kim',
       headline: 'Senior Consultant',
-      email: 'jihoon.park@example.com',
+      email: 'cheolsoo.kim@example.com',
       phone: '+44 7700 900 214',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/jihoonpark-strategy',
+      linkedin: 'linkedin.com/in/cheolsookim-strategy',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
         'Senior consultant with over seven years advising consumer, retail and e-commerce clients in Asia. Led pricing and market-entry workstreams that added c. £14m of annual revenue across six engagements. Experienced in building financial models, structuring client workshops and presenting to C-suite sponsors. Seeking a senior consultant role at a UK strategy firm, supporting clients expanding into Asian markets.',
@@ -69,12 +69,12 @@ export const mgmtConsultantExemplars: RoleExemplars = {
   },
   senior: {
     profile: {
-      fullName: 'Seo-yeon Lee',
+      fullName: 'Young-hee Lee',
       headline: 'Principal, Retail and Consumer Strategy',
-      email: 'seoyeon.lee@example.com',
+      email: 'younghee.lee@example.com',
       phone: '+44 7700 900 387',
       location: 'London, UK',
-      linkedin: 'linkedin.com/in/seoyeon-lee-strategy',
+      linkedin: 'linkedin.com/in/younghee-lee-strategy',
       rightToWork: 'Settled status in the UK (indefinite leave to remain)',
       summary:
         'Management consultant with over sixteen years in strategy and transformation for consumer, retail and financial services clients across Asia. Has led engagements worth up to c. £1.6m and teams of up to 12, delivering c. £60m of client value in the last four years. Experienced in winning and growing senior client relationships. Seeking a Principal or Associate Partner role at a UK firm.',
