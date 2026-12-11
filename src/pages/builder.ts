@@ -16,6 +16,17 @@ type Step = 'country' | 'role' | SectionKey | 'layout';
 let step: Step = 'country';
 /** Open the builder on a given step (used by the landing page role picker). */
 export const setStep = (s: Step): void => { step = s; };
+let pendingFocus: string | null = null;
+/** Open a step and focus a field in it (used by the checker's Fix buttons). */
+export const setStepFocus = (s: Step, selector: string): void => { step = s; pendingFocus = selector; };
+/** First content step after picking a role, so a new user walks the steps in order. */
+export const firstSection = (cv: CV): Step => roleOf(cv).sectionOrder[0];
+const motion = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+const focusKey = (a: HTMLElement): string | null => {
+  if (a.id) return `#${CSS.escape(a.id)}`;
+  for (const at of Array.from(a.attributes)) if (at.name.startsWith('data-')) return `[${at.name}="${CSS.escape(at.value)}"]`;
+  return null;
+};
 const en = (s: string): Bi => ({ en: s, ko: s });
 const list = (items: string[]): string => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
@@ -256,17 +267,17 @@ export function renderBuilder(el: HTMLElement): void {
   const i = steps.indexOf(step);
   const doneCount = steps.filter((x) => stepDone(cv, x)).length;
   const prev = steps[i - 1], next = steps[i + 1];
-  el.innerHTML = `<div class="toolbar no-print">
+  el.innerHTML = `<h1 class="sr-only">${t(UI.nav.builder)}</h1><div class="toolbar no-print">
       <div class="tb-group">
         <select id="ver" aria-label="${esc(t(UI.version))}">${store.list().map((c) =>
           `<option value="${c.id}"${c.id === cv.id ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}</select>
         <button type="button" class="btn btn-icon" popovertarget="vmenu" aria-label="${esc(t(UI.ux.manage))}" title="${esc(t(UI.ux.manage))}">⋯</button>
-        <div id="vmenu" popover class="menu" role="menu">
+        <div id="vmenu" popover class="menu">
           <button class="menu-item" data-v="new">${t(UI.newCv)}</button>
           <button class="menu-item" data-v="dup">${t(UI.duplicate)}</button>
           <button class="menu-item" data-v="ren">${t(UI.rename)}</button>
           <hr><button class="menu-item" data-v="backup">${t(UI.backup)}</button>
-          <label class="menu-item">${t(UI.restore)}<input type="file" id="restore" accept="application/json,.json" hidden></label>
+          <button class="menu-item" data-v="restore">${t(UI.restore)}</button><input type="file" id="restore" accept="application/json,.json" hidden>
           <hr><button class="menu-item danger" data-v="del">${t(UI.del)}</button>
         </div>
         <span class="save-chip" id="saved" aria-live="polite">${t(UI.ux.autosave)}</span>
@@ -282,9 +293,9 @@ export function renderBuilder(el: HTMLElement): void {
       <div class="editor no-print">
         <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${doneCount}"
           aria-label="${doneCount}/${steps.length} ${esc(t(UI.ux.done))}"><span style="--p:${(doneCount / steps.length) * 100}%"></span></div>
-        <div class="stepper" role="tablist">${steps.map((s, n) =>
-          `<button role="tab" data-step="${s}" aria-selected="${s === step}" class="${stepDone(cv, s) ? 'is-done' : ''}">
-            <span class="dot" aria-hidden="true">${stepDone(cv, s) ? '✓' : n + 1}</span>${label(s)}</button>`).join('')}</div>
+        <nav class="stepper" aria-label="${esc(t(UI.ux.steps))}">${steps.map((s, n) =>
+          `<button type="button" data-step="${s}"${s === step ? ' aria-current="step"' : ''} class="${stepDone(cv, s) ? 'is-done' : ''}">
+            <span class="dot" aria-hidden="true">${stepDone(cv, s) ? '✓' : n + 1}</span>${label(s)}${stepDone(cv, s) ? `<span class="sr-only"> (${esc(t(UI.ux.done))})</span>` : ''}</button>`).join('')}</nav>
         <p class="context small"><span>${esc(t(countryOf(cv).name))}</span><span>${esc(t(role.label))}</span><span class="muted">${t(UI.englishOnly)}</span></p>
         <form class="form" autocomplete="off">${stepForm(cv, role)}</form>
         <div class="step-nav">
@@ -296,7 +307,7 @@ export function renderBuilder(el: HTMLElement): void {
       <div class="preview-wrap" id="preview"><div class="preview-head no-print"><span>${t(UI.previewTitle)}</span><span id="pc">${pageInfo(cv)}</span></div>
         <div class="sheet" id="sheet">${renderFor(cv)}</div></div>
     </div>
-    <a class="fab no-print" href="#preview" id="fab">${t(UI.ux.showPreview)}</a>`;
+    <button type="button" class="fab no-print" id="fab">${t(UI.ux.showPreview)}</button>`;
 
   const vmenu = el.querySelector<HTMLElement>('#vmenu')!;
   vmenu.addEventListener('toggle', (ev) => {
@@ -308,7 +319,14 @@ export function renderBuilder(el: HTMLElement): void {
   const sheet = el.querySelector<HTMLElement>('#sheet')!;
   const pc = el.querySelector<HTMLElement>('#pc')!;
   const saved = el.querySelector<HTMLElement>('#saved')!;
-  const rerender = (): void => renderBuilder(el);
+  /** Re-render, then put focus back on the same control (by id or data-* key) so keyboard users keep their place. */
+  const rerender = (): void => {
+    const a = document.activeElement as HTMLElement | null;
+    const key = a && el.contains(a) ? focusKey(a) : null;
+    renderBuilder(el);
+    const back = key ? el.querySelector<HTMLElement>(key) : null;
+    if (back) back.focus({ preventScroll: true });
+  };
   const commit = (): void => { store.save(cv, true); rerender(); };
   let pcTimer: number | undefined;
   let lintTimer: number | undefined;
@@ -366,9 +384,9 @@ export function renderBuilder(el: HTMLElement): void {
       return commit();
     }
     const rd = tgt.closest<HTMLElement>('[data-ref-del]');
-    if (rd && cv.referees) { cv.referees.list.splice(Number(rd.dataset.refDel), 1); return commit(); }
+    if (rd && cv.referees) { if (!confirm(t(UI.confirmRemove))) return; cv.referees.list.splice(Number(rd.dataset.refDel), 1); return commit(); }
     const roleBtn = tgt.closest<HTMLElement>('[data-role]');
-    if (roleBtn) { cv.roleId = roleBtn.dataset.role; step = 'layout'; return commit(); }
+    if (roleBtn) { cv.roleId = roleBtn.dataset.role; step = firstSection(cv); return commit(); }
     const tplBtn = tgt.closest<HTMLElement>('[data-tpl]');
     if (tplBtn) { cv.layout = { ...layoutOf(cv), templateId: tplBtn.dataset.tpl as never, fontPair: 0 }; return commit(); }
     const acc = tgt.closest<HTMLElement>('[data-accent]');
@@ -402,8 +420,10 @@ export function renderBuilder(el: HTMLElement): void {
     b.addEventListener('click', () => {
       const fromBottom = !!b.closest('.step-nav');
       step = b.dataset.step as Step; rerender();
-      if (fromBottom) el.querySelector('.stepper')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      el.querySelector<HTMLElement>(`.stepper [data-step="${step}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
+      const cur = el.querySelector<HTMLElement>(`.stepper [data-step="${step}"]`);
+      if (fromBottom) el.querySelector('.stepper')?.scrollIntoView({ block: 'start', behavior: motion() });
+      cur?.scrollIntoView({ inline: 'center', block: 'nearest' });
+      cur?.focus({ preventScroll: true });
     }));
 
   el.querySelector<HTMLSelectElement>('#ver')!.addEventListener('change', (ev) => {
@@ -414,6 +434,7 @@ export function renderBuilder(el: HTMLElement): void {
   el.querySelectorAll<HTMLButtonElement>('[data-v]').forEach((b) => b.addEventListener('click', () => {
     store.save(cv, true);
     const v = b.dataset.v;
+    if (v === 'restore') { vmenu.hidePopover(); return el.querySelector<HTMLInputElement>('#restore')!.click(); }
     if (v === 'backup') return download(`queuetips-backup-${new Date().toISOString().slice(0, 10)}.json`, store.backupJSON(), 'application/json');
     if (v === 'new') { store.create(`CV ${store.list().length + 1}`); step = 'role'; }
     else if (v === 'dup') store.duplicate(cv.id);
@@ -427,6 +448,10 @@ export function renderBuilder(el: HTMLElement): void {
     try { const n = store.restoreJSON(await file.text()); alert(`${n} ${t(UI.restored)}`); rerender(); }
     catch { alert(t(UI.restoreFail)); }
   });
+  el.querySelector('#fab')!.addEventListener('click', () => {
+    const pv = el.querySelector<HTMLElement>('#preview')!;
+    pv.scrollIntoView({ block: 'start', behavior: motion() });
+  });
   const dlg = el.querySelector<HTMLDialogElement>('#worddlg')!;
   dlg.addEventListener('close', () => { if (dlg.returnValue === 'go') void exportWord(cv); });
   el.querySelector('#word')!.addEventListener('click', () => {
@@ -434,4 +459,9 @@ export function renderBuilder(el: HTMLElement): void {
     if (templateOf(cv).docx.twoColumn) { dlg.returnValue = ''; dlg.showModal(); } else void exportWord(cv);
   });
   el.querySelector('#print')!.addEventListener('click', () => { store.save(cv, true); window.print(); });
+  if (pendingFocus) {
+    const f = el.querySelector<HTMLElement>(pendingFocus) ?? el.querySelector<HTMLElement>('.form input, .form textarea, .form select, .form button');
+    pendingFocus = null;
+    if (f) requestAnimationFrame(() => { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center' }); });
+  }
 }
