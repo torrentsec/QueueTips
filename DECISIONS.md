@@ -65,3 +65,6 @@
 - Only plain skills get a one-click Add; qualifications and either/or items need the user's own judgement. Results are announced by a short status line, not the whole list.
 - A Korean-only advert gets a note to paste the English advert instead of a score; an empty CV gets links to the builder and import instead of 0%.
 - Adverts are cut at 30k characters so matching stays instant on long pastes.
+- Korean CV import converts rather than copies: personal details (DOB, gender, military service, full address, high school, test scores, driving licence) are left out; well-known employers, universities, majors, grades (kept as the official title), departments, certificates, dates, phone and name are translated; the rest is listed as to-dos. A review panel shows all three before anything is created.
+- Names are romanised in English order with the spellings most passports use (김지우 → Ji-woo Kim), always with a reminder to match the passport.
+- Overseas GPAs are kept on their original scale (GPA 3.8/4.5), never converted to a UK classification, per the standards files.

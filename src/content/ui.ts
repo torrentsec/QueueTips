@@ -50,13 +50,23 @@ export const UI = {
 
   // import
   importTitle: b('Import a Korean CV', '한국식 이력서 가져오기'),
-  importIntro: b('Paste the text of your Korean CV. We flag what a UK employer does not expect, and can start a new CV version from it.', '한국식 이력서 텍스트를 붙여넣으세요. 영국 채용담당자가 기대하지 않는 항목을 표시하고, 이를 바탕으로 새 CV 버전을 만들 수 있습니다.'),
+  importIntro: b('Paste the text of your Korean 이력서. We leave out what a UK employer should not see, translate what we can (well-known companies, universities, grades, majors, certificates, dates, your name), and list what is left for you to do.',
+    '한국식 이력서 텍스트를 붙여넣으세요. 영국 채용담당자가 보면 안 되는 항목은 빼고, 번역할 수 있는 것(주요 회사, 대학, 직급, 전공, 자격증, 날짜, 이름)은 영어로 바꾸고, 남은 할 일을 정리해 드립니다.'),
+  imp: {
+    paste: b('Your Korean CV (text)', '한국식 이력서 (텍스트)'),
+    found: b('Found {jobs} job(s) and {edu} degree(s).', '경력 {jobs}개, 학력 {edu}개를 찾았습니다.'),
+    left: b('Left out', '빼는 항목'), converted: b('Translated for you', '영어로 바꾼 항목'), todo: b('Still to do', '남은 할 일'),
+    leftNote: b('These are not copied into the new CV.', '아래 항목은 새 CV에 옮기지 않습니다.'),
+    korean: b('Korean', '한국어'), english: b('In the CV', 'CV에 들어갈 내용'),
+    convNote: b('Check each one; you can edit everything in the builder.', '하나씩 확인하세요. 작성 화면에서 모두 고칠 수 있습니다.'),
+    noConv: b('Nothing we recognised yet. Headings like 경력사항 and 학력사항 help.', '아직 인식한 항목이 없습니다. 경력사항, 학력사항 같은 제목이 있으면 더 잘 인식합니다.'),
+  },
   pastePh: b('Paste your CV here…', '이력서 내용을 여기에 붙여넣으세요…'),
   flagsFound: b('Things to change', '수정할 항목'),
   noFlags: b('No issues found in the pasted text.', '붙여넣은 내용에서 문제를 찾지 못했습니다.'),
   sevRemove: b('Remove', '삭제'), sevFix: b('Fix', '수정'),
   createFromImport: b('Create a new CV version from this', '이 내용으로 새 CV 버전 만들기'),
-  importNote: b('Detected fields are a starting point — you still need to translate them into English.', '감지된 항목은 시작점일 뿐입니다. 영어로 번역해서 다듬어야 합니다.'),
+  importNote: b('This creates a new CV version; your current one is kept.', '새 CV 버전이 만들어지고, 지금 CV는 그대로 남습니다.'),
   importedLabel: b('Imported CV', '가져온 CV'),
 
   // prompts

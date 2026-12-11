@@ -342,3 +342,13 @@ h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus, #preview:focus { outline: no
 .kw .chip { min-height: 28px; font-size: .78rem; }
 .kw-score { margin: 0; font-size: 1.05rem; }
 #ad { width: 100%; }
+
+/* Korean CV import review */
+.imp { margin: 1rem 0; }
+.imp > summary { cursor: pointer; list-style: none; }
+.imp > summary::-webkit-details-marker { display: none; }
+.imp > summary h2 { display: inline-flex; align-items: center; gap: .5rem; margin: .5rem 0; }
+.imp > summary h2::before { content: '▸'; font-size: .8em; transition: rotate .15s; }
+.imp[open] > summary h2::before { rotate: 90deg; }
+.imp-sum { font-weight: 600; }
+.imp-conv td:first-child { color: var(--muted); }
