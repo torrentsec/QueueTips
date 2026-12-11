@@ -24,9 +24,10 @@ const href = (s: string): string => (/^https?:\/\//i.test(s) ? s : `https://${s.
 
 /** ASCII file name from the CV name; Hangul-only names fall back to CV.docx. */
 export function docxFileName(fullName: string): string {
-  const parts = fullName.normalize('NFKD').replace(/[̀-ͯ]/g, '').split(/[\s-]+/)
-    .map((p) => p.replace(/[^A-Za-z]/g, '')).filter(Boolean);
-  return parts.length ? `${parts.map((p) => p[0].toUpperCase() + p.slice(1)).join('-')}-CV.docx` : 'CV.docx';
+  const parts = fullName.normalize('NFKD').replace(/[̀-ͯ]/g, '').split(/\s+/)
+    .map((p) => p.replace(/[^A-Za-z]/g, '')).filter(Boolean)
+    .map((p) => p[0].toUpperCase() + p.slice(1).toLowerCase());
+  return parts.length ? `${parts.join('-')}-CV.docx` : 'CV.docx';
 }
 
 export function buildDocx(cv: CVContent, role: RoleProfile, tpl: TemplateDef, layout: LayoutChoice): Document {
