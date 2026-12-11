@@ -59,20 +59,51 @@ Interview question kits per role (behavioural, technical, case), phone-screen sc
 | Hosting | Static files served by a Cloudflare Worker. No backend, database or secrets. |
 | Dependencies | Two runtime dependencies: `docx` for Word export and `pdfjs-dist` for reading PDFs (loaded only when a PDF is chosen). Self-hosted fonts. |
 
+The code is split into layers. Each layer may only use the layers below it, and the two pure
+layers never touch the browser, so all the logic can be tested in Node. `test/architecture.test.mjs`
+enforces this on every `npm test`.
+
+```
+pages/       one module per screen: draws HTML and handles events, nothing else
+  ↓
+ui/          shared view helpers: preview, pickers, copy blocks, lint panel, HTML escaping
+templates/   the 8 CV layouts and the shared renderer      export/   Word files
+  ↓
+services/    browser side effects: storage, i18n, clipboard, downloads, printing, builder navigation
+  ↓
+core/        pure logic: parsing, lint, rewriting, keywords, checks, the CV model
+content/     data and copy a non-developer may want to edit
+```
+
 ```
 src/
-  main.ts              navigation, router, footer
-  types.ts             shared types: the contract between content and UI
+  main.ts              app shell: header, navigation, footer, router
+  routes.ts            which page draws each URL, and the navigation groups
+  types.ts             shared types: the contract between content, logic and UI
   style.css            app styles (OKLCH tokens, light/dark, print)
-  lib/                 engines with no UI
+  core/                pure logic, no browser APIs
+    model.ts           creating, repairing and editing CVs (jobs, bullets, skills)
+    backup.ts          the backup file format
+    cvContext.ts       facts derived from a CV (its role, country, layout, referees…)
+    check.ts           runs every check rule and scores the CV
+    fixTarget.ts       where in the builder each failed check is fixed
+    builderSteps.ts    the builder's steps and when each counts as done
     lint.ts            native-English lint (rules switched on per country)
     parse.ts           Korean CV → structured CV, with an import report
+    importReview.ts    the review shown before an import is saved
     files/             text from uploaded PDF, .docx and .hwpx files (read on the device)
-    romanise.ts        Korean name romanisation
     rewrite.ts         duty → achievement bullet builder
+    bulletAdvice.ts    advice on a rewritten bullet
     keywords.ts        job advert keyword extraction and matching
-    store.ts           CV versions, autosave, backup, delete
-    spelling.ts, verbs.ts, money.ts, i18n.ts, ...
+    coverLetter.ts     greeting, sign-off and word count for the country
+    phrases.ts         the phrase bank
+    romanise.ts, spelling.ts, verbs.ts, money.ts, sample.ts, sources.ts, ...
+  services/            the only code that touches storage and other browser APIs
+    store.ts           CV versions, autosave, backup, delete, cross-tab wipe
+    i18n.ts            Korean/English, and the per-country wording swap
+    builderNav.ts      which builder step to open, shared by other pages
+    clipboard.ts, download.ts, print.ts
+  ui/                  shared view helpers (HTML strings and event wiring)
   content/             everything a non-developer may want to edit
     countries/         country settings (spelling, currency, visas)
     standards/         per-country rules, each with its public source
@@ -81,12 +112,16 @@ src/
     korean.ts          직급, departments, employers, universities, majors, certificates
     lint.ts            Konglish and weak-phrase patterns
     ui.ts              every interface string in Korean and English
-  pages/               one file per screen
+  pages/               one file per screen (the builder is a folder: forms and page)
   templates/           the 8 CV layouts and the shared renderer
-test/                  engine tests and the example CV check
-scripts/               deploy helper
+  export/              Word export, loaded only when someone asks for a Word file
+test/                  architecture, engine and core tests, and the example CV check
+scripts/               build and deploy helpers
 DECISIONS.md           one line per product and design decision, with the reason
 ```
+
+Every file starts with a comment saying what it is for and how it fits in, and every exported
+function says what it does. Read a file's header first.
 
 ## Development
 
@@ -94,7 +129,7 @@ DECISIONS.md           one line per product and design decision, with the reason
 npm install
 npm run dev          # local server with hot reload
 npm run build        # type-check, then build to dist/
-npm test             # lint, keyword, import, rewriter and file-upload tests
+npm test             # architecture, lint, keyword, import, rewriter, file-upload and core tests
 ```
 
 Check that every example CV passes the native lint for UK and US English:
