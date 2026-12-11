@@ -199,7 +199,7 @@ export const UI = {
     intro: b('{n} complete CVs for Korean applicants, written to the native standard: Korean employers explained, honest market titles, achievements with numbers. Use them for structure and wording, never for facts.',
       '한국인 지원자를 위한 완성된 CV {n}개입니다. 한국 회사 설명, 과장 없는 현지 직함, 숫자가 있는 성과 문장까지 원어민 기준으로 썼습니다. 구성과 표현만 참고하고 내용은 절대 그대로 쓰지 마세요.'),
     role: b('Role', '직무'), level: b('Level', '경력 수준'),
-    levels: { graduate: b('Graduate', '신입'), junior: b('Junior (1–3 yrs)', '주니어 (1~3년)'), mid: b('Mid-level (4–9 yrs)', '미드 (4~9년)'), senior: b('Senior (10+ yrs)', '시니어 (10년+)'), executive: b('Executive', '임원') },
+    levels: { graduate: b('Graduate', '신입'), junior: b('Junior (1–3 yrs)', '주니어 (1~3년)'), mid: b('Mid-level (4–9 yrs)', '미드 (4~9년)'), senior: b('Senior (10+ yrs)', '시니어 (10년+)') },
     notice: b('What to notice', '눈여겨볼 점'),
     points: [
       b('A 3–4 line profile that says who you are, your best result and the job you want.', '3~4줄 프로필: 누구인지, 가장 큰 성과, 원하는 직무.'),
@@ -211,7 +211,7 @@ export const UI = {
     ],
     honest: b('All people and figures are fictional.', '인물과 수치는 모두 가상입니다.'),
     country: b('Shown with {c} spelling and conventions', '{c} 철자와 관례로 표시'),
-    link: b('See 55 example CVs: 11 roles, from graduate to executive', '예시 CV 55개 보기: 11개 직무, 신입부터 임원까지'),
+    link: b('See 44 example CVs: 11 roles, from graduate to senior', '예시 CV 44개 보기: 11개 직무, 신입부터 시니어까지'),
     start: b('Start my CV for {role}', '{role} CV 시작하기'), phrases: b('See the phrase bank', '표현 모음 보기'),
   },
   rw: {

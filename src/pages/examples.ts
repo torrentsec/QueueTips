@@ -1,4 +1,4 @@
-/** Make → Examples: every role's exemplar CV at five levels, from graduate to executive, shown for the active CV's country. */
+/** Make → Examples: every role's exemplar CV at four levels, from graduate to senior, shown for the active CV's country. */
 import { EXEMPLARS } from '../content/exemplars';
 import { ROLES, getRole } from '../content/roles';
 import { UI } from '../content/ui';

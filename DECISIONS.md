@@ -95,3 +95,4 @@
 - Executive examples use director, head-of and partner titles only, with no C-suite roles, at the owner's request.
 - At executive level the current employers are fictional, so no real company appears to have a made-up director; earlier roles may name real Korean employers.
 - Junior and executive examples show honest right-to-work lines, including "will need Skilled Worker visa sponsorship", because many Korean applicants do.
+- Executive example CVs removed at the owner's request: people at that level know what they are doing or have better advice, so the gallery stops at senior (44 CVs).

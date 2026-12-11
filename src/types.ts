@@ -279,7 +279,7 @@ export interface LintIssue {
 }
 
 /** Two complete exemplar CVs per role (UK English) */
-/** Example CVs by career level: graduate (신입), junior (1–3 years), mid, senior and executive. */
-export interface RoleExemplars { graduate?: CVContent; junior?: CVContent; mid: CVContent; senior: CVContent; executive?: CVContent }
-export const EXEMPLAR_LEVELS = ['graduate', 'junior', 'mid', 'senior', 'executive'] as const;
+/** Example CVs by career level: graduate (신입), junior (1–3 years), mid and senior. */
+export interface RoleExemplars { graduate?: CVContent; junior?: CVContent; mid: CVContent; senior: CVContent }
+export const EXEMPLAR_LEVELS = ['graduate', 'junior', 'mid', 'senior'] as const;
 export type ExemplarLevel = typeof EXEMPLAR_LEVELS[number];
