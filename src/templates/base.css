@@ -29,6 +29,9 @@
 .cv-dates { white-space: nowrap; color: #444; font-size: .93em; }
 .cv-org { color: #222; }
 .cv-meta { color: #555; font-size: .92em; }
+.cv-scope { color: #333; font-size: .92em; font-style: italic; }
+.cv-ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; }
+.cv-ref-grid .cv-entry { margin: 0; }
 .cv ul { margin: 1mm 0 0; padding-left: 4.5mm; }
 .cv li { margin: 0 0 .6mm; }
 .cv ul.cv-skill-groups { margin: 0; padding: 0; list-style: none; }
@@ -53,3 +56,7 @@ a.cv-link { color: inherit; text-decoration: none; }
   .cv { color: #000; }
   .cv-sec > h2, .cv-band, .cv-impact { break-after: avoid; }
 }
+/* Cover letter (shares the CV header and template) */
+.cv .cl { margin-top: var(--gap); }
+.cv .cl-block { margin: 0 0 3.5mm; break-inside: avoid; }
+.cv .cl-sign { margin-top: 6mm; }

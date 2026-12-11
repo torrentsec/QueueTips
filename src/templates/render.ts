@@ -1,4 +1,4 @@
-import type { CVContent, LayoutChoice, RoleProfile, SectionKey, TemplateDef } from '../types';
+import type { CVContent, CountryProfile, LayoutChoice, Referee, RoleProfile, SectionKey, TemplateDef } from '../types';
 import { ACCENTS } from './accents';
 
 const esc = (s: string): string =>
@@ -12,6 +12,18 @@ const DEFAULT_HEADINGS: Record<SectionKey, string> = {
   profile: 'Profile', experience: 'Experience', education: 'Education', skills: 'Skills', extras: 'Additional information',
 };
 
+/** Label for the work-rights line, by country. */
+export const workRightsLabel = (c: CountryProfile): string =>
+  c.id === 'us' ? 'Work authorization' : c.id === 'uk' ? 'Right to work' : 'Work rights';
+
+/** Referees shown as a section (AU/NZ style) or not; and whether a "references" line is allowed at all. */
+export function refereePlan(cv: CVContent, c: CountryProfile): { list: Referee[]; referencesLine: boolean } {
+  if (c.referees === 'omit') return { list: [], referencesLine: false };
+  const on = cv.referees?.enabled ?? c.referees === 'with-contacts';
+  const list = on ? (cv.referees?.list ?? []).filter((r) => r.name.trim()) : [];
+  return { list, referencesLine: !list.length };
+}
+
 /** True when the CV has no meaningful user content yet (gallery then shows the role sample). */
 export function isBlank(cv: CVContent): boolean {
   const p = cv.profile;
@@ -24,7 +36,7 @@ function impactBullets(cv: CVContent): string[] {
 }
 
 /** Render a CV (always English) with a template. All user text is escaped. */
-export function renderCV(cv: CVContent, role: RoleProfile, tpl: TemplateDef, layout: LayoutChoice): string {
+export function renderCV(cv: CVContent, role: RoleProfile, tpl: TemplateDef, layout: LayoutChoice, country: CountryProfile): string {
   const p = cv.profile;
   const f = tpl.features ?? {};
   const H = { ...DEFAULT_HEADINGS, ...tpl.headings };
@@ -51,6 +63,8 @@ export function renderCV(cv: CVContent, role: RoleProfile, tpl: TemplateDef, lay
     return li ? `<ul class="cv-extras">${li}</ul>` : '';
   };
 
+  const WR = workRightsLabel(country);
+  const refs = refereePlan(cv, country);
   const body: Record<SectionKey, string> = {
     profile: sec('profile', has(p.summary) ? para(p.summary) : ''),
     experience: sec('experience', cv.experience.filter((e) => has(e.title) || has(e.employer) || e.bullets.some(has)).map((e) => {
@@ -59,6 +73,7 @@ export function renderCV(cv: CVContent, role: RoleProfile, tpl: TemplateDef, lay
       return `<div class="cv-entry">
         <div class="cv-entry-head"><span><span class="cv-role">${esc(e.title)}</span>${has(e.employer) ? `<span class="cv-sepc">, </span><span class="cv-org">${esc(e.employer)}</span>` : ''}</span><span class="cv-dates">${range(e.start, e.end)}</span></div>
         ${meta ? `<div class="cv-meta">${meta}</div>` : ''}
+        ${has(e.scope) ? `<div class="cv-scope">${esc(e.scope)}</div>` : ''}
         ${bullets.length ? `<ul>${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
       </div>`;
     }).join('')),
@@ -69,9 +84,14 @@ export function renderCV(cv: CVContent, role: RoleProfile, tpl: TemplateDef, lay
       </div>`).join('')),
     skills: f.skillsBand ? '' : sec('skills', skills.length ? `<p>${skills.map(esc).join(' · ')}</p>` : ''),
     extras: sec('extras', f.sidebar
-      ? extrasList([['Right to work', p.rightToWork], ['Interests', x.interests], ['References', x.references]])
-      : extrasList([['Right to work', p.rightToWork], ['Languages', x.languages], ['Certifications', x.certifications], ['Interests', x.interests], ['References', x.references]])),
+      ? extrasList([[WR, p.rightToWork], ['Interests', x.interests], ['References', refs.referencesLine ? x.references : '']])
+      : extrasList([[WR, p.rightToWork], ['Languages', x.languages], ['Certifications', x.certifications], ['Interests', x.interests], ['References', refs.referencesLine ? x.references : '']])),
   };
+  const referees = refs.list.length ? `<section class="cv-sec cv-referees"><h2>Referees</h2><div class="cv-ref-grid">${refs.list.map((r) => `<div class="cv-entry">
+      <div class="cv-role">${esc(r.name)}</div>
+      <div>${[r.title, r.organisation].filter(has).map(esc).join(', ')}</div>
+      ${has(r.relationship) ? `<div class="cv-meta">${esc(r.relationship)}</div>` : ''}
+      <div class="cv-meta">${[r.email, r.phone].filter(has).map(esc).join(' · ')}</div></div>`).join('')}</div></section>` : '';
 
   const order = (tpl.sectionOrderOverride ?? role.sectionOrder).filter((k) => k !== 'profile');
   const band = f.skillsBand && skills.length
@@ -88,9 +108,26 @@ export function renderCV(cv: CVContent, role: RoleProfile, tpl: TemplateDef, lay
       has(x.certifications) ? `<section class="cv-sec"><h2>Certifications</h2>${para(x.certifications)}</section>` : '',
     ].join('');
     const mainCol = [body.profile, ...order.filter((k) => k !== 'skills').map((k) => body[k])].join('');
-    main = `<div class="cv-cols"><aside class="cv-side">${side}</aside><div class="cv-main">${mainCol}</div></div>`;
+    main = `<div class="cv-cols"><aside class="cv-side">${side}</aside><div class="cv-main">${mainCol}${referees}</div></div>`;
   } else {
-    main = band + body.profile + impact + order.map((k) => body[k]).join('');
+    main = band + body.profile + impact + order.map((k) => body[k]).join('') + referees;
   }
   return `<article class="cv tpl-${tpl.id} dens-${tpl.density}" style="${esc(style)}">${head}${main}</article>`;
+}
+
+/** Cover letter with the CV's template styling: same header, then the letter. */
+export function renderCover(cv: CVContent, cover: import('../types').CoverLetter, role: RoleProfile, tpl: TemplateDef, layout: LayoutChoice, country: CountryProfile,
+  lines: { greeting: string; signOff: string; recipient: string[] }): string {
+  const sheet = renderCV({ ...cv, experience: [], education: [], skills: [], referees: undefined,
+    profile: { ...cv.profile, summary: '' }, extras: { languages: '', certifications: '', interests: '', references: '' } }, role, { ...tpl, features: {} }, layout, country);
+  const para = (s: string): string => s.trim() ? s.trim().split(/\n{2,}/).map((p) => `<p class="cl-block">${esc(p).replace(/\n/g, '<br>')}</p>`).join('') : '';
+  const date = new Date().toLocaleDateString(country.spelling, { day: 'numeric', month: 'long', year: 'numeric' });
+  const letter = `<div class="cl">
+    <p class="cl-block cl-date">${esc(date)}</p>
+    ${lines.recipient.length ? `<p class="cl-block">${lines.recipient.map(esc).join('<br>')}</p>` : ''}
+    ${has(cover.jobTitle) ? `<p class="cl-block"><strong>Re: ${esc(cover.jobTitle)}</strong></p>` : ''}
+    <p class="cl-block">${esc(lines.greeting)}</p>
+    ${para(cover.opening)}${para(cover.body)}${para(cover.closing)}
+    <p class="cl-block cl-sign">${esc(lines.signOff)}<br><strong>${esc(cv.profile.fullName || 'Your Name')}</strong></p></div>`;
+  return sheet.replace(/<\/article>$/, `${letter}</article>`);
 }

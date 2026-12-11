@@ -1,10 +1,15 @@
-import type { CV, CVContent, LayoutChoice, RoleProfile, TemplateDef } from '../types';
+import type { CV, CVContent, CountryProfile, LayoutChoice, RoleProfile, TemplateDef, TemplateId } from '../types';
 import { getRole } from '../content/roles';
+import { getCountry } from '../content/countries';
 import { DEFAULT_LAYOUT, getTemplate } from '../templates';
 import { isBlank, renderCV } from '../templates/render';
 
 /** Everything a screen needs about a CV: its role profile, template and layout choice. */
 export const roleOf = (cv: CV): RoleProfile => getRole(cv.roleId);
+export const countryOf = (cv: CV): CountryProfile => getCountry(cv.countryId);
+/** Role recommendations first, then any the country adds. */
+export const recommendedTemplates = (cv: CV): TemplateId[] =>
+  [...new Set([...roleOf(cv).recommendedTemplates, ...(countryOf(cv).recommendedTemplates ?? [])])];
 export const layoutOf = (cv: CV): LayoutChoice => ({ ...DEFAULT_LAYOUT, ...cv.layout });
 export const templateOf = (cv: CV): TemplateDef => getTemplate(layoutOf(cv).templateId);
 
@@ -15,7 +20,7 @@ export const displayContent = (cv: CV): CVContent => (isBlank(cv) ? roleOf(cv).s
 export function renderFor(cv: CV, opts: { tpl?: TemplateDef; layout?: LayoutChoice; sampleIfBlank?: boolean } = {}): string {
   const tpl = opts.tpl ?? templateOf(cv);
   const layout = { ...layoutOf(cv), ...opts.layout, templateId: tpl.id };
-  return renderCV(opts.sampleIfBlank ? displayContent(cv) : cv, roleOf(cv), tpl, layout);
+  return renderCV(opts.sampleIfBlank ? displayContent(cv) : cv, roleOf(cv), tpl, layout, countryOf(cv));
 }
 
 /**
@@ -30,8 +35,8 @@ export function estimatePages(cv: CV): number {
   const mm = box.getBoundingClientRect().width / 174 || 3.78;
   const H = 265 * mm;
   const top0 = box.getBoundingClientRect().top;
-  const atoms = [...box.querySelectorAll<HTMLElement>('.cv-head, .cv-band, .cv-impact, .cv-entry, .cv-sec > p, .cv-sec > ul, .cv-sec > h2')]
-    .filter((e) => !e.closest('.cv-side') && !(e.parentElement?.closest('.cv-entry, .cv-band, .cv-impact')))
+  const atoms = [...box.querySelectorAll<HTMLElement>('.cv-head, .cv-band, .cv-impact, .cv-entry, .cv-ref-grid, .cv-sec > p, .cv-sec > ul, .cv-sec > h2, .cl-block')]
+    .filter((e) => !e.closest('.cv-side') && !(e.parentElement?.closest('.cv-entry, .cv-band, .cv-impact, .cv-ref-grid')))
     .map((e) => { const r = e.getBoundingClientRect(); return { top: r.top - top0, h: r.height, head: e.tagName === 'H2' }; })
     .sort((a, b) => a.top - b.top);
   const side = box.querySelector<HTMLElement>('.cv-side');
