@@ -43,9 +43,9 @@ export const otherExemplars: RoleExemplars = {
         start: 'Feb 2020',
         end: 'Feb 2022',
         bullets: [
-          'Coordinated shipments for 20 export customers across 8 countries',
+          'Coordinated shipments for 20 export customers across 8 countries, keeping on-time delivery above 97%',
           'Cut late deliveries by 25% by agreeing weekly pick-up slots with 6 hauliers',
-          'Trained 6 new joiners on the ERP system',
+          'Trained 6 new joiners on the ERP system, halving the time they took to work unsupervised',
         ],
       },
       {

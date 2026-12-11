@@ -62,10 +62,22 @@ export const ENGLISH_NATIVE_UI = {
   ),
 };
 
+/** IELTS overall band -> CEFR level, as aligned by the test owners; UK employers and the Home Office read CEFR. */
+export function ieltsCefr(score: string): string | null {
+  const n = parseFloat(score);
+  if (Number.isNaN(n) || n < 4 || n > 9) return null;
+  return n >= 8.5 ? 'C2' : n >= 7 ? 'C1' : n >= 5.5 ? 'B2' : 'B1';
+}
+
 export function languagesLine(cv: CV, others: string): string {
   const en = cv.english;
   const parts = ['Korean (native)', ...others.split(/[\n;]+/).map((x) => x.trim()).filter((x) => x && !/^korean\b/i.test(x) && !ENGLISH_SKILL.test(x) && !/^english\b/i.test(x))];
-  if (en?.required && en.test && has(en.score)) parts.push(`${en.test}${has(en.detail) ? ` ${en.detail!.split(',')[0].trim()}` : ''}: ${en.score.trim()} overall${/\d{4}/.test(en.detail ?? '') ? ` (${/\d{4}/.exec(en.detail!)![0]})` : ''}`);
+  if (en?.required && en.test && has(en.score)) {
+    const cefr = en.test === 'IELTS' ? ieltsCefr(en.score) : null;
+    const year = /\d{4}/.exec(en.detail ?? '')?.[0];
+    const tail = [cefr && `CEFR ${cefr}`, year].filter(Boolean).join(', ');
+    parts.push(`${en.test}${has(en.detail) ? ` ${en.detail!.split(',')[0].trim()}` : ''}: ${en.score.trim()} overall${tail ? ` (${tail})` : ''}`);
+  }
   return parts.join('\n');
 }
 

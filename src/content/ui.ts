@@ -101,7 +101,7 @@ export const UI = {
   density: { spacious: b('Spacious', '여유'), standard: b('Standard', '보통'), compact: b('Compact', '촘촘') },
   accent: b('Accent colour', '강조 색상'), fonts: b('Fonts', '글꼴'),
   sampleNote: b('Thumbnails use sample data until you write your own.', '직접 작성하기 전까지 미리보기는 예시 데이터로 표시됩니다.'),
-  pagesNow: b('pages', '페이지'),
+  pagesNow: b('pages', '페이지'), wordsNow: b('words', '단어'),
   overTwo: b('Over {max} pages — a CV here should be {max} pages at most. Try the Compact template or trim older roles.', '{max}페이지 초과 — 영국 CV는 최대 {max}페이지입니다. Compact 템플릿을 쓰거나 오래된 경력을 줄여 보세요.'),
   useCompact: b('Switch to Compact', 'Compact로 바꾸기'),
   // export & backup

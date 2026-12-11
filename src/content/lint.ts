@@ -23,6 +23,10 @@ const teamOf = (s: string): string => s.replace(/^(\d+)-(?:person|people|member|
 const tf = (s: string): string => s.replace(/\bTF(?:\s+team)?\b/g, 'taskforce').replace(/\s+/g, ' ').trim();
 
 export const PHRASES: PhraseRule[] = [
+  { id: 'duty-only', rules: ['strong-verbs'], start: true,
+    pattern: /^(?:handled|dealt with|took care of|handle|deal with|take care of|(?:managed|manage|ran|run|supported|support) (?:the )?day-to-day)\b(?!.*(?:\d|\b(?:cut|reduc|sav|rais|grew|grow|improv|increas|lift|halv|doubl|resolv|achiev|deliver|won|win)\w*))/i,
+    rewrite: () => [],
+    message: b('A duty with no result. Add what changed because of you: a number, a time saved, a volume, a ranking or an outcome.', '결과 없는 업무 나열입니다. 내가 만든 변화(숫자, 절감 시간, 처리량, 순위, 결과)를 덧붙이세요.') },
   { id: 'responsible-for-ing', rules: ['konglish', 'strong-verbs'], start: true, pattern: /^(?:was |were )?(?:responsible for|in charge of) (\w+ing)\b/i, rewrite: 'verb',
     message: b('"Responsible for / in charge of" describes a duty, not what you did. Start with the action itself.', '"Responsible for / in charge of"는 업무 설명일 뿐 성과가 아닙니다. 실제 한 행동(동사)으로 시작하세요.') },
   { id: 'responsible-for', rules: ['konglish', 'strong-verbs'], start: true, pattern: /^(?:was |were )?(?:responsible for|in charge of) (?:the (?=\d))?(the )?/i, rewrite: (m) => ['Managed ', 'Led ', 'Owned '].map((v) => v + (m[1] ?? '')),

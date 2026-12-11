@@ -229,7 +229,8 @@ function pageInfo(cv: CV): string {
   const n = estimatePages(cv);
   const max = countryOf(cv).maxPages;
   const over = n > max;
-  return `<div class="pagecount no-print${over ? ' over' : ''}" id="pagecount">~${n} ${t(UI.pagesNow)}
+  const words = (renderFor(cv).replace(/<[^>]+>/g, ' ').match(/[\p{L}\p{N}£$€%][\p{L}\p{N}'’.,%-]*/gu) ?? []).length;
+  return `<div class="pagecount no-print${over ? ' over' : ''}" id="pagecount">~${n} ${t(UI.pagesNow)} · ${words} ${t(UI.wordsNow)}
     ${over ? `<span>${t(UI.overTwo).replace(/\{max\}/g, String(max))}</span>${templateOf(cv).id !== 'compact' ? `<button type="button" class="btn btn-sm" data-tpl="compact">${t(UI.useCompact)}</button>` : ''}` : ''}</div>`;
 }
 

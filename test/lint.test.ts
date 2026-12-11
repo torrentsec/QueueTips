@@ -1,4 +1,5 @@
 /** Lint engine unit test: 30 seeded Konglish/translated sentences must each be flagged, and autofix must clear them. */
+import { ieltsCefr } from '../src/content/native';
 import { lint, autofix, normaliseDate, convertKRW } from '../src/lib/lint';
 import { getCountry } from '../src/content/countries';
 import { getStandards } from '../src/content/standards';
@@ -61,5 +62,11 @@ eq(convertKRW('Managed a 20억 원 budget', 1850, '£')?.replacement, 'c. £1.1m
 eq(lint('Led a team of 6 engineers to cut costs by 15%', ctx('uk')).length, 0, 'clean sentence passes');
 eq(convertGBP('saving c. £1.4m a year', getCountry('us')), 'saving ~$1.9M a year', 'gbp->usd');
 eq(convertGBP('a £500k budget', getCountry('au')), 'a c. A$1m budget', 'gbp->aud');
+const rules = (x: string, c = ctx('uk')) => lint(x, c).map((i) => i.rule).join(',');
+eq(rules('Handled customer complaints'), 'strong-verbs', 'duty-only flagged');
+eq(rules('Handled 40 complaints a week and resolved 92% at first contact'), '', 'duty with result passes');
+eq(rules('Managed day-to-day operations of the warehouse'), 'strong-verbs', 'day-to-day flagged');
+eq(rules('Hardworking analyst seeking a challenging role'), 'register,register', 'cliches flagged');
+eq(ieltsCefr('7.5'), 'C1', 'ielts 7.5 -> C1'); eq(ieltsCefr('6.5'), 'B2', 'ielts 6.5 -> B2'); eq(ieltsCefr('8.5'), 'C2', 'ielts 8.5 -> C2'); eq(ieltsCefr('x'), null, 'ielts junk');
 console.log(fail ? `${fail} failure(s)` : `all ${CASES.length} sentences + helpers pass`);
 process.exit(fail ? 1 : 0);

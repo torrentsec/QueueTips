@@ -11,7 +11,7 @@ export const caStandards: CountryStandards = {
       en: 'Professional, clear and moderately confident: results-focused like the US but less brash. Concrete achievements, courteous tone.',
       ko: '전문적이고 명확하며 적당히 자신감 있는 어조입니다. 미국처럼 성과 중심이되 덜 공격적이며, 구체적 성과를 정중하게 서술합니다.',
     },
-    avoid: ['rockstar', 'guru', 'ninja', 'synergy', 'go-getter', 'thought leader', 'helped to', 'assisted with', 'tried to', 'was involved in', 'responsible for', 'duties included', 'passionate', 'team player'],
+    avoid: ['rockstar', 'guru', 'ninja', 'synergy', 'go-getter', 'thought leader', 'helped to', 'assisted with', 'tried to', 'was involved in', 'responsible for', 'duties included', 'passionate', 'team player', 'hardworking', 'hard-working', 'challenging role', 'self-starter'],
   },
   rules: [
     { id: 'title-market', source: JOBBANK, rule: {

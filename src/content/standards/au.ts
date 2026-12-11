@@ -14,7 +14,7 @@ export const auStandards: CountryStandards = {
       en: 'Understated, direct and factual. Australian recruiters favour plain language, concrete results and a modest tone over self-promotion; let the numbers carry the claim.',
       ko: '절제되고 직설적이며 사실 중심입니다. 호주 채용 담당자는 자기 홍보보다 평이한 표현, 구체적 성과, 겸손한 어조를 선호하므로 수치가 주장을 대신하게 하세요.',
     },
-    avoid: ['passionate', 'rockstar', 'guru', 'ninja', 'synergy', 'go-getter', 'thought leader', 'world-class', 'best-in-class', 'visionary', 'dynamic', 'results-driven', 'team player', 'hard-working'],
+    avoid: ['passionate', 'rockstar', 'guru', 'ninja', 'synergy', 'go-getter', 'thought leader', 'world-class', 'best-in-class', 'visionary', 'dynamic', 'results-driven', 'team player', 'hard-working', 'hardworking', 'challenging role', 'self-starter'],
   },
   rules: [
     { id: 'title-market', rule: { en: 'Use the job title Australian employers advertise for the role, and keep it truthful; do not upgrade a title to sound more senior.', ko: '호주 기업이 실제로 공고에 쓰는 직함을 사용하되 사실대로 적고, 더 높아 보이도록 직함을 부풀리지 마세요.' }, source: SEEK },

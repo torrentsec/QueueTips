@@ -12,7 +12,7 @@ export const usStandards: CountryStandards = {
       en: 'Punchy, confident and metric-led. Lead with the result and its size; direct ownership verbs, no hedging.',
       ko: '간결하고 자신감 있으며 수치 중심의 어조입니다. 결과와 규모를 먼저 제시하고, 소유권이 분명한 동사를 쓰며 얼버무리지 않습니다.',
     },
-    avoid: ['helped to', 'assisted with', 'was involved in', 'tried to', 'some', 'various', 'responsible for', 'duties included', 'worked on', 'attempted to', 'participated in', 'a number of', 'hard-working', 'team player'],
+    avoid: ['helped to', 'assisted with', 'was involved in', 'tried to', 'some', 'various', 'responsible for', 'duties included', 'worked on', 'attempted to', 'participated in', 'a number of', 'hard-working', 'team player', 'hardworking', 'passionate', 'challenging role', 'self-starter'],
   },
   rules: [
     { id: 'title-market', source: HARVARD, rule: {

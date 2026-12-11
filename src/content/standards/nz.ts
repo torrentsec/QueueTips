@@ -13,7 +13,7 @@ export const nzStandards: CountryStandards = {
       en: 'Modest, honest and plain-spoken. New Zealand employers value humility, teamwork and clear facts over self-promotion; keep claims measured and specific.',
       ko: '겸손하고 정직하며 담백합니다. 뉴질랜드 고용주는 자기 홍보보다 겸손, 팀워크, 명확한 사실을 중시하므로 주장은 절제하고 구체적으로 쓰세요.',
     },
-    avoid: ['passionate', 'rockstar', 'guru', 'ninja', 'synergy', 'go-getter', 'thought leader', 'world-class', 'best-in-class', 'visionary', 'dynamic', 'results-driven', 'self-starter', 'hard-working'],
+    avoid: ['passionate', 'rockstar', 'guru', 'ninja', 'synergy', 'go-getter', 'thought leader', 'world-class', 'best-in-class', 'visionary', 'dynamic', 'results-driven', 'self-starter', 'hard-working', 'hardworking', 'team player', 'challenging role'],
   },
   rules: [
     { id: 'title-market', rule: { en: 'Use job titles New Zealand employers recognise and keep them accurate; do not inflate seniority.', ko: '뉴질랜드 고용주가 알아보는 직함을 정확하게 쓰고 직급을 부풀리지 마세요.' }, source: CGN },

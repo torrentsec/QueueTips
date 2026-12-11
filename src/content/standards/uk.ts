@@ -12,7 +12,7 @@ export const ukStandards: CountryStandards = {
       en: 'Understated, precise and factual. Let results and scope speak; avoid hype, self-praise and American-style superlatives.',
       ko: '절제되고 정확하며 사실 중심의 어조입니다. 과장이나 자기 칭찬 없이 성과와 업무 범위로 말하게 하세요.',
     },
-    avoid: ['passionate', 'rockstar', 'guru', 'ninja', 'synergy', 'go-getter', 'thought leader', 'world-class', 'best-in-class', 'results-driven', 'dynamic', 'think outside the box', 'team player', 'hard-working'],
+    avoid: ['passionate', 'rockstar', 'guru', 'ninja', 'synergy', 'go-getter', 'thought leader', 'world-class', 'best-in-class', 'results-driven', 'dynamic', 'think outside the box', 'team player', 'hard-working', 'hardworking', 'challenging role', 'self-starter'],
   },
   rules: [
     { id: 'title-market', source: NCS, rule: {

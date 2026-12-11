@@ -49,3 +49,8 @@
 - UX: after a re-render that removes the focused control (role picked, entry deleted), focus lands on the nearest sensible control, never <body>.
 - UX: the landing hero shows the sample CV until the user's CV has a summary and a titled job.
 - Each route gets a fresh <main> and the builder aborts its container listeners on re-render, so handlers never stack or edit a CV version that is no longer active.
+- Review of an external suggestion list: kept present tense for current-role duties (UK convention, already enforced), kept GPA with scale and cohort rank (no invented 2:1 conversion, per the gpa-context standard), kept "References available on request" optional, kept two-column templates as an opt-in with the Word warning.
+- Lint: a duty opener ("Handled", "Dealt with", "Managed day-to-day") is flagged only when the bullet has no number or result, so "Handled 40 complaints a week and resolved 92%" still passes.
+- Register: "hardworking", "challenging role" and "self-starter" added to every country's avoid list.
+- Languages: an IELTS score is shown with its CEFR level (official band alignment), since UK employers and visas read CEFR.
+- Builder: the preview shows a live word count next to the page estimate.
