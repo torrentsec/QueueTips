@@ -80,3 +80,8 @@
 - Korean import: headings must fill the whole line, bullets are never jobs, and test scores, military service and awards are caught anywhere, so pasted CVs without the usual layout still import honestly.
 - Korean import: degrees are only claimed when stated, with dropped-out, coursework-only and in-progress wording, because over-claiming a degree is the worst error a converter can make.
 - Korean import: lines it cannot place are listed under "Still to do" instead of silently dropped.
+- Delete all data: a timestamp key (qt:wiped) is left so other open tabs stop saving and reload; it holds no personal data.
+- Rewriter: a result clause needs a stated metric (or a verb that already says the change), so it never writes "raising it by 8%".
+- Rewriter: a number with a result is written in the past tense even in the current job, because a result means the work is done.
+- Rewriter: estimates say "about" (not "c."), $ amounts use M, and won amounts are refused because the currency sign is added for the reader's country.
+- Rewriter: with a source line, both buttons write to that line's job and the status names it; buttons stay disabled until there is a verb and a "what".

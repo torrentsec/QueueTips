@@ -43,13 +43,21 @@ function load(): State {
 const state = load();
 let wiped = false;
 let timer: number | undefined;
-const persist = (): void => { if (!wiped) localStorage.setItem(KEY, JSON.stringify(state)); };
-/** Delete every QueueTips key on this device; nothing is written again until the page reloads. */
+const LOADED_AT = Date.now();
+const WIPED_KEY = 'qt:wiped';
+/** A wipe in another tab after this one loaded means this tab must never write its copy back. */
+const wipedElsewhere = (): boolean => Number(localStorage.getItem(WIPED_KEY) || 0) > LOADED_AT;
+const persist = (): void => { if (!wiped && !wipedElsewhere()) localStorage.setItem(KEY, JSON.stringify(state)); };
+/** Delete every QueueTips key on this device; nothing is written again until the page reloads. Other open tabs stop saving and reload. */
 export function wipeAll(): void {
   wiped = true;
   clearTimeout(timer);
   Object.keys(localStorage).filter((k) => k.startsWith('qt:')).forEach((k) => localStorage.removeItem(k));
+  localStorage.setItem(WIPED_KEY, String(Date.now())); // only a timestamp, so other open tabs know not to save
 }
+window.addEventListener('storage', (e) => {
+  if (e.key === WIPED_KEY || e.key === null) { wiped = true; clearTimeout(timer); location.reload(); }
+});
 
 export const list = (): CV[] => state.cvs;
 export function getActive(): CV {

@@ -1,5 +1,5 @@
 /** Guided duty → achievement rewriter: builds one CV bullet from short answers (no AI). */
-import { past } from './verbs';
+import { CV_VERBS, fromIng, fromPast, past } from './verbs';
 
 export interface BulletParts {
   verb: string; what: string; scale: string; how: string;
@@ -39,42 +39,77 @@ export function verbHints(original: string): string[] {
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 const trim = (s: string): string => s.trim().replace(/\s+/g, ' ').replace(/[.;,]+$/, '');
 
-/** "set up" → "Set up" / "Set up"; "lead" → "Led" (past) or "Lead" (current). */
+/** Base form of a typed verb: "Led" → "lead", "Automating" → "automate"; unknown words are kept. */
+function baseOf(head: string): string {
+  const w = head.toLowerCase();
+  const fromP = fromPast(w);
+  if (fromP && fromP !== w) return fromP;
+  if (w.endsWith('ed') && !/eed$/.test(w) && !CV_VERBS.has(w)) return ''; // an unknown past form: keep as typed
+  return fromIng(w) ?? w;
+}
+
+/** "set up" → "Set up"; "lead" → "Led" (past) or "Lead" (current). A verb typed in the past tense is never doubled ("Led", not "Leded"). */
 export function verbForm(verb: string, current: boolean): string {
   const [head, ...rest] = trim(verb).split(' ');
   if (!head) return '';
-  return cap([current ? head.toLowerCase() : past(head), ...rest].join(' '));
+  const base = baseOf(head);
+  const word = !base ? head.toLowerCase() : current ? base : past(base);
+  return cap([word, ...rest].join(' '));
 }
 
-/** "120000" → "120k", "1500000" → "1.5m", "£2m" → "2m"; text is kept as typed. */
-export function money(v: string): string {
-  const s = trim(v).replace(/^[£$€₩]|,/g, '').replace(/\s/g, '');
+/** Korean won or 억/만 amounts cannot be printed after a £ or $ sign. */
+export const isKrw = (v: string): boolean => /[₩원억만]|krw/i.test(v);
+
+/** "120000" → "120k", "1500000" → "1.5m" ("1.5M" with $), "999999" → "1m"; text is kept as typed. */
+export function money(v: string, symbol = '£'): string {
+  const s = trim(v).replace(/^[£$€]|,/g, '').replace(/\s/g, '');
   if (!/^\d+(\.\d+)?$/.test(s)) return s;
   const n = Number(s);
-  if (n >= 1e6) return `${+(n / 1e6).toFixed(1)}m`;
-  if (n >= 1e4) return `${+(n / 1e3).toFixed(0)}k`;
+  const m = symbol === '$' ? 'M' : 'm';
+  if (n >= 1e6 || Math.round(n / 1e3) >= 1000) return `${+(n / 1e6).toFixed(1)}${m}`;
+  if (n >= 1e4) return `${Math.round(n / 1e3)}k`;
   return n.toLocaleString('en-GB');
 }
 
 const PREP_SCALE = /^(for|across|in|of|with|serving|covering|at|to|on|over|from|between|among)\b/i;
 const PREP_HOW = /^(using|with|by|through|in|via|on)\b/i;
+/** Places and groups read better with "across": "across 3 markets", "for 12 regional managers". */
+const SPREAD = /\b(markets?|regions?|teams?|countries|sites?|stores?|offices?|departments?|branches|business units?|channels?|platforms?|products?|cities)\b/i;
+/** Verbs that already say the change, so the clause is "Cut courier costs by 8%", not "Cut courier costs, cutting it by 8%". */
+const CHANGE_VERB = /^(cut|reduce|lower|halve|decrease|eliminate|grow|increase|raise|boost|double|triple|expand|improve)$/;
+/** Singular countable metrics that need "the": "raising the conversion rate". */
+const NEEDS_THE = /\b(rate|time|score|margin|share|ratio|value|size|count|backlog|level|speed|volume|price|budget|cycle|average|uptime|lead time)$/i;
+const DETERMINER = /^(the|a|an|our|their|its|his|her|my|average|monthly|weekly|annual|yearly|daily)\b/i;
 
 export function buildBullet(p: BulletParts, symbol = '£'): string {
-  const verb = verbForm(p.verb, p.current);
   const what = trim(p.what);
-  if (!verb && !what) return '';
-  const scale = trim(p.scale), how = trim(p.how), metric = trim(p.metric) || 'it';
-  const pct = trim(p.pct).replace(/%$/, '');
+  const scale = trim(p.scale), how = trim(p.how);
+  const rawMetric = trim(p.metric);
+  const metric = rawMetric && NEEDS_THE.test(rawMetric) && !DETERMINER.test(rawMetric) ? `the ${rawMetric}` : rawMetric;
+  const pctRaw = trim(p.pct);
+  const pct = /^\d+(\.\d+)?\s*%?$/.test(pctRaw) ? `${pctRaw.replace(/\s*%$/, '')}%` : pctRaw;
   const from = trim(p.from), to = trim(p.to);
-  const change = p.dir === 'down' ? 'cutting' : 'raising';
+  const worthRaw = trim(p.worth);
+  const hasWorth = !!worthRaw && !isKrw(worthRaw);
+  const amountText = p.dir && ((from && to) || pct);
+  // A result means the work is done, so it is written in the past tense even in the current job.
+  const verb = verbForm(p.verb, p.current && !amountText && !hasWorth);
+  if (!verb && !what) return '';
+  const base = baseOf(trim(p.verb).split(' ')[0] || '');
+  const amount = from && to ? `from ${from} to ${to}` : `by ${pct}`;
   let result = '';
-  if (p.dir && from && to) result = `${change} ${metric} from ${from} to ${to}`;
-  else if (p.dir && pct) result = `${change} ${metric} by ${pct}%`;
-  let worth = '';
-  if (trim(p.worth)) {
-    const amount = `${p.estimate ? 'c. ' : ''}${symbol}${money(p.worth)}${p.per === 'once' ? '' : ` a ${p.per}`}`;
-    worth = result ? `, worth ${amount}` : p.dir === 'down' ? `, saving ${amount}` : `, worth ${amount}`;
+  if (amountText) {
+    if (metric) result = `, ${p.dir === 'down' ? 'cutting' : 'raising'} ${metric} ${amount}`;
+    else if (CHANGE_VERB.test(base)) result = ` ${amount}`;
   }
-  const parts = [verb, what, scale && (PREP_SCALE.test(scale) ? scale : `for ${scale}`), how && (PREP_HOW.test(how) ? how : `using ${how}`)].filter(Boolean).join(' ');
-  return `${parts}${result ? `, ${result}` : ''}${worth}`;
+  let worth = '';
+  if (hasWorth) {
+    const amt = `${p.estimate ? 'about ' : ''}${symbol}${money(worthRaw, symbol)}${p.per === 'once' ? '' : ` a ${p.per}`}`;
+    worth = result || p.dir !== 'down' ? `, worth ${amt}` : `, saving ${amt}`;
+  }
+  const scaleText = scale && (PREP_SCALE.test(scale) ? scale : `${SPREAD.test(scale) ? 'across' : 'for'} ${scale}`);
+  const howGerund = how && fromIng(how.split(' ')[0]);
+  const howText = how && (PREP_HOW.test(how) ? how : `${howGerund ? 'by' : 'using'} ${how}`);
+  const parts = [verb, what, scaleText, howText].filter(Boolean).join(' ');
+  return `${parts}${result}${worth}`;
 }

@@ -5,7 +5,7 @@ import { countryOf, standardsOf } from '../lib/active';
 import { isCurrent } from '../content/native';
 import { lint } from '../lib/lint';
 import { respell } from '../lib/spelling';
-import { VERB_GROUPS, buildBullet, emptyParts, verbForm, verbHints, type BulletParts } from '../lib/rewrite';
+import { VERB_GROUPS, buildBullet, emptyParts, isKrw, verbForm, verbHints, type BulletParts } from '../lib/rewrite';
 import * as store from '../lib/store';
 
 /** Form state survives language switches and re-renders. */
@@ -22,11 +22,16 @@ function bulletText(cv = store.getActive()): string {
 }
 
 function feedback(text: string): string {
-  if (!text) return `<p class="muted small">${t(R.emptyPreview)}</p>`;
+  if (!text || !parts.verb.trim() || !parts.what.trim()) return `<p class="muted small">${t(R.emptyPreview)}</p>`;
   const cv = store.getActive(), job = cv.experience[target];
   const issues = lint(text, { country: countryOf(cv), standards: standardsOf(cv), field: 'bullet', current: job ? isCurrent(job) : false });
   const words = text.split(/\s+/).length;
-  const notes = [...issues.map((i) => t(i.message)), ...(words > 32 ? [t(R.long).replace('{n}', String(words))] : [])];
+  const sym = standardsOf(cv).currency.symbol;
+  const ask = [
+    ...(parts.dir && (parts.pct.trim() || (parts.from.trim() && parts.to.trim())) && !parts.metric.trim() && !/^(cut|reduce|lower|halve|decrease|eliminate|grow|increase|raise|boost|double|triple|expand|improve)/i.test(parts.verb.trim()) ? [t(R.needMetric)] : []),
+    ...(isKrw(parts.worth) ? [t(R.krw).replace(/\{c\}/g, sym)] : []),
+  ];
+  const notes = [...ask, ...issues.map((i) => t(i.message)), ...(words > 32 ? [t(R.long).replace('{n}', String(words))] : [])];
   return notes.length ? `<ul class="rw-notes">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : `<p class="small rw-ok">✓ ${t(R.good)}</p>`;
 }
 
@@ -80,7 +85,7 @@ export function renderRewrite(el: HTMLElement, arg?: string): void {
 
     <section class="rw-out" aria-labelledby="rw-h"><h2 id="rw-h">${t(R.result)}</h2>
       <p class="rw-preview" id="preview" lang="en"></p><div id="fb"></div>
-      ${cv.experience.length ? `<label class="field"><span>${t(R.job)}</span><select id="job">${cv.experience.map((_, i) => `<option value="${i}"${i === target ? ' selected' : ''}>${esc(jobName(i))}</option>`).join('')}</select></label>` : `<p class="small muted">${t(UI.noJobs)}</p>`}
+      ${original ? `<p class="small">${t(R.jobFixed)}: <strong>${esc(jobName(sj))}</strong></p>` : cv.experience.length ? `<label class="field"><span>${t(R.job)}</span><select id="job">${cv.experience.map((_, i) => `<option value="${i}"${i === target ? ' selected' : ''}>${esc(jobName(i))}</option>`).join('')}</select></label>` : `<p class="small muted">${t(UI.noJobs)}</p>`}
       <div class="actions">
         ${original ? `<button type="button" class="btn btn-primary" id="replace">${t(R.replace)}</button>` : ''}
         <button type="button" class="btn${original ? '' : ' btn-primary'}" id="add">${t(R.add)}</button>
@@ -93,7 +98,11 @@ export function renderRewrite(el: HTMLElement, arg?: string): void {
   const fb = el.querySelector<HTMLElement>('#fb')!;
   const status = el.querySelector<HTMLElement>('#rw-status')!;
   const mini = el.querySelector<HTMLElement>('#mini')!;
-  const refresh = (): void => { const s = bulletText(); preview.textContent = s || '—'; mini.textContent = s; fb.innerHTML = feedback(s); };
+  const ready = (): boolean => !!parts.verb.trim() && !!parts.what.trim();
+  const refresh = (): void => {
+    const s = bulletText(); preview.textContent = s || '—'; mini.textContent = s; fb.innerHTML = feedback(s);
+    el.querySelectorAll<HTMLButtonElement>('#replace, #add').forEach((b) => { b.disabled = !ready(); });
+  };
   refresh();
 
   el.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-k]').forEach((f) => f.addEventListener(f.type === 'checkbox' || f.tagName === 'SELECT' ? 'change' : 'input', () => {
@@ -123,16 +132,16 @@ export function renderRewrite(el: HTMLElement, arg?: string): void {
 
   const save = (mode: 'replace' | 'add'): void => {
     const text = bulletText();
-    if (!text) { status.textContent = t(R.emptyPreview); return; }
+    if (!text || !ready()) { status.textContent = t(R.emptyPreview); return; }
     const c = store.getActive();
     if (!c.experience.length) c.experience.push(store.emptyExperience());
-    const job = c.experience[Math.min(target, c.experience.length - 1)];
-    if (mode === 'replace' && source) {
-      const [j, k] = source.split('.').map(Number);
-      c.experience[j].bullets[k] = text;
-    } else job.bullets = [...job.bullets.filter((x) => x.trim()), text];
+    // With a source line, both buttons write to that line's job, and the status names it.
+    const j = source ? Number(source.split('.')[0]) : Math.min(target, c.experience.length - 1);
+    const job = c.experience[j];
+    if (mode === 'replace' && source) job.bullets[Number(source.split('.')[1])] = text;
+    else job.bullets = [...job.bullets.filter((x) => x.trim()), text];
     store.save(c, true);
-    const name = job.title || job.employer || '#1';
+    const name = job.title || job.employer || `#${j + 1}`;
     parts = emptyParts();
     if (mode === 'replace') source = '';
     history.replaceState(null, '', '#/rewrite');

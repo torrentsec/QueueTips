@@ -373,6 +373,8 @@ h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus, #preview:focus { outline: no
   box-shadow: 0 8px 24px -12px color-mix(in oklch, var(--fg) 40%, transparent); font-size: .9rem; font-weight: 600; }
 .rw-mini:empty { display: none; }
 @media (max-width: 859px) { .rw-mini { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+html:has(.page-rewrite) { scroll-padding-bottom: 7rem; }
+@media (max-width: 859px) { html:has(.page-rewrite) { scroll-padding-bottom: calc(12rem + env(safe-area-inset-bottom)); } }
 
 /* Example CVs */
 .seg { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem; align-content: start; }

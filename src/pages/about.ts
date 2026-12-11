@@ -39,6 +39,6 @@ export function renderAbout(el: HTMLElement, section?: string): void {
     if (!confirm(t(A.wipeConfirm).replace('{n}', String(count)))) return;
     store.wipeAll();
     el.querySelector('#wipe-status')!.textContent = t(A.wiped);
-    setTimeout(() => { location.hash = '#/'; location.reload(); }, 1200);
+    setTimeout(() => { location.hash = '#/'; location.reload(); }, 2500);
   });
 }
