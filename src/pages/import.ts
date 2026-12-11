@@ -35,11 +35,12 @@ function review(text: string): string {
       ${report.converted.map((c) => `<tr><td>${esc(c.from)}</td><td>${esc(c.to)}</td></tr>`).join('')}</tbody></table>
       <p class="small muted">${t(UI.imp.convNote)}</p>` : `<p class="muted">${t(UI.imp.noConv)}</p>`;
   const todo = `<ul class="flags">${report.todo.map((x) => `<li><p>${esc(t(x))}</p></li>`).join('')}
+    ${report.manual.length ? `<li><div class="check-head"><span class="badge badge-fix">${t(UI.sevFix)}</span><strong>${t(UI.imp.manual)}</strong></div>${report.manual.slice(0, 12).map((m) => `<blockquote>${esc(m)}</blockquote>`).join('')}</li>` : ''}
     ${fixes.map(({ flag, excerpt }) => `<li><div class="check-head"><span class="badge badge-fix">${t(UI.sevFix)}</span><strong>${esc(t(flag.title))}</strong></div>
       <blockquote>${esc(excerpt)}</blockquote><p class="small">${esc(t(flag.advice))}</p></li>`).join('')}</ul>`;
   const found = `<p class="imp-sum">${t(UI.imp.found).replace('{jobs}', String(cv.experience?.length ?? 0)).replace('{edu}', String(cv.education?.length ?? 0))}</p>`;
   return found + section(t(UI.imp.left), nLeft, left, nLeft > 0) + section(t(UI.imp.converted), report.converted.length, conv)
-    + section(t(UI.imp.todo), report.todo.length + fixes.length, todo);
+    + section(t(UI.imp.todo), report.todo.length + fixes.length + (report.manual.length ? 1 : 0), todo);
 }
 
 export function renderImport(el: HTMLElement): void {

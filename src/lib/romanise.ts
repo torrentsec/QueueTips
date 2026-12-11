@@ -25,7 +25,7 @@ export function syllable(ch: string): string {
 }
 
 /** Spellings far more common in passports than strict Revised Romanization for given-name syllables. */
-const GIVEN: Record<string, string> = { 우: 'woo', 영: 'young', 성: 'sung', 정: 'jung', 현: 'hyun', 형: 'hyung', 명: 'myung', 경: 'kyung', 근: 'keun', 규: 'kyu', 구: 'koo', 석: 'seok' };
+const GIVEN: Record<string, string> = { 수: 'soo', 희: 'hee', 훈: 'hoon', 윤: 'yoon', 주: 'joo', 우: 'woo', 영: 'young', 성: 'sung', 정: 'jung', 현: 'hyun', 형: 'hyung', 명: 'myung', 경: 'kyung', 근: 'keun', 규: 'kyu', 구: 'koo', 석: 'seok' };
 
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -33,7 +33,9 @@ const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 export function romaniseName(ko: string): string | null {
   const name = ko.replace(/\s+/g, '');
   if (!/^[가-힣]{2,5}$/.test(name)) return null;
-  const two = name.length >= 4 && FAMILY[name.slice(0, 2)] ? 2 : 1;
+  // two-syllable family names: always in 4-syllable names; in 3-syllable names only the unambiguous ones (선우 could be 선 + 우X)
+  const pair = name.slice(0, 2);
+  const two = FAMILY[pair] && (name.length >= 4 || ['남궁', '황보', '제갈', '독고'].includes(pair)) ? 2 : 1;
   const fam = name.slice(0, two), given = name.slice(two);
   const family = FAMILY[fam] ?? cap([...fam].map(syllable).join(''));
   const g = [...given].map((ch) => GIVEN[ch] ?? syllable(ch));

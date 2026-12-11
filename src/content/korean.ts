@@ -115,14 +115,15 @@ export const UNIVERSITIES: { ko: string[]; en: string }[] = [
   { ko: ['한국방송통신대학교', '방송통신대'], en: 'Korea National Open University' },
 ];
 
-export const DEGREES: [RegExp, string][] = [
-  [/박사/, 'PhD'], [/석사|대학원/, 'MSc / MA'], [/학사|졸업|대학교/, 'BSc / BA'], [/전문학사|전문대/, 'Associate degree'],
+/** Degree level, most specific first (전문학사 before 학사, 대학원 means a master's unless 박사 says otherwise). */
+export const DEGREES: [RegExp, 'Associate' | 'PhD' | 'Master' | 'Bachelor'][] = [
+  [/전문학사|전문대/, 'Associate'], [/박사/, 'PhD'], [/석사|대학원/, 'Master'], [/학사|졸업|대학교|대학/, 'Bachelor'],
 ];
 
 /** 전공 → English major, longest first when matching. */
 export const MAJORS: [string, string][] = [
   ['컴퓨터공학', 'Computer Science and Engineering'], ['컴퓨터과학', 'Computer Science'], ['소프트웨어', 'Software Engineering'],
-  ['전자공학', 'Electronic Engineering'], ['전기공학', 'Electrical Engineering'], ['산업공학', 'Industrial Engineering'],
+  ['전기전자', 'Electrical and Electronic Engineering'], ['전자공학', 'Electronic Engineering'], ['전기공학', 'Electrical Engineering'], ['산업공학', 'Industrial Engineering'],
   ['기계공학', 'Mechanical Engineering'], ['화학공학', 'Chemical Engineering'], ['신소재공학', 'Materials Science and Engineering'],
   ['건축', 'Architecture'], ['경영학', 'Business Administration'], ['경영', 'Business Administration'], ['경제학', 'Economics'], ['경제', 'Economics'],
   ['회계학', 'Accounting'], ['통계학', 'Statistics'], ['통계', 'Statistics'], ['수학', 'Mathematics'], ['물리', 'Physics'], ['화학', 'Chemistry'],

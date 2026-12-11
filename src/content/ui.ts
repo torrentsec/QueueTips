@@ -56,6 +56,7 @@ export const UI = {
     paste: b('Your Korean CV (text)', '한국식 이력서 (텍스트)'),
     found: b('Found {jobs} job(s) and {edu} degree(s).', '경력 {jobs}개, 학력 {edu}개를 찾았습니다.'),
     left: b('Left out', '빼는 항목'), converted: b('Translated for you', '영어로 바꾼 항목'), todo: b('Still to do', '남은 할 일'),
+    manual: b('Not imported: add the relevant ones yourself', '가져오지 않은 항목: 필요한 것만 직접 추가'),
     leftNote: b('These are not copied into the new CV.', '아래 항목은 새 CV에 옮기지 않습니다.'),
     korean: b('Korean', '한국어'), english: b('In the CV', 'CV에 들어갈 내용'),
     convNote: b('Check each one; you can edit everything in the builder.', '하나씩 확인하세요. 작성 화면에서 모두 고칠 수 있습니다.'),

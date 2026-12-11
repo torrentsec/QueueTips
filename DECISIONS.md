@@ -77,3 +77,6 @@
 - The site is now indexable: noindex meta, the X-Robots-Tag header and the robots.txt block are removed; a description, Open Graph tags and a favicon are added. Hash routes mean only the home page is indexed, which is enough.
 - CV contact line wraps between items instead of running off the page (it had no break points). Each item carries its own " | " as real text for ATS; a separator that would start a wrapped line is clipped. Classic centres the contact block, so wrapped lines still start at its edge.
 - Product-level text (About page, footer, home page title) skips the per-country wording swap (tr), because it names all five countries: with the US selected the swap had turned "영국·미국" into "미국·미국" and "GOV.UK" into "GOV.American".
+- Korean import: headings must fill the whole line, bullets are never jobs, and test scores, military service and awards are caught anywhere, so pasted CVs without the usual layout still import honestly.
+- Korean import: degrees are only claimed when stated, with dropped-out, coursework-only and in-progress wording, because over-claiming a degree is the worst error a converter can make.
+- Korean import: lines it cannot place are listed under "Still to do" instead of silently dropped.
