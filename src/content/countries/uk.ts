@@ -1,3 +1,11 @@
+/**
+ * Country profile for the United Kingdom.
+ *
+ * Holds the local conventions the app applies when this country is chosen: page limit,
+ * what the document is called (CV or résumé), spelling, how referees are handled, work-rights
+ * wording and the country-specific checks (built from ./rules.ts). CHECKED is the date the
+ * advice was last reviewed against the sources in ../standards.
+ */
 import type { CountryProfile } from '../../types';
 import { standardChecks } from './rules';
 

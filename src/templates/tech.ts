@@ -1,3 +1,8 @@
+/**
+ * The "tech" CV template: its name and description, fonts, which roles it suits and
+ * how it maps to Word (one or two columns). The layout itself is in the matching .css
+ * file; the HTML comes from ./render.ts, shared by every template.
+ */
 import type { TemplateDef } from '../types';
 import { SANS, MONO } from './fontstacks';
 import './tech.css';

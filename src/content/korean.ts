@@ -1,7 +1,10 @@
 /**
- * Korean → English reference data for importing a Korean 이력서: grades, departments, employers,
- * universities, degrees, majors and certificates. Employer notes are one neutral line a UK reader
- * needs ("what is this company?"); the user can edit every one.
+ * Korean → English reference data
+ * ===============================
+ *
+ * Tables the Korean CV import uses: grades (직급), departments, well-known employers, universities,
+ * degrees, majors and certificates. Employer notes are one neutral line a foreign reader needs
+ * ("what is this company?"); people can edit every one.
  */
 
 /** 직급 → the usual official English title (kept as officialTitle for reference checks). */

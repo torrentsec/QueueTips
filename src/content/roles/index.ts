@@ -1,3 +1,11 @@
+/**
+ * All roles
+ * =========
+ *
+ * Every role profile, with its extras (phrase bank and interview questions) and its mid-level
+ * example CV as the sample shown in previews. "Other" is last and is the fallback for unknown ids.
+ */
+
 import type { RoleProfile } from '../../types';
 import { withExtras } from './define';
 import { EXEMPLARS } from '../exemplars';
@@ -40,4 +48,5 @@ const BASE: RoleProfile[] = [
 ];
 /** Role previews and sample content use the native-standard mid-level exemplar. */
 export const ROLES: RoleProfile[] = BASE.map((r) => (EXEMPLARS[r.id] ? { ...r, sample: EXEMPLARS[r.id].mid } : r));
+/** A role by id; unknown or missing ids give the generic "Other" role. */
 export const getRole = (id: string | undefined): RoleProfile => ROLES.find((r) => r.id === id) ?? ROLES[ROLES.length - 1];

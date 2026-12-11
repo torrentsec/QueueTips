@@ -1,3 +1,12 @@
+/**
+ * Country rule factories
+ * ======================
+ *
+ * Small functions that build the country-specific CV check rules (page length, spelling, work
+ * rights, referees), so every country profile states its rules the same way and only the numbers
+ * and wording differ.
+ */
+
 import type { CheckRule, CountryProfile, RefereesMode, Spelling } from '../../types';
 import { allText } from '../checker';
 import { foreignSpellings, spellingName } from '../../core/spelling';
@@ -16,6 +25,7 @@ export const lengthRule = (maxPages: number, docName: string): CheckRule => ({
   }),
 });
 
+/** Rule: the CV uses the country's spelling (British, American or Canadian), with the words to change. */
 export const spellingRule = (spelling: Spelling): CheckRule => ({
   id: 'spelling', weight: 8,
   title: { en: `${spellingName(spelling).en} spelling`, ko: `${spellingName(spelling).ko} 철자` },
@@ -33,6 +43,7 @@ export const spellingRule = (spelling: Spelling): CheckRule => ({
   },
 });
 
+/** Rule: the CV says whether the person can work in the country (a visa line, or wording such as "right to work"). */
 export const workRightsRule = (countryShort: string): CheckRule => ({
   id: 'work-rights', weight: 8,
   title: { en: `Work rights in ${countryShort} stated`, ko: `${countryShort} 근무 자격 명시` },
@@ -45,6 +56,7 @@ export const workRightsRule = (countryShort: string): CheckRule => ({
   }),
 });
 
+/** Rule: referees follow the country's convention: two with contacts (AU, NZ), "on request" (UK, CA), or none (US). */
 export const refereesRule = (mode: RefereesMode): CheckRule => ({
   id: 'referees', weight: 5,
   title: mode === 'with-contacts' ? { en: 'Two referees with contact details', ko: '연락처가 있는 추천인 2명' }

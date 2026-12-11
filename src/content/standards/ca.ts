@@ -1,3 +1,11 @@
+/**
+ * Published CV guidance for Canada, with sources.
+ *
+ * Every rule the app enforces for this country should trace back to one of these sources
+ * (government careers services, universities, recognised recruiters). The About page and
+ * the lint panel link to them so people can read the original advice. lastChecked is the date
+ * the link and its content were last reviewed.
+ */
 import type { CountryStandards } from '../../types';
 const SRC = (publisher: string, title: string, url: string) => ({ publisher, title, url, lastChecked: '2026-12-11', verified: false });
 const JOBBANK = SRC('Job Bank (Government of Canada)', 'Write a good resume', 'https://www.jobbank.gc.ca/findajob/resources/write-good-resume');

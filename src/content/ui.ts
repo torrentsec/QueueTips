@@ -1,3 +1,11 @@
+/**
+ * Every piece of interface text in the app, in English and Korean.
+ *
+ * Kept in one place so translations stay side by side and nothing is hard-coded in pages.
+ * Each entry is a Bi ({ en, ko }); pages show it with t() from services/i18n, which also
+ * swaps CV for résumé and British for American spelling where the chosen country needs it.
+ * b() is a small helper that builds a Bi from two strings.
+ */
 import type { Bi } from '../types';
 
 const b = (en: string, ko: string): Bi => ({ en, ko });

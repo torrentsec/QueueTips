@@ -1,3 +1,8 @@
+/**
+ * Extra material for frontend engineers: the phrase bank ("before" is how a Korean CV
+ * usually says it, "after" is the English bullet to aim for) and ten likely interview questions.
+ * Pure data: no logic. Merged into the role profile in ./index.ts.
+ */
 import type { RoleExtras } from '../../types';
 
 export const frontendExtras: RoleExtras = {

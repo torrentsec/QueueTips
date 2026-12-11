@@ -1,3 +1,8 @@
+/**
+ * The guide articles shown on the Guides page (#/guides), in both languages.
+ *
+ * Pure content: each guide has an id, a title, a summary and a list of sections.
+ */
 import type { GuidePage } from '../types';
 
 export const GUIDES: GuidePage[] = [

@@ -1,9 +1,24 @@
+/**
+ * Rules for every CV
+ * ==================
+ *
+ * The CV check rules that apply whatever the country or role: contact details, no Korean-style
+ * personal data (photo, age, family), a profile, numbers in bullets, no first person, and
+ * sensible bullet length and count. Each rule has a weight (how much it
+ * counts towards the score), a test, and advice in both languages.
+ *
+ * Country rules are in ./countries/rules.ts, role rules in each role profile, and the language
+ * check in core/lintcheck.ts. core/check.ts runs them all.
+ */
+
 import type { CV, CheckRule } from '../types';
 
 const words = (s: string): string[] => s.trim().split(/\s+/).filter(Boolean);
+/** Every non-empty bullet in every job, trimmed. */
 export const allBullets = (cv: CV): string[] =>
   cv.experience.flatMap((e) => e.bullets.map((b) => b.trim()).filter(Boolean));
 
+/** All the text on a CV in one string, for rules that search the whole CV (spelling, work rights, photo…). */
 export function allText(cv: CV): string {
   const p = cv.profile;
   return [

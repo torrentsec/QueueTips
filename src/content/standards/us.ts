@@ -1,3 +1,11 @@
+/**
+ * Published CV guidance for the United States, with sources.
+ *
+ * Every rule the app enforces for this country should trace back to one of these sources
+ * (government careers services, universities, recognised recruiters). The About page and
+ * the lint panel link to them so people can read the original advice. lastChecked is the date
+ * the link and its content were last reviewed.
+ */
 import type { CountryStandards } from '../../types';
 const SRC = (publisher: string, title: string, url: string) => ({ publisher, title, url, lastChecked: '2026-12-11', verified: false });
 const HARVARD = SRC('Harvard College Office of Career Services', 'Resumes & Cover Letters', 'https://ocs.fas.harvard.edu/resumes-cover-letters');

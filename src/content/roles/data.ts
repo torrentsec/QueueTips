@@ -1,3 +1,11 @@
+/**
+ * Role profile for data analysts and data scientists.
+ *
+ * Says which job titles the role maps to, which CV sections come first, the keywords
+ * employers scan for, the skills to suggest and the AI prompts specific to this role.
+ * Built with defineRole() (./define.ts), which fills in shared defaults and localises
+ * the spelling for each country.
+ */
 import { defineRole } from './define';
 import type { CV, PromptDef } from '../../types';
 

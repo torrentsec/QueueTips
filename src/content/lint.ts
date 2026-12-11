@@ -1,7 +1,12 @@
 /**
- * Language-lint phrase data. The PROBLEMS come from what Korean writers commonly produce;
- * each entry is only active in a country whose standards file sources one of its `rules`.
+ * Language lint phrase data
+ * =========================
+ *
+ * The phrases the language lint (core/lint.ts) looks for: weak openers and the translated or
+ * informal wording Korean writers commonly produce, each with a better alternative. Each entry is
+ * only active in a country whose standards file cites one of its `rules`.
  */
+
 import type { Bi, StandardRuleId } from '../types';
 
 export interface PhraseRule {

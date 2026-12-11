@@ -1,10 +1,18 @@
-/** Shared native-standard brief prepended to every AI prompt: persona, spelling, register, truthfulness, no Korean-English tells. */
+/**
+ * The brief at the top of every AI prompt
+ * =======================================
+ *
+ * Tells the AI who to be (a native-speaking recruiter in the target country), which spelling and
+ * register to use, to stay truthful, and which Korean-English tells to avoid (TELLS).
+ */
+
 import type { CountryProfile } from '../types';
 import { getStandards } from './standards';
 import { spellingName } from '../core/spelling';
 
 export const TELLS = ['in charge of', 'responsible for', 'participated in', 'as a member of', 'etc.', 'various', 'handphone', 'skill-up', 'had meetings with', 'made a plan', 'successfully', 'actively', 'best', 'outstanding', 'English (fluent)', 'TOEIC', 'OPIc'];
 
+/** The brief that opens every AI prompt: who the AI should act as, which spelling and register to use, and what not to do. */
 export function nativeBrief(c: CountryProfile, roleLabel: string): string {
   const s = getStandards(c.id);
   const role = /^other/i.test(roleLabel) ? 'my target role' : `${roleLabel} roles`;

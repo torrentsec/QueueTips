@@ -1,3 +1,14 @@
+/**
+ * AI prompt templates
+ * ===================
+ *
+ * The prompts on the AI prompts page, shared by every role. Each one is filled in from the CV
+ * (placeholders such as [JOB TITLE] are left where information is missing) and then wrapped by
+ * the role (./roles/define.ts) with the role and country context and the native-English brief.
+ *
+ * Every prompt tells the AI not to invent facts, numbers or employers.
+ */
+
 import type { CV, Experience, PromptDef } from '../types';
 
 const PH = (label: string): string => `[${label}]`;

@@ -1,3 +1,10 @@
+/**
+ * Things to look for in a pasted or uploaded Korean CV that do not belong in an English one
+ * (photo, age, resident number, family, military service, TOEIC scores and so on).
+ *
+ * Each flag has a pattern to find it, a severity ("remove" or "fix") and advice in both
+ * languages. Used by the Import page review.
+ */
 import type { ImportFlag } from '../types';
 
 export const IMPORT_FLAGS: ImportFlag[] = [

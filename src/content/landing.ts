@@ -1,3 +1,6 @@
+/**
+ * Copy for the home page (#/): headline, introduction and the feature cards.
+ */
 import type { LandingContent } from '../types';
 
 export const LANDING: LandingContent = {

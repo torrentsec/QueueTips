@@ -1,3 +1,7 @@
+/**
+ * Accent colours a CV can use. A short, muted list on purpose: bright colours print badly and
+ * look less professional to UK and US recruiters.
+ */
 import type { AccentId, Bi } from '../types';
 /** Five muted accent presets (no free colour picker). */
 export const ACCENTS: { id: AccentId; name: Bi; hex: string }[] = [

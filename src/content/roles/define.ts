@@ -1,3 +1,13 @@
+/**
+ * Building a role profile
+ * =======================
+ *
+ * defineRole() turns the data in a role file (frontend.ts, data.ts…) into a full role profile:
+ * it adds the shared prompts with this role's context, and the country context and spelling are
+ * applied when a prompt is built. withExtras() adds the phrase bank and interview questions from
+ * the matching .extras.ts file.
+ */
+
 import type { CountryProfile, PromptDef, RoleCore, RoleExtras, RoleProfile } from '../../types';
 import { PROMPTS } from '../prompts';
 import { localise } from '../../core/spelling';
@@ -18,6 +28,7 @@ export function roleContext(r: RoleCore): string {
   ].join('\n');
 }
 
+/** One line naming the target country and its document conventions, added to every prompt. */
 export const countryContext = (c: CountryProfile): string =>
   `TARGET COUNTRY: ${c.name.en}. Document: ${c.docName}, ${c.typicalPages} pages. ${c.personalDetails.en}`;
 

@@ -1,4 +1,16 @@
-/** Job-seeker toolkit content: title translator, English level helper, phone screen, LinkedIn, interview and cover letter prompts. */
+/**
+ * Job-search toolkit content
+ * ==========================
+ *
+ * Data and prompt builders for the toolkit pages and the builder helpers:
+ *   1. Korean job title translator (grade → honest English titles)
+ *   2. English level helper
+ *   3. phone screen phrases
+ *   4. interview STAR prompts
+ *   5. cover letter tailoring prompts
+ *   6. LinkedIn headlines, About section and outreach messages
+ */
+
 import type { Bi, CV, CountryProfile, InterviewQuestion, RoleProfile } from '../types';
 import { nativeBrief } from './persona';
 
@@ -100,6 +112,7 @@ function yearsOfExperience(cv: CV): number {
   const years = cv.experience.flatMap((e) => `${e.start} ${e.end}`.match(/\b(19|20)\d{2}\b/g) ?? []).map(Number);
   return years.length ? Math.max(1, new Date().getFullYear() - Math.min(...years)) : 0;
 }
+/** Three LinkedIn headline options built from the CV: title and top skills, years of experience and work rights, and the best number. */
 export function linkedinHeadlines(cv: CV, role: RoleProfile, c: CountryProfile): string[] {
   const title = has(cv.profile.headline) ? cv.profile.headline.trim() : (cv.experience[0]?.title || role.ukTitles[0]);
   const top = cv.skills.filter(has).slice(0, 3).join(' · ') || role.skillsTaxonomy[0]?.items.slice(0, 3).join(' · ');
@@ -111,12 +124,14 @@ export function linkedinHeadlines(cv: CV, role: RoleProfile, c: CountryProfile):
     `${title} | ${metric ? metric.replace(/\.$/, '').slice(0, 90) : role.ukKeywords.slice(0, 3).join(' · ')}`,
   ].map((h) => h.slice(0, 220));
 }
+/** A prompt that asks an AI tool to write the LinkedIn About section from the CV. */
 export function aboutPrompt(cv: CV, role: RoleProfile, c: CountryProfile): string {
   return `Write a LinkedIn "About" section (around 180 words, first person is fine on LinkedIn) for a ${role.label.en} looking for work in ${c.name.en}. Open with a one-line hook about the value I bring, give 2-3 achievements with numbers from my CV, list key skills naturally, and end with what I am looking for and my work rights. Tone: ${c.outreachTone}. Use keywords recruiters there search for: ${role.ukKeywords.slice(0, 10).join(', ')}. ${rules(c, role)}
 
 MY CV:
 ${cvSummary(cv)}`;
 }
+/** Prompts for LinkedIn messages to an in-house recruiter and an agency recruiter. */
 export function outreachPrompts(cv: CV, role: RoleProfile, c: CountryProfile): { title: Bi; text: string }[] {
   return [
     { title: b('Message to an in-house recruiter', '사내 리크루터에게 보내는 메시지'),

@@ -1,7 +1,15 @@
 /**
- * Native-standard checks and helper copy. Every check is gated by the country's standards file:
- * a rule with no authoritative source there is not checked.
+ * Native-standard checks and helper copy
+ * ======================================
+ *
+ * CV rules that catch things a native reader would notice (Korean grade titles, a GPA out of 4.5,
+ * "English (fluent)" with a TOEIC score…), plus helpers for the builder: whether a job is current,
+ * the official-title line, and the suggested Languages line.
+ *
+ * Every rule is gated by the country's standards file: a rule with no authoritative source there
+ * is not checked.
  */
+
 import type { Bi, CV, CheckRule, CountryStandards, Experience, StandardRuleId } from '../types';
 import { ENGLISH_SKILL, GENERIC_INTERESTS, GPA_45 } from './lint';
 import { allText } from './checker';
@@ -69,6 +77,10 @@ export function ieltsCefr(score: string): string | null {
   return n >= 8.5 ? 'C2' : n >= 7 ? 'C1' : n >= 5.5 ? 'B2' : 'B1';
 }
 
+/**
+ * The suggested Languages line: "Korean (native)", the person's other languages, and an English
+ * test score only when the job or visa requires one (with the CEFR level for IELTS).
+ */
 export function languagesLine(cv: CV, others: string): string {
   const en = cv.english;
   const parts = ['Korean (native)', ...others.split(/[\n;]+/).map((x) => x.trim()).filter((x) => x && !/^korean\b/i.test(x) && !ENGLISH_SKILL.test(x) && !/^english\b/i.test(x))];
@@ -146,5 +158,6 @@ const MAKERS: Mk[] = [
     } })),
 ];
 
+/** The native-standard rules this country's standards file supports; rules without a source there are left out. */
 export const nativeChecks = (s: CountryStandards): CheckRule[] => MAKERS.map((m) => m(s)).filter((x): x is CheckRule => !!x);
 export { GPA_45 };
