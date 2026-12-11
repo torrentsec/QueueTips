@@ -154,7 +154,27 @@ export const UI = {
   nav2: {
     phrases: b('Phrases', '표현 모음'), interview: b('Interview', '면접'), phone: b('Phone screen', '전화 면접'),
     linkedin: b('LinkedIn', 'LinkedIn'), cover: b('Cover letter', '커버레터'), keywords: b('Keywords', '키워드 매칭'),
-    rewrite: b('Rewrite a bullet', '문장 다듬기'),
+    rewrite: b('Rewrite a bullet', '문장 다듬기'), examples: b('Example CVs', '예시 CV'),
+  },
+  ex: {
+    title: b('Example CVs', '예시 CV'),
+    intro: b('{n} complete CVs for Korean applicants, written to the native standard: Korean employers explained, honest market titles, achievements with numbers. Use them for structure and wording, never for facts.',
+      '한국인 지원자를 위한 완성된 CV {n}개입니다. 한국 회사 설명, 과장 없는 현지 직함, 숫자가 있는 성과 문장까지 원어민 기준으로 썼습니다. 구성과 표현만 참고하고 내용은 절대 그대로 쓰지 마세요.'),
+    role: b('Role', '직무'), level: b('Level', '경력 수준'), hasGrad: b('incl. graduate', '신입 포함'),
+    levels: { graduate: b('Graduate', '신입'), mid: b('Mid-level', '경력 5~9년'), senior: b('Senior', '시니어') },
+    notice: b('What to notice', '눈여겨볼 점'),
+    points: [
+      b('A 3–4 line profile that says who you are, your best result and the job you want.', '3~4줄 프로필: 누구인지, 가장 큰 성과, 원하는 직무.'),
+      b('Every bullet starts with a verb and most have a number: scale, money, time or %.', '모든 문장은 동사로 시작하고 대부분 숫자(규모·금액·시간·%)가 있습니다.'),
+      b('Korean employers get one line saying what the company is.', '한국 회사에는 어떤 회사인지 한 줄 설명이 붙습니다.'),
+      b('Job titles are the market title; the Korean grade is only kept for reference checks.', '직함은 현지 직함을 쓰고, 한국 직급은 레퍼런스 확인용으로만 남깁니다.'),
+      b('A right-to-work line, and no photo, age, gender or family details.', '근무 자격 한 줄이 있고, 사진·나이·성별·가족 정보는 없습니다.'),
+      b('Overseas grades keep their scale (GPA 3.9/4.5); English is shown by the CV itself, not a TOEIC score.', '해외 학점은 만점 기준과 함께(GPA 3.9/4.5) 쓰고, 영어 실력은 토익 점수가 아니라 CV 자체로 보여 줍니다.'),
+    ],
+    honest: b('All people and figures are fictional.', '인물과 수치는 모두 가상입니다.'),
+    country: b('Shown with {c} spelling and conventions', '{c} 철자와 관례로 표시'),
+    link: b('See example CVs for 11 roles, from graduate to senior', '신입부터 시니어까지 11개 직무 예시 CV 보기'),
+    start: b('Start my CV for {role}', '{role} CV 시작하기'), phrases: b('See the phrase bank', '표현 모음 보기'),
   },
   rw: {
     title: b('Rewrite a duty as an achievement', '담당 업무를 성과 문장으로'),

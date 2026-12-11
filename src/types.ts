@@ -279,4 +279,4 @@ export interface LintIssue {
 }
 
 /** Two complete exemplar CVs per role (UK English) */
-export interface RoleExemplars { mid: CVContent; senior: CVContent }
+export interface RoleExemplars { mid: CVContent; senior: CVContent; graduate?: CVContent }

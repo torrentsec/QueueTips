@@ -7,8 +7,9 @@ import type { CountryId } from '../src/types';
 let n = 0, bad = 0;
 for (const cid of ['uk', 'us'] as CountryId[]) {
   const country = getCountry(cid), standards = getStandards(cid);
-  for (const [role, ex] of Object.entries(EXEMPLARS)) for (const lvl of ['mid', 'senior'] as const) {
+  for (const [role, ex] of Object.entries(EXEMPLARS)) for (const lvl of ['mid', 'senior', 'graduate'] as const) {
     const cv = ex[lvl];
+    if (!cv) continue;
     const tx = (s: string) => (cid === 'us' ? respell(s, 'en-US') : s);
     const check = (text: string, field: 'bullet' | 'profile', current?: boolean, siblings?: string[]) => {
       n++; const is = lint(tx(text), { country, standards, field, current, siblings: siblings?.map(tx) });

@@ -17,6 +17,7 @@ export function renderLanding(el: HTMLElement): void {
           <a class="btn btn-primary btn-lg" href="#/builder">${t(UI.start)}</a>
           <a class="btn btn-lg" href="#/import">${t(UI.importLink)}</a>
         </div>
+        <p class="small"><a href="#/examples">${t(UI.ex.link)} →</a></p>
       </div>
       <div class="hero-art" aria-hidden="true"><div class="sheet">${renderFor(store.getActive(), { sampleIfSparse: true })}</div></div>
     </section>
