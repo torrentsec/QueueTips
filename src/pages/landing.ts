@@ -3,20 +3,25 @@ import { UI } from '../content/ui';
 import { esc, t } from '../lib/i18n';
 import * as store from '../lib/store';
 import { countryGrid, roleGrid, setStep } from './builder';
+import { renderFor } from '../lib/active';
 
 export function renderLanding(el: HTMLElement): void {
   const rows = LANDING.diffs.map((d) =>
     `<tr><td>${esc(t(d.korean))}</td><td>${esc(t(d.uk))}</td></tr>`).join('');
   el.innerHTML = `<section class="hero">
-      <h1>${esc(t(LANDING.title))}</h1>
-      ${t(LANDING.intro).split(/\n{2,}/).map((p) => `<p class="lead">${esc(p)}</p>`).join('')}
-      <div class="actions">
-        <a class="btn btn-primary" href="#/builder">${t(UI.start)}</a>
-        <a class="btn" href="#/import">${t(UI.importLink)}</a>
+      <div class="hero-copy">
+        <p class="eyebrow">CV · résumé · UK · US · CA · AU · NZ</p>
+        <h1>${esc(t(LANDING.title))}</h1>
+        ${t(LANDING.intro).split(/\n{2,}/).map((p) => `<p class="lead">${esc(p)}</p>`).join('')}
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="#/builder">${t(UI.start)}</a>
+          <a class="btn btn-lg" href="#/import">${t(UI.importLink)}</a>
+        </div>
       </div>
+      <div class="hero-art" aria-hidden="true"><div class="sheet">${renderFor(store.getActive(), { sampleIfBlank: true })}</div></div>
     </section>
-    <section><h2>${t(UI.pickCountry)}</h2><p class="muted small">${t(UI.countryIntro)}</p>${countryGrid(store.getActive().countryId)}</section>
-    <section><h2>2. ${t(UI.pickRole)}</h2><p class="muted small">${t(UI.roleIntro)}</p>${roleGrid(store.getActive().roleId)}</section>
+    <section class="pick"><h2><span class="num">1</span>${t(UI.pickCountry).replace(/^\d+\.\s*/, '')}</h2><p class="muted small">${t(UI.countryIntro)}</p>${countryGrid(store.getActive().countryId)}</section>
+    <section class="pick"><h2><span class="num">2</span>${t(UI.pickRole).replace(/^\d+\.\s*/, '')}</h2><p class="muted small">${t(UI.roleIntro)}</p>${roleGrid(store.getActive().roleId)}</section>
     <table class="diff">
       <thead><tr><th>${t(UI.diffKorean)}</th><th>${t(UI.diffUk)}</th></tr></thead>
       <tbody>${rows}</tbody>
