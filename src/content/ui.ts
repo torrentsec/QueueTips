@@ -79,4 +79,38 @@ export const UI = {
 
   // guides
   guidesTitle: b('Guides', '가이드'), back: b('← All guides', '← 전체 가이드'),
+
+  // roles
+  roleStep: b('Role', '직무'),
+  roleQ: b('What role are you targeting?', '어떤 직무에 지원하나요?'),
+  roleIntro: b('Your choice changes section order, examples, prompts, checks and tips. You can change it any time; nothing you wrote is deleted.', '선택한 직무에 따라 섹션 순서, 예시, 프롬프트, 점검 항목, 팁이 바뀝니다. 언제든 바꿀 수 있으며 작성한 내용은 지워지지 않습니다.'),
+  roleNow: b('Role', '직무'),
+  profileTips: b('How to write it', '작성 요령'), examples: b('Examples', '예시'),
+  titleMapH: b('Korean job titles → UK equivalents', '한국 직급 → 영국식 직함'),
+  bulletPairsH: b('Duty → achievement examples', '업무 나열 → 성과 중심 예시'),
+  verbsH: b('Action verbs', '추천 동사'), metricsH: b('Metrics to quantify', '수치화할 지표'),
+  keywordsH: b('Keywords in UK job ads', '영국 채용공고 키워드'),
+  taxonomyH: b('Common skills — click to add', '자주 쓰는 기술 — 클릭해서 추가'),
+  roleTips: b('Tips for this role in the UK', '이 직무의 영국 취업 팁'),
+  github: b('GitHub URL', 'GitHub 주소'), portfolio: b('Portfolio / website', '포트폴리오 / 웹사이트'),
+  // layout
+  layoutStep: b('Layout', '레이아웃'),
+  layoutIntro: b('Templates only change how the CV looks. Your content stays the same.', '템플릿은 디자인만 바꿉니다. 작성한 내용은 그대로입니다.'),
+  recommendedFor: b('Recommended for', '추천 직무:'),
+  ats: b('ATS-friendly', 'ATS 호환'), atsWarnBadge: b('ATS caution', 'ATS 주의'),
+  density: { spacious: b('Spacious', '여유'), standard: b('Standard', '보통'), compact: b('Compact', '촘촘') },
+  accent: b('Accent colour', '강조 색상'), fonts: b('Fonts', '글꼴'),
+  sampleNote: b('Thumbnails use sample data until you write your own.', '직접 작성하기 전까지 미리보기는 예시 데이터로 표시됩니다.'),
+  pagesNow: b('pages', '페이지'),
+  overTwo: b('Over 2 pages — UK CVs should be 2 pages at most. Try the Compact template or trim older roles.', '2페이지 초과 — 영국 CV는 최대 2페이지입니다. Compact 템플릿을 쓰거나 오래된 경력을 줄여 보세요.'),
+  useCompact: b('Switch to Compact', 'Compact로 바꾸기'),
+  // export & backup
+  downloadWord: b('Download Word (.docx)', 'Word 다운로드 (.docx)'),
+  wordTwoCol: b('This layout uses a two-column table in Word. A single-column template (e.g. Modern) is easier to edit.', '이 레이아웃은 Word에서 2열 표를 사용합니다. 단일 열 템플릿(예: Modern)이 편집하기 더 쉽습니다.'),
+  wordGo: b('Download anyway', '그대로 다운로드'), cancel: b('Cancel', '취소'),
+  wordFail: b('Could not create the Word file.', 'Word 파일을 만들지 못했습니다.'),
+  backup: b('Backup (.json)', '백업 (.json)'), restore: b('Restore from backup', '백업에서 복원'),
+  restored: b('CV versions restored', '개의 CV 버전을 복원했습니다'),
+  restoreFail: b('That file is not a valid QueueTips backup.', '올바른 QueueTips 백업 파일이 아닙니다.'),
+  pickRole: b('Choose your target role', '지원 직무 선택'),
 };

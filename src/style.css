@@ -110,44 +110,51 @@ blockquote { margin: .5rem 0; padding: .3rem .7rem; border-left: 3px solid var(-
   .preview-wrap { position: sticky; top: 4.5rem; max-height: calc(100vh - 5.5rem); overflow: auto; }
 }
 
-/* A4 sheet: real 210mm size, scaled down on screen with zoom */
-.sheet { width: 210mm; min-height: 297mm; padding: 15mm; background: #fff; color: #111;
+/* A4 sheet: real 210mm size, scaled down on screen with zoom. Padding mirrors the @page margins (base.css). */
+.sheet { width: 210mm; min-height: 297mm; padding: 16mm 18mm; background: #fff; color: #111; position: relative;
   box-shadow: 0 2px 12px rgba(0,0,0,.12); zoom: .45; margin: .3rem auto; }
 @media (min-width: 520px) { .sheet { zoom: .62; } }
 @media (min-width: 1100px) { .sheet { zoom: .72; } }
 @media (min-width: 1400px) { .sheet { zoom: .85; } }
-.sheet-measure { zoom: 1; min-height: 0; box-shadow: none; }
+.pagecount { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .85rem; margin: .2rem 0 .4rem; }
+.pagecount.over { color: var(--bad); font-weight: 600; }
 
-/* CV typography (English output) */
-.cv { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.35; }
-.cv h1 { font-size: 20pt; margin: 0; letter-spacing: -.01em; }
-.cv-headline { font-size: 11.5pt; color: #333; margin-top: 1mm; }
-.cv-contact { font-size: 9.5pt; color: #444; margin-top: 1.5mm; word-break: break-word; }
-.cv-head { border-bottom: 1.5pt solid #222; padding-bottom: 3mm; margin-bottom: 3mm; }
-.cv-ph { color: #bbb; }
-.cv h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .06em; margin: 4mm 0 1.5mm;
-  border-bottom: .5pt solid #bbb; padding-bottom: .8mm; color: #222; }
-.cv p { margin: 0 0 1.5mm; }
-.cv-item { margin-bottom: 3mm; break-inside: avoid; }
-.cv-row { display: flex; justify-content: space-between; gap: 4mm; }
-.cv-row > span { white-space: nowrap; color: #444; }
-.cv-sub { color: #333; font-style: italic; }
-.cv-note { font-size: 9.5pt; color: #555; margin-top: .5mm; }
-.cv-details { margin-top: .5mm; }
-.cv ul { margin: 1mm 0 0; padding-left: 5mm; }
-.cv li { margin: 0 0 .6mm; }
-.cv-extras { list-style: none; padding-left: 0 !important; }
-.cv-sec { break-inside: auto; }
-.cv h2 { break-after: avoid; }
+/* role grid + template gallery */
+.role-grid, .gallery { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: .6rem 0 1rem; }
+.gallery { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.role-card, .tpl-card { font: inherit; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: .7rem .8rem; cursor: pointer; color: inherit; }
+.role-card:hover, .tpl-card:hover { border-color: var(--accent); }
+.role-card[aria-pressed="true"], .tpl-card[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--accent-soft); }
+.role-card strong { display: block; } .role-card span { font-size: .78rem; color: var(--muted); }
+.thumb { height: 200px; overflow: hidden; background: #fff; border: 1px solid var(--line); margin-bottom: .5rem; pointer-events: none; }
+.thumb .sheet { zoom: .25; box-shadow: none; margin: 0; }
+.tpl-card .badges { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .3rem; }
+.badge-rec { background: var(--accent-soft); color: var(--accent); }
+.badge-ats { background: #e3f4ea; color: var(--good); }
+.badge-warn { background: #fdf1dc; color: var(--warn); }
+.badge-dens { background: var(--bg); color: var(--muted); }
+.swatches { display: flex; gap: .4rem; flex-wrap: wrap; }
+.swatch { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.tip { background: var(--accent-soft); border-radius: var(--radius); padding: .7rem .9rem; margin: .6rem 0; font-size: .9rem; }
+.tip h3, .tip h4 { margin: 0 0 .3rem; font-size: .95rem; }
+.tip ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+.pairs td { vertical-align: top; padding: .25rem .4rem; border-bottom: 1px solid var(--line); font-size: .85rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.chip { font: inherit; font-size: .8rem; border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: .15rem .6rem; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+details.help { margin: .5rem 0; } details.help summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
+dialog { border: 1px solid var(--line); border-radius: var(--radius); max-width: 26rem; }
+dialog::backdrop { background: rgba(0,0,0,.3); }
 
-/* print: only the CV sheet */
-@page { size: A4; margin: 15mm 0; }
+/* print: only the CV sheet; page box and margins come from base.css */
 @media print {
   :root, body { background: #fff; }
   .no-print, .site-head { display: none !important; }
   .page { padding: 0; max-width: none; }
   .builder { display: block; }
   .preview-wrap { position: static; max-height: none; overflow: visible; }
-  .sheet { zoom: 1; width: auto; min-height: 0; padding: 0 15mm; margin: 0; box-shadow: none; }
+  .sheet { zoom: 1; width: auto; min-height: 0; padding: 0; margin: 0; box-shadow: none; }
   .page:not(.page-builder) > * { display: none; }
 }

@@ -1,6 +1,15 @@
 import { GUIDES } from '../content/guides';
 import { UI } from '../content/ui';
 import { esc, t } from '../lib/i18n';
+import { roleOf } from '../lib/active';
+import { getActive } from '../lib/store';
+
+/** Role-specific UK hiring tips, shown on every guide screen. */
+function roleNotes(): string {
+  const role = roleOf(getActive());
+  return `<aside class="tip"><h3>${t(UI.roleTips)}: ${esc(t(role.label))}</h3><ul>${role.guideNotes.map((n) => `<li>${esc(t(n))}</li>`).join('')}</ul>
+    <p class="small"><a href="#/builder">${t(UI.pickRole)}</a></p></aside>`;
+}
 
 /** Paragraphs split by blank lines; lines starting "- " become bullet lists. */
 function body(text: string): string {
@@ -24,7 +33,7 @@ function body(text: string): string {
 export function renderGuides(el: HTMLElement, id?: string): void {
   const g = id ? GUIDES.find((x) => x.id === id) : undefined;
   if (!g) {
-    el.innerHTML = `<h1>${t(UI.guidesTitle)}</h1><div class="cards">${GUIDES.map((x) =>
+    el.innerHTML = `<h1>${t(UI.guidesTitle)}</h1>${roleNotes()}<div class="cards">${GUIDES.map((x) =>
       `<a class="card card-link" href="#/guides/${encodeURIComponent(x.id)}">
         <h2>${esc(t(x.title))}</h2><p>${esc(t(x.summary))}</p></a>`).join('')}</div>`;
     return;
@@ -32,5 +41,5 @@ export function renderGuides(el: HTMLElement, id?: string): void {
   el.innerHTML = `<p><a href="#/guides">${t(UI.back)}</a></p>
     <article class="guide"><h1>${esc(t(g.title))}</h1><p class="lead">${esc(t(g.summary))}</p>
     ${g.sections.map((s) => `<section><h2>${esc(t(s.heading))}</h2>${body(t(s.body))}</section>`).join('')}
-    </article>`;
+    ${roleNotes()}</article>`;
 }

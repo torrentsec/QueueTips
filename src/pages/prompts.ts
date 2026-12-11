@@ -1,4 +1,4 @@
-import { PROMPTS } from '../content/prompts';
+import { roleOf } from '../lib/active';
 import { UI } from '../content/ui';
 import { esc, t } from '../lib/i18n';
 import { getActive } from '../lib/store';
@@ -20,9 +20,11 @@ export async function copyText(text: string): Promise<boolean> {
 
 export function renderPrompts(el: HTMLElement): void {
   const cv = getActive();
+  const role = roleOf(cv);
+  const PROMPTS = role.prompts;
   const groups = ORDER.map((s) => [s, PROMPTS.filter((p) => p.section === s)] as const).filter(([, ps]) => ps.length);
   el.innerHTML = `<h1>${t(UI.promptsTitle)}</h1><p class="muted">${t(UI.promptsIntro)}</p>
-    <p class="small">${t(UI.activeCv)}: <strong>${esc(cv.label)}</strong> · <a href="#/builder">${t(UI.editCv)}</a></p>
+    <p class="small">${t(UI.activeCv)}: <strong>${esc(cv.label)}</strong> · ${t(UI.roleNow)}: <strong>${esc(t(role.label))}</strong> · <a href="#/builder">${t(UI.editCv)}</a></p>
     ${groups.map(([s, ps]) => `<h2>${t(UI.sections[s])}</h2><div class="cards">${ps.map((p) => `
       <div class="card prompt" data-id="${esc(p.id)}">
         <h3>${esc(t(p.title))}</h3><p>${esc(t(p.explain))}</p>
