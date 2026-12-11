@@ -4,12 +4,12 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "node scripts/copy-pdf-cmaps.mjs && vite",
+    "build": "node scripts/copy-pdf-cmaps.mjs && tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "deploy": "npm run build && wrangler deploy",
     "deploy:embed": "npm run build && node scripts/embed-assets.mjs && wrangler deploy -c wrangler.embed.jsonc",
-    "test": "esbuild test/lint.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=.embed/lint.test.mjs --log-level=warning && node .embed/lint.test.mjs && esbuild test/keywords.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=.embed/keywords.test.mjs --log-level=warning && node .embed/keywords.test.mjs && esbuild test/import.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=.embed/import.test.mjs --log-level=warning \"--banner:js=globalThis.window={addEventListener(){}};globalThis.localStorage={getItem(){return null},setItem(){}};\" && node .embed/import.test.mjs && esbuild test/rewrite.test.ts --bundle --platform=node --format=esm --outfile=.embed/rewrite.test.mjs --log-level=warning && node .embed/rewrite.test.mjs"
+    "test": "esbuild test/lint.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=.embed/lint.test.mjs --log-level=warning && node .embed/lint.test.mjs && esbuild test/keywords.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=.embed/keywords.test.mjs --log-level=warning && node .embed/keywords.test.mjs && esbuild test/import.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=.embed/import.test.mjs --log-level=warning \"--banner:js=globalThis.window={addEventListener(){}};globalThis.localStorage={getItem(){return null},setItem(){}};\" && node .embed/import.test.mjs && esbuild test/rewrite.test.ts --bundle --platform=node --format=esm --outfile=.embed/rewrite.test.mjs --log-level=warning && node .embed/rewrite.test.mjs && esbuild test/files.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=.embed/files.test.mjs --log-level=warning --external:pdfjs-dist --external:'pdfjs-dist/*' \"--banner:js=globalThis.window={addEventListener(){}};globalThis.localStorage={getItem(){return null},setItem(){}};\" && node .embed/files.test.mjs"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
@@ -20,7 +20,8 @@
     "wrangler": "^4.173.1"
   },
   "dependencies": {
-    "docx": "^9.16.2"
+    "docx": "^9.16.2",
+    "pdfjs-dist": "^6.5.438"
   },
   "license": "UNLICENSED"
 }

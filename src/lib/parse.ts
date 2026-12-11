@@ -34,6 +34,29 @@ const CITIES: [RegExp, string][] = [
   [/평택/, 'Pyeongtaek'], [/천안/, 'Cheonan'], [/청주/, 'Cheongju'], [/전주/, 'Jeonju'], [/포항/, 'Pohang'], [/제주/, 'Jeju'], [/경기/, 'Gyeonggi'],
 ];
 
+/**
+ * Column labels of a Korean CV table ("근무기간 | 회사명 | 직위 | 담당업무"). A line made only of these
+ * is a table header row, not an entry, and is skipped.
+ */
+const COLUMN_LABEL = /^((근무|재직|재학|활동)?\s*기간|회사(명)?|직장(명)?|기관(명)?|직위|직급|직책|부서(명)?|(담당|주요)\s*업무|업무\s*내용|학교(명)?|전공|학위|학점|졸업\s*여부|구분|소재지|비고|성과|퇴사\s*사유|연봉)$/;
+const isTableHeaderRow = (line: string): boolean => {
+  const cells = line.split(/\s*\|\s*|\s{2,}|\t/).map((c) => c.trim()).filter(Boolean);
+  return cells.length >= 2 && cells.every((c) => COLUMN_LABEL.test(c));
+};
+
+/**
+ * Split a table row read from an uploaded file ("2019.03 ~ 현재 | 카카오 | 대리 | 서비스 기획 및 운영")
+ * into the cells that describe the job and the cells that describe the work. Work cells are the
+ * longer, sentence-like ones (three or more words) after the first cell; they become bullets.
+ * Pasted text without " | " is returned unchanged.
+ */
+function splitTableRow(line: string): { head: string; duties: string[] } {
+  if (!line.includes(' | ')) return { head: line, duties: [] };
+  const cells = line.split(' | ').map((c) => c.trim());
+  const isDuty = (c: string, i: number): boolean => i > 0 && c.split(/\s+/).length >= 3 && !RANGE.test(c);
+  return { head: cells.filter((c, i) => !isDuty(c, i)).join(' | '), duties: cells.filter(isDuty) };
+}
+
 /** What the import did, for the review panel: what was left out, what was translated, and what is left to do. */
 export interface ImportReport {
   left: { what: Bi; excerpt: string }[];
@@ -188,6 +211,7 @@ export function convertKoreanCV(text: string): { cv: Partial<CV>; report: Import
     // wherever they appear, these never go into the CV
     if (TEST_SCORE.test(line)) { leave(b('Test score (show your English level instead)', '시험 점수 (대신 영어 수준을 적으세요)'), line); continue; }
     if (sec === 'military' || MILITARY.test(line)) { leave(b('Military service', '병역 사항'), line); continue; }
+    if (isTableHeaderRow(line)) continue;
     const entry = !isBullet && (RANGE.test(line) || STARTS_DATED.test(line));
     // no headings at all: guess sections from dated lines (schools → education, the rest → experience)
     if (!headingSeen && entry) { sec = /대학|학교|university|college/i.test(line) ? 'education' : 'experience'; rep.guessed = true; }
@@ -196,8 +220,13 @@ export function convertKoreanCV(text: string): { cv: Partial<CV>; report: Import
     if (sec === 'manual') { manual.push(line); continue; }
     if (sec === 'experience') {
       const last = experience[experience.length - 1];
-      if (entry || !last) experience.push(experienceHead(line, rep));
-      else {
+      if (entry || !last) {
+        const { head, duties } = splitTableRow(line);
+        const job = experienceHead(head, rep);
+        job.bullets.push(...duties);
+        rep.koreanBullets += duties.filter((d) => HANGUL.test(d)).length;
+        experience.push(job);
+      } else {
         const bullet = line.replace(/^(주요\s*업무|담당\s*업무|업무\s*내용|성과)\s*[:：]\s*/, '');
         last.bullets.push(bullet);
         if (HANGUL.test(bullet)) rep.koreanBullets++;

@@ -98,3 +98,9 @@
 - Executive example CVs removed at the owner's request: people at that level know what they are doing or have better advice, so the gallery stops at senior (44 CVs).
 - Licence changed from MIT to proprietary (all rights reserved) because the owner intends to commercialise; copies taken under MIT before 11 Dec 2026 keep those terms.
 - README rewritten as product and developer documentation: what it does, architecture, content editing, deploy and licence.
+- CV upload reads PDF (pdf.js, loaded only when a PDF is chosen), Word .docx and Hangul .hwpx in the browser; the file never leaves the device, keeping the no-backend promise.
+- .docx and .hwpx are read with a 100-line ZIP reader and the browser's DecompressionStream instead of a ZIP library, since only a few XML parts are needed.
+- Uploaded text fills the paste box rather than importing directly, so people can see and correct what was read before anything is created.
+- Table rows from files are joined with " | " on one line; header rows are skipped and long duty cells become bullets, because Korean CVs are usually tables.
+- Old binary .doc and .hwp, scanned PDFs and password-protected PDFs are detected by their first bytes and get a specific how-to-fix message instead of a generic error.
+- Only the Korean pdf.js character maps (about 240 KB) are shipped, copied at build time, for older Korean PDFs without Unicode font tables.

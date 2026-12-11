@@ -3,6 +3,7 @@ import { UI } from '../content/ui';
 import { esc, t } from '../lib/i18n';
 import { convertKoreanCV } from '../lib/parse';
 import { getActive, create, save } from '../lib/store';
+import { ACCEPTED_FILES, readCvFile } from '../lib/files';
 import type { ImportFlag } from '../types';
 
 let draft = ''; // keep pasted text across language switches
@@ -43,9 +44,21 @@ function review(text: string): string {
     + section(t(UI.imp.todo), report.todo.length + fixes.length + (report.manual.length ? 1 : 0), todo);
 }
 
+/**
+ * Render the import page: a file drop zone, the paste box, the live review and the create button.
+ *
+ * Flow: a file (or pasted text) fills the paste box → the review re-runs 300 ms after the last
+ * change → "Create" converts the text into a new CV version and opens the builder.
+ */
 export function renderImport(el: HTMLElement): void {
   el.innerHTML = `<h1>${t(UI.importTitle)}</h1><p class="muted">${t(UI.importIntro)}</p>
-    <label class="field"><span>${t(UI.imp.paste)}</span><textarea id="paste" class="paste" rows="12" placeholder="${esc(t(UI.pastePh))}"></textarea></label>
+    <div class="drop" id="drop">
+      <p class="drop-title"><strong>${t(UI.imp.upload)}</strong></p>
+      <p class="small muted">${t(UI.imp.uploadHint)}</p>
+      <label class="btn"><input type="file" id="file" class="sr-only" accept="${ACCEPTED_FILES}">${t(UI.imp.choose)}</label>
+      <p id="file-status" class="small" role="status"></p>
+    </div>
+    <label class="field"><span>${t(UI.imp.paste)} <span class="muted">· ${t(UI.imp.or)}</span></span><textarea id="paste" class="paste" rows="12" placeholder="${esc(t(UI.pastePh))}"></textarea></label>
     <p class="muted small">${t(UI.privacy)}</p>
     <div id="flags" aria-live="off"></div>
     <div class="actions"><button class="btn btn-primary" id="create">${t(UI.createFromImport)}</button></div>
@@ -53,7 +66,12 @@ export function renderImport(el: HTMLElement): void {
   const ta = el.querySelector<HTMLTextAreaElement>('#paste')!;
   const flagsEl = el.querySelector<HTMLElement>('#flags')!;
   const btn = el.querySelector<HTMLButtonElement>('#create')!;
+  const drop = el.querySelector<HTMLElement>('#drop')!;
+  const fileInput = el.querySelector<HTMLInputElement>('#file')!;
+  const fileStatus = el.querySelector<HTMLElement>('#file-status')!;
   ta.value = draft;
+
+  /** Re-run the review for the current text. */
   let timer: number | undefined;
   const update = (): void => {
     draft = ta.value;
@@ -61,6 +79,39 @@ export function renderImport(el: HTMLElement): void {
     flagsEl.innerHTML = draft.trim() ? review(draft) : '';
   };
   ta.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(update, 300); });
+
+  /** Read a chosen or dropped file into the paste box, reporting progress and problems in the status line. */
+  const load = async (file: File): Promise<void> => {
+    fileStatus.classList.remove('bad');
+    fileStatus.textContent = t(UI.imp.reading).replace('{name}', file.name);
+    const result = await readCvFile(file);
+    if (!result.ok) {
+      fileStatus.classList.add('bad');
+      fileStatus.textContent = t(UI.imp.err[result.reason]);
+      return;
+    }
+    // Ask before replacing text the user already typed or pasted (only once the file has been read).
+    if (ta.value.trim() && ta.value.trim() !== result.text.trim() && !confirm(t(UI.imp.replace))) { fileStatus.textContent = ''; return; }
+    ta.value = result.text;
+    update();
+    fileStatus.textContent = (result.pages ? t(UI.imp.readPages).replace('{pages}', String(result.pages)) : t(UI.imp.read)).replace('{name}', file.name);
+  };
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    fileInput.value = ''; // so choosing the same file again still fires "change"
+    if (file) void load(file);
+  });
+
+  // Drag and drop onto the zone. "dragover" must be cancelled for "drop" to fire.
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    drop.classList.remove('over');
+    const file = e.dataTransfer?.files[0];
+    if (file) void load(file);
+  });
+
   btn.addEventListener('click', () => {
     const { cv: parsed } = convertKoreanCV(ta.value);
     const prev = getActive();
