@@ -384,3 +384,16 @@ h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus, #preview:focus { outline: no
 .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 .ex-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; margin: 1rem 0; }
 .ex-who { margin: 0 0 .4rem; }
+
+/* About + footer */
+.about-grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 1.2rem 0 1.6rem; }
+.about-fact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
+.about-fact h2 { font-size: 1.02rem; margin: 0 0 .35rem; }
+.about-fact p { margin: 0; font-size: .92rem; color: var(--muted); }
+.about-list { padding-left: 1.2rem; display: grid; gap: .45rem; }
+.danger-zone { border: 1px solid color-mix(in oklch, var(--bad) 45%, var(--line)); background: var(--bad-soft); border-radius: var(--radius); padding: 1rem 1.1rem; margin: 1rem 0 1.6rem; }
+.danger-zone p { margin: 0 0 .5rem; }
+.src-list { display: grid; gap: .3rem; padding-left: 1.1rem; }
+.page-about h2[id] { scroll-margin-top: 7rem; }
+.site-foot { max-width: 1100px; margin: 2.5rem auto 1rem; padding: 1rem 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; text-align: center; }
+.site-foot p { margin: .2rem 0; }

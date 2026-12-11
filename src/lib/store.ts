@@ -41,7 +41,15 @@ function load(): State {
 }
 
 const state = load();
-const persist = (): void => localStorage.setItem(KEY, JSON.stringify(state));
+let wiped = false;
+let timer: number | undefined;
+const persist = (): void => { if (!wiped) localStorage.setItem(KEY, JSON.stringify(state)); };
+/** Delete every QueueTips key on this device; nothing is written again until the page reloads. */
+export function wipeAll(): void {
+  wiped = true;
+  clearTimeout(timer);
+  Object.keys(localStorage).filter((k) => k.startsWith('qt:')).forEach((k) => localStorage.removeItem(k));
+}
 
 export const list = (): CV[] => state.cvs;
 export function getActive(): CV {
@@ -73,7 +81,6 @@ export function remove(id: string): void {
   persist();
 }
 
-let timer: number | undefined;
 /** Save now (immediate) or debounced (default) — the CV object is mutated in place by the builder. */
 export function save(cv: CV, immediate = false): void {
   cv.updatedAt = Date.now();

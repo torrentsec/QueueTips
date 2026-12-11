@@ -1,8 +1,8 @@
 # QueueTips plan
 Vite + vanilla TS, hash routing (#/, #/builder, #/import, #/prompts, #/check, #/guides/:id). All data in localStorage.
 ```
-index.html            noindex meta, <div id="app">, loads src/main.ts
-public/robots.txt     Disallow: /
+index.html            meta description + OG tags, <div id="app">, loads src/main.ts
+public/robots.txt     Allow: /
 wrangler.jsonc        name queuetips, assets ./dist
 src/types.ts          shared types (below) — the contract between content and UI
 src/style.css         single stylesheet, mobile-first, @media print for A4 CV

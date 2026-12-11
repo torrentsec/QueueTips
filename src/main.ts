@@ -16,12 +16,13 @@ import { renderCoverPage } from './pages/cover';
 import { renderKeywords } from './pages/keywords';
 import { renderRewrite } from './pages/rewrite';
 import { renderExamples } from './pages/examples';
+import { renderAbout } from './pages/about';
 
 type Page = (el: HTMLElement, arg?: string) => void;
 const ROUTES: Record<string, Page> = {
   '': renderLanding, builder: renderBuilder, import: renderImport,
   prompts: renderPrompts, check: renderCheck, guides: renderGuides,
-  cover: renderCoverPage, keywords: renderKeywords, rewrite: renderRewrite, examples: renderExamples, phrases: renderPhrases, interview: renderInterview, phone: renderPhone, linkedin: renderLinkedin,
+  cover: renderCoverPage, keywords: renderKeywords, rewrite: renderRewrite, examples: renderExamples, about: renderAbout, phrases: renderPhrases, interview: renderInterview, phone: renderPhone, linkedin: renderLinkedin,
 };
 
 /** Global navigation: four task-based groups (Hick's law), each with its own local navigation. */
@@ -33,7 +34,7 @@ const ICON = {
 };
 type GroupId = keyof typeof ICON;
 const GROUPS: { id: GroupId; label: Bi; items: [string, Bi][] }[] = [
-  { id: 'home', label: UI.nav.home, items: [['', UI.nav.home]] },
+  { id: 'home', label: UI.nav.home, items: [['', UI.nav.home], ['about', UI.info.nav]] },
   { id: 'make', label: UI.groups.make, items: [['builder', UI.nav.builder], ['cover', UI.nav2.cover], ['import', UI.nav.import], ['examples', UI.nav2.examples]] },
   { id: 'polish', label: UI.groups.polish, items: [['check', UI.nav.check], ['rewrite', UI.nav2.rewrite], ['keywords', UI.nav2.keywords], ['prompts', UI.nav.prompts], ['phrases', UI.nav2.phrases]] },
   { id: 'prepare', label: UI.groups.prepare, items: [['interview', UI.nav2.interview], ['phone', UI.nav2.phone], ['linkedin', UI.nav2.linkedin], ['guides', UI.nav.guides]] },
@@ -54,6 +55,7 @@ app.innerHTML = `<a class="skip" href="#/"></a>
 </header>
 <nav class="lnav no-print" aria-label="Section"></nav>
 <main id="view" tabindex="-1"></main>
+<footer class="site-foot no-print"></footer>
 <nav class="tabbar no-print" aria-label="Main"></nav>`;
 const gnav = app.querySelector<HTMLElement>('.gnav')!;
 const tabbar = app.querySelector<HTMLElement>('.tabbar')!;
@@ -84,6 +86,8 @@ function route(): void {
     `<a href="#/${r}"${r === name ? ' aria-current="page"' : ''}>${t(l)}</a>`).join('')}</div>` : '';
   lnav.hidden = g.items.length <= 1;
   app.querySelector<HTMLAnchorElement>('.skip')!.textContent = t(UI.ux.skip);
+  app.querySelector<HTMLElement>('.site-foot')!.innerHTML = `<p>${t(UI.info.footer)}</p>
+    <p><a href="#/about">${t(UI.info.nav)}</a> · <a href="#/about/privacy">${t(UI.info.privacyH)}</a> · <a href="#/about/sources">${t(UI.info.sourcesH)}</a></p>`;
   app.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
   // A fresh <main> per route: listeners a page added to its container never outlive it (or act on a stale CV).
@@ -94,7 +98,7 @@ function route(): void {
   if (page) page(view, arg ? decodeURIComponent(arg) : undefined);
   else view.innerHTML = `<p>${t(UI.notFound)}</p>`;
   const item = g.items.find(([r]) => r === name);
-  document.title = item && name ? `${t(item[1])} · QueueTips` : 'QueueTips';
+  document.title = item && name ? `${t(item[1])} · QueueTips` : `QueueTips · ${t(UI.info.docTitle)}`;
 }
 
 /** Cross-fade between pages where View Transitions are supported; plain swap elsewhere. */

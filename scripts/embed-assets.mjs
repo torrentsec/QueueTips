@@ -21,7 +21,7 @@ export default {
     if (!FILES[path]) path = '/index.html'; // single-page app fallback
     const [type, b64] = FILES[path];
     if (!cache.has(path)) cache.set(path, bytes(b64));
-    const headers = { 'content-type': type, 'x-robots-tag': 'noindex, nofollow',
+    const headers = { 'content-type': type,
       'cache-control': path.startsWith('/assets/') || path.startsWith('/fonts/') ? 'public, max-age=31536000, immutable' : 'no-cache' };
     return new Response(req.method === 'HEAD' ? null : cache.get(path), { headers });
   },
