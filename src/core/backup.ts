@@ -16,7 +16,7 @@ import { normaliseCV, uid } from './model';
 const BACKUP_KIND = 'queuetips-backup';
 const BACKUP_VERSION = 1;
 
-/** Why a backup could not be restored. The builder page turns each code into a message. */
+/** Why a backup could not be restored. The builder currently shows one message for all three. */
 export type BackupProblem = 'not-json' | 'not-backup' | 'no-cvs';
 export class BackupError extends Error {
   constructor(public readonly problem: BackupProblem) {

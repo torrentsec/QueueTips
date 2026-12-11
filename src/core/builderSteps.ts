@@ -6,8 +6,8 @@
  *
  *   country → role → the CV sections in the role's order → layout
  *
- * The section order depends on the role (a graduate-friendly role may put education before
- * experience). Each step counts as "done" once it has the minimum a recruiter would expect,
+ * The section order comes from the role profile (for example, technical roles put skills straight
+ * after the profile). Each step counts as "done" once it has the minimum a recruiter would expect,
  * which drives the ticks on the stepper and the progress bar.
  */
 

@@ -3,7 +3,8 @@
  * ======================================
  *
  * All app text and example content is written once, in British English with pounds. These helpers
- * convert it for the target country: -ise to -ize and colour to color for the US and Canada, and
+ * convert it for the target country (-ise becomes -ize for the US and Canada; -our becomes -or and
+ * -re becomes -er only for the US, since Canada keeps colour and centre), and
  * £ amounts to the local currency using the won rates in each country's standards file
  * (rounded, and marked as approximate: "c. A$2m", "~$1.2M").
  *
@@ -54,7 +55,7 @@ const keepCase = (src: string, out: string): string =>
 const caZe = (g: string): boolean => /(?:is|ys)(?:e|ed|es|ing|er|ers|ation|ations)$/.test(g) || /^programmes?$/.test(g);
 const CA = new Map<string, string>([...PAIRS.filter(([g]) => caZe(g)), ...[...US2GB].filter(([, g]) => !caZe(g))]);
 const mapFor = (s: Spelling): Map<string, string> => (s === 'en-US' ? GB2US : s === 'en-CA' ? CA : US2GB);
-/** A spelling standard's name in both languages, e.g. "British English" / "영국식". */
+/** A spelling standard's name in both languages, as used in "British spelling": "British" / "영국식", "US" / "미국식", "Canadian" / "캐나다식". */
 export const spellingName = (s: Spelling): { en: string; ko: string } =>
   s === 'en-US' ? { en: 'US', ko: '미국식' } : s === 'en-CA' ? { en: 'Canadian', ko: '캐나다식' } : { en: 'British', ko: '영국식' };
 

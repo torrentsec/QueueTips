@@ -29,7 +29,7 @@ export function setAtPath(cv: CV, path: string, value: string): void {
   parentOf(cv, keys)[last] = LINE_LISTS.has(last) ? value.split('\n') : value;
 }
 
-/** Set a true/false value at a dotted path (checkboxes, e.g. "referees.enabled"). */
+/** Set a true/false value at a dotted path (checkboxes, e.g. "experience.0.current"). */
 export function setFlagAtPath(cv: CV, path: string, value: boolean): void {
   const keys = path.split('.');
   const last = keys.pop()!;

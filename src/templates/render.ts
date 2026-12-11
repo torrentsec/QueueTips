@@ -130,7 +130,8 @@ export function renderCV(cv: CVContent, role: RoleProfile, tpl: TemplateDef, lay
       : extrasList([[workRights, p.rightToWork], ['Languages', extras.languages], ['Certifications', extras.certifications], ['Interests', extras.interests], ['References', referencesLine]])),
   };
 
-  // Referees in full, for countries where that is expected (Australia and New Zealand).
+  // Referees in full: shown by default in Australia and New Zealand, and in the UK and Canada when
+  // the person switches them on (refereePlan in core/cvContext.ts decides).
   const refereeSection = referees.list.length ? `<section class="cv-sec cv-referees"><h2>Referees</h2><div class="cv-ref-grid">${referees.list.map((r) => `<div class="cv-entry">
       <div class="cv-role">${esc(r.name)}</div>
       <div>${[r.title, r.organisation].filter(has).map(esc).join(', ')}</div>

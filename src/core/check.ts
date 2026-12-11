@@ -3,8 +3,8 @@
  * =============================================
  *
  * Rules come from four places, so that each kind of advice lives with the data it belongs to:
- *   - content/checker.ts   rules for every CV (contact details, length, dates, …)
- *   - content/countries/*  rules for the target country (US: no photo, résumé length, …)
+ *   - content/checker.ts   rules for every CV (no photo or personal data, contact details, numbers in bullets, …)
+ *   - content/countries/*  rules for the target country (page limit, spelling, work rights, referees)
  *   - content/native.ts    "native standard" rules built from the country's sourced standards
  *   - content/roles/*      rules for the role (a data analyst's CV names their tools, …)
  * plus one rule that runs the language lint over every line (core/lintcheck.ts).

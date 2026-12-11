@@ -2,8 +2,8 @@
  * Published CV guidance for Australia, with sources.
  *
  * Every rule the app enforces for this country should trace back to one of these sources
- * (government careers services, universities, recognised recruiters). The About page and
- * the lint panel link to them so people can read the original advice. lastChecked is the date
+ * (government careers services, universities, recognised recruiters). The About page lists
+ * them so people can read the original advice. lastChecked is the date
  * the link and its content were last reviewed.
  */
 import type { CountryStandards } from '../../types';

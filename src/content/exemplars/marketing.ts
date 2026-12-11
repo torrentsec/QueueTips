@@ -2,7 +2,7 @@
  * Example CVs for marketing roles: the mid-level and senior versions.
  *
  * Each CV is fictional but realistic: a Korean candidate writing for an English-speaking
- * employer, with numbers in every bullet and no Korean-only conventions (photo, age, family).
+ * employer, with numbers in nearly every bullet and no Korean-only conventions (photo, age, family).
  * The graduate and junior versions live in graduate.ts and junior.ts and are merged in
  * index.ts. test/exemplars.check.ts lints every bullet here, so keep it at zero flags.
  */

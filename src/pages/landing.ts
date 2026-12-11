@@ -13,6 +13,7 @@
  */
 
 import { LANDING } from '../content/landing';
+import { EXAMPLE_COUNT } from '../content/exemplars';
 import { UI } from '../content/ui';
 import { esc } from '../core/html';
 import { t } from '../services/i18n';
@@ -28,6 +29,7 @@ const withoutNumber = (heading: string): string => heading.replace(/^\d+\.\s*/, 
 /** Draw the home page into `el` and wire up the country and role pickers. */
 export function renderLanding(el: HTMLElement): void {
   const cv = store.getActive();
+  // The hero picture is decorative (aria-hidden): the person's own CV, or a sample while theirs is still mostly empty.
   const diffRows = LANDING.diffs.map((d) =>
     `<tr><td>${esc(t(d.korean))}</td><td>${esc(t(d.uk))}</td></tr>`).join('');
 
@@ -40,9 +42,8 @@ export function renderLanding(el: HTMLElement): void {
           <a class="btn btn-primary btn-lg" href="#/builder">${t(UI.start)}</a>
           <a class="btn btn-lg" href="#/import">${t(UI.importLink)}</a>
         </div>
-        <p class="small"><a href="#/examples">${t(UI.ex.link)} →</a></p>
+        <p class="small"><a href="#/examples">${t(UI.ex.link).replace('{n}', String(EXAMPLE_COUNT))} →</a></p>
       </div>
-      <!-- Decorative: the person's own CV, or a sample while theirs is still mostly empty. -->
       <div class="hero-art" aria-hidden="true"><div class="sheet">${renderFor(cv, { sampleIfSparse: true })}</div></div>
     </section>
     <section class="pick"><h2><span class="num">1</span>${withoutNumber(t(UI.pickCountry))}</h2><p class="muted small">${t(UI.countryIntro)}</p>${countryGrid(cv.countryId)}</section>

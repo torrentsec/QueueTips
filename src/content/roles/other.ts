@@ -1,3 +1,9 @@
+/**
+ * Role profile for general roles: the "Other" choice.
+ *
+ * Used when no specific role fits, and as the fallback for unknown role ids. Its advice and
+ * keywords are deliberately generic. Built with defineRole() (./define.ts).
+ */
 import { defineRole } from './define';
 
 /** Generic profile: the fallback when the user picks "Other". */
