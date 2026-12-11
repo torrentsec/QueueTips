@@ -2,7 +2,7 @@ import { LANDING } from '../content/landing';
 import { UI } from '../content/ui';
 import { esc, t } from '../lib/i18n';
 import * as store from '../lib/store';
-import { countryGrid, roleGrid, setStep } from './builder';
+import { countryGrid, firstSection, roleGrid, setStep } from './builder';
 import { renderFor } from '../lib/active';
 
 export function renderLanding(el: HTMLElement): void {
@@ -21,7 +21,8 @@ export function renderLanding(el: HTMLElement): void {
       <div class="hero-art" aria-hidden="true"><div class="sheet">${renderFor(store.getActive(), { sampleIfBlank: true })}</div></div>
     </section>
     <section class="pick"><h2><span class="num">1</span>${t(UI.pickCountry).replace(/^\d+\.\s*/, '')}</h2><p class="muted small">${t(UI.countryIntro)}</p>${countryGrid(store.getActive().countryId)}</section>
-    <section class="pick"><h2><span class="num">2</span>${t(UI.pickRole).replace(/^\d+\.\s*/, '')}</h2><p class="muted small">${t(UI.roleIntro)}</p>${roleGrid(store.getActive().roleId)}</section>
+    <section class="pick"><h2><span class="num">2</span>${t(UI.pickRole).replace(/^\d+\.\s*/, '')}</h2><p class="muted small">${t(UI.roleIntro)}</p>${roleGrid(store.getActive().roleId)}
+      ${store.getActive().roleId ? `<div class="actions"><a class="btn btn-primary btn-lg" href="#/builder" id="go">${t(UI.ux.continueRole)} →</a></div>` : ''}</section>
     <table class="diff">
       <thead><tr><th>${t(UI.diffKorean)}</th><th>${t(UI.diffUk)}</th></tr></thead>
       <tbody>${rows}</tbody>
@@ -37,7 +38,9 @@ export function renderLanding(el: HTMLElement): void {
     const cv = store.getActive();
     cv.roleId = b.dataset.role;
     store.save(cv, true);
-    setStep('layout');
-    location.hash = '#/builder';
+    setStep(firstSection(cv));
+    renderLanding(el);
+    el.querySelector<HTMLElement>('#go')?.focus({ preventScroll: true });
   }));
+  el.querySelector('#go')?.addEventListener('click', () => setStep(firstSection(store.getActive())));
 }
