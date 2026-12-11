@@ -1,14 +1,119 @@
 # QueueTips
 
-**English** — A small site that helps Koreans write CVs/résumés for the UK, US, Canada, Australia and New Zealand. Pick a country and a role, and the builder, prompts, checker, phrase bank and guides all adapt. It has 8 layouts, a cover letter builder, PDF (print) and Word (.docx) export, plus interview, phone-screen and LinkedIn kits. Output is held to a native standard: an inline lint flags translated or Konglish phrasing with one-tap native rewrites (tense, country spelling, date format, won→local currency), the checker adds country-specific native checks (market job titles, no "English (fluent)" or TOEIC, GPA scale, employer context), every AI prompt speaks as a local hiring manager and ends with a native read-through, and each role has mid-level and senior exemplar CVs. No backend, no accounts, no AI API: all data stays in your browser's localStorage, with a JSON backup. The site is free, has no cookies or analytics, and can be found by search engines.
+**Korean CVs, rebuilt for the UK, US, Canada, Australia and New Zealand.**
+영국·미국·캐나다·호주·뉴질랜드에 지원하는 한국인을 위한 CV·레쥬메 작성 도구.
 
-**한국어** — 영국·미국·캐나다·호주·뉴질랜드에 지원하는 한국인을 위한 CV/레쥬메 작성 사이트입니다. 국가와 직무를 고르면 작성 도구, AI 프롬프트, 점검 기능, 표현 모음, 가이드가 모두 그에 맞게 바뀝니다. 레이아웃 8종, 커버레터 작성, PDF(인쇄)·Word(.docx) 내보내기, 면접·전화 면접·LinkedIn 도구를 제공합니다. 결과물은 현지 원어민 수준을 목표로 합니다. 입력란 아래에서 번역투·콩글리시 표현을 바로 찾아 자연스러운 표현으로 고쳐 주고(시제, 국가별 철자, 날짜 형식, 원화→현지 통화 환산), 점검 기능은 국가별 원어민 기준(현지 직함, "English (fluent)"·토익 표기 금지, 학점 만점 기준, 한국 회사 소개)을 확인합니다. AI 프롬프트는 현지 채용 담당자 관점으로 작성되고 마지막에 원어민 최종 점검 프롬프트가 있으며, 직무마다 중간급·시니어 예시 CV가 있습니다. 서버·계정·AI API가 없으며 모든 데이터는 브라우저(localStorage)에만 저장되고 JSON으로 백업할 수 있습니다. 무료이며 쿠키나 방문 분석이 없고, 검색엔진에서 찾을 수 있습니다.
+Live: **https://queuetips.stunt-cape-revoke.workers.dev**
 
-| | English | 한국어 |
-|---|---|---|
-| Live / 사이트 | https://queuetips.stunt-cape-revoke.workers.dev | https://queuetips.stunt-cape-revoke.workers.dev |
-| Run locally / 로컬 실행 | `npm install && npm run dev` (`npm run build` typechecks first) | `npm install && npm run dev` (`npm run build`는 타입 검사 후 빌드) |
-| Deploy / 배포 | `npm run deploy` (Cloudflare Worker with static assets from `dist/`); behind a proxy that blocks asset uploads, use `npm run deploy:embed` | `npm run deploy` (`dist/` 정적 자산을 쓰는 Cloudflare Worker). 프록시 때문에 자산 업로드가 막히면 `npm run deploy:embed` |
-| Test / 테스트 | `npm test` (lint engine on 30 Konglish/translated sentences) | `npm test` (번역투 문장 30개로 lint 엔진 검사) |
-| Content / 콘텐츠 | `src/content/` (countries, roles, prompts, guides, rules, `standards/` with sources, `exemplars/`); templates in `src/templates/` | `src/content/` (국가, 직무, 프롬프트, 가이드, 규칙, 출처가 달린 `standards/`, 예시 CV `exemplars/`), 템플릿은 `src/templates/` |
-| License / 라이선스 | MIT (see `LICENSE`); fonts under SIL OFL 1.1 | MIT (`LICENSE` 참고), 폰트는 SIL OFL 1.1 |
+QueueTips takes a Korean job seeker from a Korean 이력서 to a CV that reads as if a local wrote it. It does more than translate. It explains Korean employers, swaps grades for market job titles, turns duty lists into achievements with numbers, and checks each line against the target country's conventions. Everything runs in the browser: no account, no server, no AI API, and the CV never leaves the device.
+
+> 한국 이력서를 현지 채용 담당자가 기대하는 CV로 바꿔 줍니다. 단순 번역이 아니라 한국 회사 설명, 현지 직함, 숫자가 있는 성과 문장, 국가별 표기 규칙까지 맞춥니다. 계정·서버·AI API 없이 브라우저 안에서만 동작하며, 내용은 내 기기 밖으로 나가지 않습니다.
+
+---
+
+## Why it exists
+
+Korean and Anglophone CVs follow different rules. A Korean 이력서 lists a photo, birth date, 직급, TOEIC score and a list of duties (담당 업무). A UK or US recruiter expects no personal details, a market job title, a right-to-work line, English shown by the writing itself, and bullets that start with a verb and end with a result. Machine translation keeps the Korean shape and adds Konglish. General CV builders don't know what 대리, 수료 or 전문학사 mean, or that Samsung SDS needs a one-line explanation.
+
+QueueTips encodes that knowledge as rules, word lists and examples, each cited to a public source per country.
+
+## What it does
+
+The site is organised around four tasks, each with its own section in the navigation.
+
+### Make · 만들기
+| Feature | What it does |
+|---|---|
+| **CV builder** | Step-by-step editor with a live A4 preview. 8 layouts (Classic, Modern, Compact, Tech, Consultant, Graduate, Sidebar, Editorial), 5 accent colours, 3 densities. Multiple CV versions per person. |
+| **Korean CV import** | Paste a Korean 이력서. It finds the name, contact details, jobs, education, languages and certificates, then reports what it **left out** (photo, age, military details, TOEIC), what it **translated** (직급 → title, 학과 → degree, 50+ employers with a one-line explanation, 30 universities) and what is **still to do**. It never claims a degree that wasn't completed (중퇴, 수료, 재학). |
+| **Romanised names** | Revised Romanisation with the spellings Koreans actually use in passports (김지우 → Ji-woo Kim, 남궁민수 → Min-soo Namgung). |
+| **Cover letters** | Builder tied to the CV and the job advert. |
+| **Example CVs** | 44 complete CVs for Korean applicants: 11 roles × 4 levels (graduate 신입, junior 1–3 years, mid-level, senior). They show believable Korean career timelines, military service and honest visa lines. |
+
+### Polish · 다듬기
+| Feature | What it does |
+|---|---|
+| **Inline native lint** | Flags translated and Konglish phrasing as you type, with one-tap rewrites: weak openers ("Responsible for"), tense (past for previous jobs, present for the current one), country spelling, date format, won → local currency, register, missing numbers. |
+| **CV check** | A full review with country-specific checks: market job titles, no "English (fluent)" or TOEIC, GPA with its scale, employer context, length, right-to-work line. |
+| **Bullet rewriter** | Turns one duty line (Korean or English) into an achievement bullet, step by step: verb, what, scale, method, result, money. Rule-based, not AI. Your words go in, and come out in the right shape. |
+| **Keyword match** | Paste a job advert to see which of its skills, tools and qualifications the CV already uses, as an applicant tracking system would. Computed on the device. |
+| **AI prompts** | Copy-ready prompts for any chatbot, each written as a local hiring manager would ask and ending with a native read-through. |
+| **Phrase bank** | Korean duty phrases paired with native English bullets, plus every bullet from the example CVs, searchable in either language. |
+
+### Prepare · 준비하기
+Interview question kits per role (behavioural, technical, case), phone-screen scripts, LinkedIn headline and About section builders, and guides that explain how a CV abroad differs from a Korean 이력서 and how to present Korean qualifications.
+
+### Everywhere
+- **Five countries.** Picking a country changes spelling (organise/organize), CV vs résumé, page length, currency, date format, right-to-work options and checks. Each rule cites its source, such as the National Careers Service, GOV.UK or Job Bank Canada (see the About page on the site).
+- **Bilingual interface.** Korean and English throughout, switchable at any time.
+- **Export.** PDF (print) and Word (.docx), with text that applicant tracking systems can read.
+- **Privacy by design.** Data lives in `localStorage`, with a JSON backup and restore and a one-click "delete everything" that also stops other open tabs from saving it back. No cookies, analytics or third-party requests.
+- **Accessible and mobile-first.** Semantic HTML, keyboard support, visible focus, reduced-motion support, light and dark themes, and layouts tested down to 320px wide.
+
+## Architecture
+
+| | |
+|---|---|
+| Stack | Vite + TypeScript, no framework. Hash routing (`#/builder`, `#/rewrite/2.1`, …). |
+| Data | `localStorage`: `qt:v1` (CV versions), `qt:lang`, `qt:wiped`. Autosaves after 400 ms. |
+| Hosting | Static files served by a Cloudflare Worker. No backend, database or secrets. |
+| Dependencies | One runtime dependency (`docx` for Word export). Self-hosted fonts. |
+
+```
+src/
+  main.ts              navigation, router, footer
+  types.ts             shared types: the contract between content and UI
+  style.css            app styles (OKLCH tokens, light/dark, print)
+  lib/                 engines with no UI
+    lint.ts            native-English lint (rules switched on per country)
+    parse.ts           Korean CV → structured CV, with an import report
+    romanise.ts        Korean name romanisation
+    rewrite.ts         duty → achievement bullet builder
+    keywords.ts        job advert keyword extraction and matching
+    store.ts           CV versions, autosave, backup, delete
+    spelling.ts, verbs.ts, money.ts, i18n.ts, ...
+  content/             everything a non-developer may want to edit
+    countries/         country settings (spelling, currency, visas)
+    standards/         per-country rules, each with its public source
+    roles/             11 roles: titles, skills, phrase banks, interview kits
+    exemplars/         the 44 example CVs
+    korean.ts          직급, departments, employers, universities, majors, certificates
+    lint.ts            Konglish and weak-phrase patterns
+    ui.ts              every interface string in Korean and English
+  pages/               one file per screen
+  templates/           the 8 CV layouts and the shared renderer
+test/                  engine tests and the example CV check
+scripts/               deploy helper
+DECISIONS.md           one line per product and design decision, with the reason
+```
+
+## Development
+
+```bash
+npm install
+npm run dev          # local server with hot reload
+npm run build        # type-check, then build to dist/
+npm test             # lint, keyword, import and rewriter tests
+```
+
+Check that every example CV passes the native lint for UK and US English:
+
+```bash
+npx esbuild test/exemplars.check.ts --bundle --platform=node --format=esm \
+  --loader:.css=empty --outfile=.embed/ex.mjs && node .embed/ex.mjs
+```
+
+**Editing content.** Most improvements are content changes in `src/content/`, not code changes. New Korean employers, 직급 or certificates go in `korean.ts`. New Konglish patterns go in `lint.ts`, and each needs a test sentence in `test/lint.test.ts`. A new country rule goes in `standards/<country>.ts` with its source URL; a rule with no source is not applied. Interface text goes in `ui.ts` and always needs both languages.
+
+## Deploy
+
+```bash
+npm run deploy         # build, then wrangler deploy (Worker + static assets from dist/)
+npm run deploy:embed   # same, with the assets embedded in the Worker (for networks that block asset uploads)
+```
+
+Wrangler reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the environment. They are never committed.
+
+## Licence
+
+Proprietary. Copyright © 2026 torrentsec. All rights reserved. See [`LICENSE`](LICENSE). Using the hosted website for your own job search is permitted. Copying, redistributing or reusing the code or content needs written permission. Fonts and npm dependencies keep their own licences.

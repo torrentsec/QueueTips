@@ -96,3 +96,5 @@
 - At executive level the current employers are fictional, so no real company appears to have a made-up director; earlier roles may name real Korean employers.
 - Junior and executive examples show honest right-to-work lines, including "will need Skilled Worker visa sponsorship", because many Korean applicants do.
 - Executive example CVs removed at the owner's request: people at that level know what they are doing or have better advice, so the gallery stops at senior (44 CVs).
+- Licence changed from MIT to proprietary (all rights reserved) because the owner intends to commercialise; copies taken under MIT before 11 Dec 2026 keep those terms.
+- README rewritten as product and developer documentation: what it does, architecture, content editing, deploy and licence.
