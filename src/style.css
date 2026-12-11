@@ -156,5 +156,13 @@ dialog::backdrop { background: rgba(0,0,0,.3); }
   .builder { display: block; }
   .preview-wrap { position: static; max-height: none; overflow: visible; }
   .sheet { zoom: 1; width: auto; min-height: 0; padding: 0; margin: 0; box-shadow: none; }
-  .page:not(.page-builder) > * { display: none; }
+  .page:not(.page-builder):not(.page-cover) > .no-print, .page:not(.page-builder):not(.page-cover) > * { display: none; }
 }
+
+/* toolkit */
+.check { display: flex; gap: .4rem; align-items: flex-start; font-size: .9rem; margin: .2rem 0; }
+.field.check { align-self: end; }
+.copyblock { display: flex; gap: .5rem; align-items: flex-start; margin: .3rem 0 .7rem; }
+.copyblock textarea { flex: 1; font-size: .85rem; }
+.wr { list-style: none; padding: 0; } .wr li { margin: .3rem 0; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.bad { color: var(--bad); font-weight: 600; }

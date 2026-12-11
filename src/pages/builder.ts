@@ -1,14 +1,17 @@
 import { UI } from '../content/ui';
 import { esc, t } from '../lib/i18n';
 import * as store from '../lib/store';
-import type { Bi, CV, RoleProfile, SectionKey } from '../types';
+import type { Bi, CV, Referee, RoleProfile, SectionKey } from '../types';
 import { ROLES } from '../content/roles';
 import { TEMPLATES } from '../templates';
 import { ACCENTS } from '../templates/accents';
-import { estimatePages, layoutOf, renderFor, roleOf, templateOf } from '../lib/active';
+import { countryOf, estimatePages, layoutOf, recommendedTemplates, renderFor, roleOf, templateOf } from '../lib/active';
+import { COUNTRIES } from '../content/countries';
+import { ENGLISH_TASKS, ENGLISH_TESTS, ENGLISH_UI, TITLE_UI, englishLevel, englishLine, gradesFor, suggestTitles } from '../content/toolkit';
+import { L } from '../lib/i18n';
 
-type Step = 'role' | SectionKey | 'layout';
-let step: Step = 'role';
+type Step = 'country' | 'role' | SectionKey | 'layout';
+let step: Step = 'country';
 /** Open the builder on a given step (used by the landing page role picker). */
 export const setStep = (s: Step): void => { step = s; };
 const en = (s: string): Bi => ({ en: s, ko: s });
@@ -32,12 +35,26 @@ function setPath(cv: CV, path: string, value: string): void {
   obj[last] = last === 'bullets' || last === 'skills' ? value.split('\n') : value;
 }
 
+function setBool(cv: CV, path: string, value: boolean): void {
+  const keys = path.split('.');
+  const last = keys.pop()!;
+  let obj = cv as unknown as Record<string, unknown>;
+  for (const k of keys) obj = obj[k] as Record<string, unknown>;
+  obj[last] = value;
+}
+
 function entryTools(kind: string, i: number, n: number): string {
   return `<div class="entry-tools">
     <button type="button" class="btn btn-sm" data-act="up" data-kind="${kind}" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="${t(UI.up)}">↑</button>
     <button type="button" class="btn btn-sm" data-act="down" data-kind="${kind}" data-i="${i}" ${i === n - 1 ? 'disabled' : ''} aria-label="${t(UI.down)}">↓</button>
     <button type="button" class="btn btn-sm btn-danger" data-act="remove" data-kind="${kind}" data-i="${i}">${t(UI.removeEntry)}</button>
   </div>`;
+}
+
+/** Country picker grid (also used on the landing page). */
+export function countryGrid(selected: string | undefined): string {
+  return `<div class="role-grid">${COUNTRIES.map((c) => `<button type="button" class="role-card" data-country="${c.id}" aria-pressed="${c.id === (selected ?? 'uk')}">
+    <strong>${esc(t(c.name))}</strong><span>${esc(c.docName)} · ${c.typicalPages}p · ${c.spelling}</span></button>`).join('')}</div>`;
 }
 
 /** Role picker grid (also used on the landing page). */
@@ -49,15 +66,16 @@ export function roleGrid(selected: string | undefined): string {
 function roleHelp(role: RoleProfile, s: SectionKey): string {
   switch (s) {
     case 'profile': return `<div class="tip"><h4>${t(UI.profileTips)}</h4><p>${esc(t(role.profileGuidance))}</p>
-      <details class="help"><summary>${t(UI.examples)}</summary>${role.exampleProfiles.map((x) => `<p class="small">${esc(x)}</p>`).join('')}</details></div>`;
+      <details class="help"><summary>${t(UI.examples)}</summary>${role.exampleProfiles.map((x) => `<p class="small">${esc(L(x))}</p>`).join('')}</details></div>`;
     case 'experience': return `<div class="tip"><details class="help" open><summary>${t(UI.bulletPairsH)}</summary>
-        <table class="pairs">${role.bulletPairs.map((b) => `<tr><td>${esc(b.before)}</td><td>→</td><td>${esc(b.after)}</td></tr>`).join('')}</table></details>
+        <table class="pairs">${role.bulletPairs.map((b) => `<tr><td>${esc(b.before)}</td><td>→</td><td>${esc(L(b.after))}</td></tr>`).join('')}</table></details>
       <details class="help"><summary>${t(UI.titleMapH)}</summary>
-        <table class="pairs">${role.titleMap.map((m) => `<tr><td>${esc(m.ko)}</td><td>→</td><td><strong>${esc(m.uk)}</strong>${m.note ? ` <span class="muted">${esc(m.note)}</span>` : ''}</td></tr>`).join('')}</table></details>
-      <details class="help"><summary>${t(UI.verbsH)} · ${t(UI.metricsH)}</summary><p class="small">${esc(role.actionVerbs.join(', '))}</p>${list(role.metrics)}</details></div>`;
+        <table class="pairs">${role.titleMap.map((m) => `<tr><td>${esc(m.ko)}</td><td>→</td><td><strong>${esc(L(m.uk))}</strong>${m.note ? ` <span class="muted">${esc(m.note)}</span>` : ''}</td></tr>`).join('')}</table></details>
+      <p class="small"><a href="#/phrases">${t(UI.phraseLink)}</a></p>
+      <details class="help"><summary>${t(UI.verbsH)} · ${t(UI.metricsH)}</summary><p class="small">${esc(L(role.actionVerbs.join(', ')))}</p>${list(role.metrics.map(L))}</details></div>`;
     case 'skills': return `<div class="tip"><h4>${t(UI.taxonomyH)}</h4>${role.skillsTaxonomy.map((g) =>
         `<p class="small"><strong>${esc(g.name)}</strong></p><div class="chips">${g.items.map((i) => `<button type="button" class="chip" data-skill="${esc(i)}">+ ${esc(i)}</button>`).join('')}</div>`).join('')}
-      <details class="help"><summary>${t(UI.keywordsH)}</summary><p class="small">${esc(role.ukKeywords.join(', '))}</p></details></div>`;
+      <details class="help"><summary>${t(UI.keywordsH)}</summary><p class="small">${esc(L(role.ukKeywords.join(', ')))}</p></details></div>`;
     default: return '';
   }
 }
@@ -66,6 +84,12 @@ function stepForm(cv: CV, role: RoleProfile): string {
   const p = cv.profile;
   const ph = role.placeholders;
   switch (step) {
+    case 'country': {
+      const c = countryOf(cv);
+      return `<h2>${t(UI.countryQ)}</h2><p class="muted small">${t(UI.countryIntro)}</p>${countryGrid(cv.countryId)}
+        <div class="tip"><h4>${esc(t(c.name))}: ${esc(c.docName)}, ${esc(c.typicalPages)} ${t(UI.pagesNow)}, ${c.spelling}</h4><p>${esc(t(c.personalDetails))}</p>
+        <ul>${c.guideNotes.map((n) => `<li>${esc(t(n))}</li>`).join('')}</ul></div>`;
+    }
     case 'role': return `<h2>${t(UI.roleQ)}</h2><p class="muted small">${t(UI.roleIntro)}</p>${roleGrid(cv.roleId)}`;
     case 'layout': return layoutForm(cv);
     case 'profile': return `${roleHelp(role, 'profile')}<div class="grid2">
@@ -75,6 +99,7 @@ function stepForm(cv: CV, role: RoleProfile): string {
         ${field('profile.github', p.github, UI.github)}${field('profile.portfolio', p.portfolio, UI.portfolio)}
       </div>
       ${field('profile.rightToWork', p.rightToWork, UI.rightToWork, { ph: UI.rightToWorkPh })}
+      ${workRightsHelp(cv)}
       ${field('profile.summary', p.summary, UI.summary, { area: 5, ph: en(ph.summary) })}`;
     case 'experience': return roleHelp(role, 'experience') + cv.experience.map((e, i) => `<fieldset class="entry">
         <legend>${esc(e.title || e.employer || `#${i + 1}`)}</legend>${entryTools('experience', i, cv.experience.length)}
@@ -83,6 +108,8 @@ function stepForm(cv: CV, role: RoleProfile): string {
           ${field(`experience.${i}.location`, e.location, UI.location)}<div class="grid2">
           ${field(`experience.${i}.start`, e.start, UI.startDate)}${field(`experience.${i}.end`, e.end, UI.endDate)}</div>
         </div>
+        ${titleHelper(cv, role, i)}
+        ${field(`experience.${i}.scope`, e.scope, TITLE_UI.scope, { ph: TITLE_UI.scopePh })}
         ${field(`experience.${i}.employerNote`, e.employerNote, UI.employerNote, { ph: UI.employerNotePh })}
         ${field(`experience.${i}.bullets`, e.bullets.join('\n'), UI.bullets, { area: 5, ph: en(ph.bullets) })}
       </fieldset>`).join('') + `<button type="button" class="btn" data-act="add" data-kind="experience">${t(UI.addExperience)}</button>`;
@@ -96,9 +123,61 @@ function stepForm(cv: CV, role: RoleProfile): string {
         ${field(`education.${i}.details`, e.details, UI.details, { area: 2 })}
       </fieldset>`).join('') + `<button type="button" class="btn" data-act="add" data-kind="education">${t(UI.addEducation)}</button>`;
     case 'skills': return roleHelp(role, 'skills') + field('skills', cv.skills.join('\n'), UI.skills, { area: 10, ph: en(ph.skills) });
-    case 'extras': return ['languages', 'certifications', 'interests', 'references'].map((k) =>
-      field(`extras.${k}`, cv.extras[k as keyof CV['extras']], UI[k as 'languages'], { area: 2 })).join('');
+    case 'extras': return englishHelper(cv) + ['languages', 'certifications', 'interests', 'references'].map((k) =>
+      field(`extras.${k}`, cv.extras[k as keyof CV['extras']], UI[k as 'languages'], { area: 2 })).join('') + refereesForm(cv);
   }
+}
+
+function workRightsHelp(cv: CV): string {
+  const c = countryOf(cv);
+  return `<details class="help"><summary>${t(UI.workRightsH)}</summary><p class="muted small">${t(UI.noLegal)}</p>
+    <ul class="wr">${c.workRights.map((w) => `<li><button type="button" class="chip" data-wr="${esc(w.template)}">${esc(t(w.label))}</button>
+      <a href="${esc(w.link.url)}" target="_blank" rel="noopener">${esc(t(w.link.label))}</a>
+      <span class="muted small">${t(UI.lastChecked)} ${esc(w.link.lastChecked)}${w.link.verified ? '' : ` · ${t(UI.unverified)}`}</span></li>`).join('')}</ul>
+    <p class="small"><strong>${t(UI.sponsorshipH)}</strong> ${esc(t(c.sponsorship))}</p></details>`;
+}
+
+function titleHelper(cv: CV, role: RoleProfile, i: number): string {
+  const e = cv.experience[i];
+  const grade = e.grade ?? '';
+  const sugg = grade ? suggestTitles(role, grade, !!e.managedPeople) : [];
+  return `<div class="grid2">
+      <label class="field"><span>${t(TITLE_UI.grade)}</span><select data-f="experience.${i}.grade"><option value="">—</option>${gradesFor(role).map((g) =>
+        `<option${g === grade ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select></label>
+      <label class="field check"><input type="checkbox" data-bool="experience.${i}.managedPeople"${e.managedPeople ? ' checked' : ''}> <span>${t(TITLE_UI.managed)}</span></label>
+    </div>
+    ${sugg.length ? `<p class="small">${t(TITLE_UI.suggest)}</p><div class="chips">${sugg.map((x) =>
+      `<button type="button" class="chip" data-title="${i}" data-value="${esc(L(x))}">${esc(L(x))}</button>`).join('')}</div>
+      ${e.managedPeople ? '' : `<p class="muted small">${t(TITLE_UI.icNote)}</p>`}` : ''}`;
+}
+
+function englishHelper(cv: CV): string {
+  const en = cv.english ?? { test: '', score: '', tasks: [] };
+  const lvl = englishLevel(en.tasks);
+  const line = englishLine(lvl.label, en.test, en.score);
+  return `<fieldset class="entry"><legend>${t(ENGLISH_UI.title)}</legend>
+    <div class="grid2"><label class="field"><span>${t(ENGLISH_UI.test)}</span><select data-en="test">${ENGLISH_TESTS.map((x) =>
+      `<option value="${x}"${x === en.test ? ' selected' : ''}>${x || '—'}</option>`).join('')}</select></label>
+      <label class="field"><span>${t(ENGLISH_UI.score)}</span><input data-en="score" value="${esc(en.score)}"></label></div>
+    <p class="small">${t(ENGLISH_UI.tasks)}</p>${ENGLISH_TASKS.map((k) =>
+      `<label class="check"><input type="checkbox" data-en-task="${k.id}"${en.tasks.includes(k.id) ? ' checked' : ''}> ${esc(t(k.label))}</label>`).join('')}
+    <p class="small">${t(ENGLISH_UI.suggested)}: <strong>${esc(line)}</strong> <span class="muted">(${esc(lvl.ko)})</span>
+      <button type="button" class="btn btn-sm" data-en-use="${esc(line)}">${t(ENGLISH_UI.use)}</button></p>
+    <p class="muted small">${t(ENGLISH_UI.why)}</p></fieldset>`;
+}
+
+function refereesForm(cv: CV): string {
+  const c = countryOf(cv);
+  if (c.referees === 'omit') return `<p class="muted small">${t(UI.refOmit)}</p>`;
+  const r = cv.referees ?? { list: [] };
+  const on = r.enabled ?? c.referees === 'with-contacts';
+  const F: [keyof Referee, Bi][] = [['name', UI.refName], ['title', UI.jobTitle], ['organisation', UI.employer], ['relationship', UI.refRel], ['email', UI.email], ['phone', UI.phone]];
+  return `<fieldset class="entry"><legend>${t(UI.referees)}</legend>
+    <label class="check"><input type="checkbox" data-ref-on${on ? ' checked' : ''}> ${t(UI.refShow)}</label>
+    <p class="muted small">${t(c.referees === 'with-contacts' ? UI.refHintOn : UI.refHintOff)}</p>
+    ${on ? r.list.map((x, i) => `<div class="grid2">${F.map(([k, lab]) => field(`referees.list.${i}.${k}`, x[k], lab)).join('')}</div>
+      <button type="button" class="btn btn-sm btn-danger" data-ref-del="${i}">${t(UI.removeEntry)}</button>`).join('<hr>') +
+      `<p><button type="button" class="btn btn-sm" data-ref-add>${t(UI.refAdd)}</button></p>` : ''}</fieldset>`;
 }
 
 /** Template gallery: live thumbnails (user data, or role sample when blank), recommended first. */
@@ -106,7 +185,7 @@ function layoutForm(cv: CV): string {
   const role = roleOf(cv);
   const layout = layoutOf(cv);
   const tpl = templateOf(cv);
-  const rec = role.recommendedTemplates;
+  const rec = recommendedTemplates(cv);
   const sorted = [...TEMPLATES].sort((a, b) => (rec.indexOf(a.id) + 1 || 99) - (rec.indexOf(b.id) + 1 || 99));
   const cards = sorted.map((tp) => `<button type="button" class="tpl-card" data-tpl="${tp.id}" aria-pressed="${tp.id === tpl.id}">
       <div class="thumb"><div class="sheet">${renderFor(cv, { tpl: tp, sampleIfBlank: true })}</div></div>
@@ -127,9 +206,10 @@ function layoutForm(cv: CV): string {
 
 function pageInfo(cv: CV): string {
   const n = estimatePages(cv);
-  const over = n > 2;
+  const max = countryOf(cv).maxPages;
+  const over = n > max;
   return `<div class="pagecount no-print${over ? ' over' : ''}" id="pagecount">~${n} ${t(UI.pagesNow)}
-    ${over ? `<span>${t(UI.overTwo)}</span>${templateOf(cv).id !== 'compact' ? `<button type="button" class="btn btn-sm" data-tpl="compact">${t(UI.useCompact)}</button>` : ''}` : ''}</div>`;
+    ${over ? `<span>${t(UI.overTwo).replace(/\{max\}/g, String(max))}</span>${templateOf(cv).id !== 'compact' ? `<button type="button" class="btn btn-sm" data-tpl="compact">${t(UI.useCompact)}</button>` : ''}` : ''}</div>`;
 }
 
 function download(name: string, text: string, type: string): void {
@@ -142,15 +222,15 @@ function download(name: string, text: string, type: string): void {
 async function exportWord(cv: CV): Promise<void> {
   try {
     const { downloadDocx } = await import('../export/docx');
-    await downloadDocx(cv, roleOf(cv), templateOf(cv), layoutOf(cv));
+    await downloadDocx(cv, roleOf(cv), templateOf(cv), layoutOf(cv), countryOf(cv));
   } catch (e) { console.error(e); alert(t(UI.wordFail)); }
 }
 
 export function renderBuilder(el: HTMLElement): void {
   const cv = store.getActive();
   const role = roleOf(cv);
-  const steps: Step[] = ['role', ...role.sectionOrder, 'layout'];
-  const label = (s: Step): string => s === 'role' ? t(UI.roleStep) : s === 'layout' ? t(UI.layoutStep) : t(UI.steps[s]);
+  const steps: Step[] = ['country', 'role', ...role.sectionOrder, 'layout'];
+  const label = (s: Step): string => s === 'country' ? t(UI.countryStep) : s === 'role' ? t(UI.roleStep) : s === 'layout' ? t(UI.layoutStep) : t(UI.steps[s]);
   el.innerHTML = `<div class="toolbar no-print">
       <label class="field inline"><span>${t(UI.version)}</span><select id="ver">${store.list().map((c) =>
         `<option value="${c.id}"${c.id === cv.id ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}</select></label>
@@ -167,7 +247,7 @@ export function renderBuilder(el: HTMLElement): void {
       <button class="btn" value="cancel">${t(UI.cancel)}</button><button class="btn btn-primary" value="go">${t(UI.wordGo)}</button></form></dialog>
     <div class="builder">
       <div class="editor no-print">
-        <p class="small">${t(UI.roleNow)}: <strong>${esc(t(role.label))}</strong></p>
+        <p class="small">${t(UI.countryNow)}: <strong>${esc(t(countryOf(cv).name))}</strong> · ${t(UI.roleNow)}: <strong>${esc(t(role.label))}</strong></p>
         <div class="tabs" role="tablist">${steps.map((s) =>
           `<button role="tab" data-step="${s}" aria-selected="${s === step}">${label(s)}</button>`).join('')}</div>
         <p class="muted small">${t(UI.englishOnly)} <span id="saved"></span></p>
@@ -197,9 +277,38 @@ export function renderBuilder(el: HTMLElement): void {
     saved.textContent = `· ${t(UI.saved)}`;
   });
   el.querySelector('.form')!.addEventListener('submit', (ev) => ev.preventDefault());
+  // selects, checkboxes and the English helper commit on change (they also re-render dependent hints)
+  el.querySelector('.form')!.addEventListener('change', (ev) => {
+    const x = ev.target as HTMLInputElement;
+    if (x.dataset.bool) { setBool(cv, x.dataset.bool, x.checked); return commit(); }
+    if (x.tagName === 'SELECT' && x.dataset.f) return commit();
+    if (x.dataset.refOn !== undefined) { cv.referees = { list: [], ...cv.referees, enabled: x.checked }; return commit(); }
+    const en = cv.english ?? (cv.english = { test: '', score: '', tasks: [] });
+    if (x.dataset.en === 'test') { en.test = x.value as typeof en.test; return commit(); }
+    if (x.dataset.en === 'score') { en.score = x.value; return commit(); }
+    if (x.dataset.enTask) { en.tasks = x.checked ? [...en.tasks, x.dataset.enTask] : en.tasks.filter((k) => k !== x.dataset.enTask); return commit(); }
+  });
 
   el.addEventListener('click', (ev) => {
     const tgt = ev.target as HTMLElement;
+    const cBtn = tgt.closest<HTMLElement>('[data-country]');
+    if (cBtn) { cv.countryId = cBtn.dataset.country as CV['countryId']; step = 'role'; return commit(); }
+    const wr = tgt.closest<HTMLElement>('[data-wr]');
+    if (wr) { cv.profile.rightToWork = wr.dataset.wr!; return commit(); }
+    const ti = tgt.closest<HTMLElement>('[data-title]');
+    if (ti) { cv.experience[Number(ti.dataset.title)].title = ti.dataset.value!; return commit(); }
+    const enUse = tgt.closest<HTMLElement>('[data-en-use]');
+    if (enUse) {
+      const lines = cv.extras.languages.split(/\n|,\s*(?=English)/).filter((x) => x.trim() && !/^English\b/i.test(x.trim()));
+      cv.extras.languages = [enUse.dataset.enUse!, ...lines].join('\n');
+      return commit();
+    }
+    if (tgt.closest('[data-ref-add]')) {
+      cv.referees = { ...(cv.referees ?? { list: [] }), list: [...(cv.referees?.list ?? []), { id: store.uid(), name: '', title: '', organisation: '', email: '', phone: '', relationship: '' }] };
+      return commit();
+    }
+    const rd = tgt.closest<HTMLElement>('[data-ref-del]');
+    if (rd && cv.referees) { cv.referees.list.splice(Number(rd.dataset.refDel), 1); return commit(); }
     const roleBtn = tgt.closest<HTMLElement>('[data-role]');
     if (roleBtn) { cv.roleId = roleBtn.dataset.role; step = 'layout'; return commit(); }
     const tplBtn = tgt.closest<HTMLElement>('[data-tpl]');

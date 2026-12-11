@@ -2,7 +2,7 @@ import { LANDING } from '../content/landing';
 import { UI } from '../content/ui';
 import { esc, t } from '../lib/i18n';
 import * as store from '../lib/store';
-import { roleGrid, setStep } from './builder';
+import { countryGrid, roleGrid, setStep } from './builder';
 
 export function renderLanding(el: HTMLElement): void {
   const rows = LANDING.diffs.map((d) =>
@@ -15,12 +15,19 @@ export function renderLanding(el: HTMLElement): void {
         <a class="btn" href="#/import">${t(UI.importLink)}</a>
       </div>
     </section>
-    <section><h2>${t(UI.pickRole)}</h2><p class="muted small">${t(UI.roleIntro)}</p>${roleGrid(store.getActive().roleId)}</section>
+    <section><h2>${t(UI.pickCountry)}</h2><p class="muted small">${t(UI.countryIntro)}</p>${countryGrid(store.getActive().countryId)}</section>
+    <section><h2>2. ${t(UI.pickRole)}</h2><p class="muted small">${t(UI.roleIntro)}</p>${roleGrid(store.getActive().roleId)}</section>
     <table class="diff">
       <thead><tr><th>${t(UI.diffKorean)}</th><th>${t(UI.diffUk)}</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
     <p class="muted small">${t(UI.privacy)}</p>`;
+  el.querySelectorAll<HTMLElement>('[data-country]').forEach((b) => b.addEventListener('click', () => {
+    const cv = store.getActive();
+    cv.countryId = b.dataset.country as typeof cv.countryId;
+    store.save(cv, true);
+    renderLanding(el);
+  }));
   el.querySelectorAll<HTMLElement>('[data-role]').forEach((b) => b.addEventListener('click', () => {
     const cv = store.getActive();
     cv.roleId = b.dataset.role;

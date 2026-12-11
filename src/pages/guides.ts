@@ -1,13 +1,17 @@
 import { GUIDES } from '../content/guides';
 import { UI } from '../content/ui';
 import { esc, t } from '../lib/i18n';
-import { roleOf } from '../lib/active';
+import { countryOf, roleOf } from '../lib/active';
 import { getActive } from '../lib/store';
 
 /** Role-specific UK hiring tips, shown on every guide screen. */
 function roleNotes(): string {
   const role = roleOf(getActive());
-  return `<aside class="tip"><h3>${t(UI.roleTips)}: ${esc(t(role.label))}</h3><ul>${role.guideNotes.map((n) => `<li>${esc(t(n))}</li>`).join('')}</ul>
+  const c = countryOf(getActive());
+  const country = `<aside class="tip"><h3>${esc(t(c.name))}</h3><ul>${c.guideNotes.map((n) => `<li>${esc(t(n))}</li>`).join('')}</ul>
+    <p class="small"><strong>${t(UI.sponsorshipH)}</strong> ${esc(t(c.sponsorship))}</p>
+    <p class="small"><a href="#/builder">${t(UI.pickCountry)}</a> · <a href="#/phone">${t(UI.nav2.phone)}</a></p></aside>`;
+  return country + `<aside class="tip"><h3>${t(UI.roleTips)}: ${esc(t(role.label))}</h3><ul>${role.guideNotes.map((n) => `<li>${esc(t(n))}</li>`).join('')}</ul>
     <p class="small"><a href="#/builder">${t(UI.pickRole)}</a></p></aside>`;
 }
 

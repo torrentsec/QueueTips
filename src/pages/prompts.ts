@@ -1,4 +1,4 @@
-import { roleOf } from '../lib/active';
+import { countryOf, roleOf } from '../lib/active';
 import { UI } from '../content/ui';
 import { esc, t } from '../lib/i18n';
 import { getActive } from '../lib/store';
@@ -40,7 +40,7 @@ export function renderPrompts(el: HTMLElement): void {
     const btn = card.querySelector<HTMLButtonElement>('.p-copy')!;
     const update = (): void => {
       if (inp) inputs[def.id] = inp.value;
-      try { out.value = def.build(cv, inputs[def.id] ?? ''); } catch { out.value = ''; }
+      try { out.value = def.build(cv, inputs[def.id] ?? '', { country: countryOf(cv) }); } catch { out.value = ''; }
     };
     if (inp) { inp.value = inputs[def.id] ?? ''; inp.addEventListener('input', update); }
     btn.addEventListener('click', async () => {

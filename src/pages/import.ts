@@ -2,7 +2,7 @@ import { IMPORT_FLAGS } from '../content/importFlags';
 import { UI } from '../content/ui';
 import { esc, t } from '../lib/i18n';
 import { parseKoreanCV } from '../lib/parse';
-import { create, save } from '../lib/store';
+import { getActive, create, save } from '../lib/store';
 import type { ImportFlag } from '../types';
 
 let draft = ''; // keep pasted text across language switches
@@ -44,7 +44,8 @@ export function renderImport(el: HTMLElement): void {
   ta.addEventListener('input', update);
   btn.addEventListener('click', () => {
     const parsed = parseKoreanCV(ta.value);
-    const cv = create(`${t(UI.importedLabel)} ${new Date().toISOString().slice(0, 10)}`, parsed);
+    const prev = getActive();
+    const cv = create(`${t(UI.importedLabel)} ${new Date().toISOString().slice(0, 10)}`, { ...parsed, countryId: prev.countryId, roleId: prev.roleId });
     save(cv, true);
     draft = '';
     location.hash = '#/builder';

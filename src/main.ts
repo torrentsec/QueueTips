@@ -1,5 +1,9 @@
 import './style.css';
-import { getLang, onLangChange, setLang, t } from './lib/i18n';
+import type { Bi } from './types';
+import { getLang, onLangChange, setLang, setTransform, t } from './lib/i18n';
+import { localise } from './lib/spelling';
+import { countryOf } from './lib/active';
+import { getActive } from './lib/store';
 import { UI } from './content/ui';
 import { renderLanding } from './pages/landing';
 import { renderBuilder } from './pages/builder';
@@ -7,17 +11,22 @@ import { renderImport } from './pages/import';
 import { renderPrompts } from './pages/prompts';
 import { renderCheck } from './pages/check';
 import { renderGuides } from './pages/guides';
+import { renderInterview, renderLinkedin, renderPhone, renderPhrases } from './pages/toolkit';
+import { renderCoverPage } from './pages/cover';
 
 type Page = (el: HTMLElement, arg?: string) => void;
 const ROUTES: Record<string, Page> = {
   '': renderLanding, builder: renderBuilder, import: renderImport,
   prompts: renderPrompts, check: renderCheck, guides: renderGuides,
+  cover: renderCoverPage, phrases: renderPhrases, interview: renderInterview, phone: renderPhone, linkedin: renderLinkedin,
 };
-const NAV: [string, keyof typeof UI.nav][] = [
-  ['#/', 'home'], ['#/builder', 'builder'], ['#/import', 'import'],
-  ['#/prompts', 'prompts'], ['#/check', 'check'], ['#/guides', 'guides'],
+const NAV: [string, Bi][] = [
+  ['#/', UI.nav.home], ['#/builder', UI.nav.builder], ['#/cover', UI.nav2.cover], ['#/import', UI.nav.import],
+  ['#/prompts', UI.nav.prompts], ['#/phrases', UI.nav2.phrases], ['#/check', UI.nav.check],
+  ['#/interview', UI.nav2.interview], ['#/linkedin', UI.nav2.linkedin], ['#/guides', UI.nav.guides],
 ];
 
+setTransform((text, lang) => localise(text, countryOf(getActive()), lang));
 const app = document.getElementById('app')!;
 app.innerHTML = `<header class="site-head no-print">
   <a class="brand" href="#/">QueueTips</a>
@@ -37,7 +46,7 @@ function route(): void {
   const page = ROUTES[name];
   nav.innerHTML = NAV.map(([href, key]) => {
     const active = href === `#/${name}` || (href === '#/' && !name);
-    return `<a href="${href}"${active ? ' aria-current="page"' : ''}>${t(UI.nav[key])}</a>`;
+    return `<a href="${href}"${active ? ' aria-current="page"' : ''}>${t(key)}</a>`;
   }).join('');
   app.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
