@@ -6,7 +6,7 @@
  * shows a review of what will happen, and "Create" turns it into a new English CV version.
  *
  * Flow:
- *   1. A file is read on the device (core/files) and its text goes into the paste box.
+ *   1. A file is read on the device (services/cvFile.ts) and its text goes into the paste box.
  *      Nothing is uploaded anywhere: "upload" here only means choosing a file.
  *   2. Whenever the text changes, the review re-runs after a short pause (core/importReview.ts):
  *      what was converted, what was left out on purpose, and what needs a person.

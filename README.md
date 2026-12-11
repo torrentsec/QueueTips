@@ -62,14 +62,16 @@ Interview question kits per role (behavioural, technical, case), phone-screen sc
 The code is split into layers. Each layer may only use the layers below it, and the two pure
 layers never touch the browser, so all the logic can be tested in Node. Pages may still use
 simple browser features directly (confirm dialogs, focus, scrolling, the URL). `test/architecture.test.mjs`
-enforces this on every `npm test`.
+enforces this on every `npm test`: it parses each file, checks its imports, and allows the pure
+layers only names they declare or import, standard JavaScript globals and a few web standards
+Node also has.
 
 ```
 pages/       one module per screen: draws HTML and handles events, nothing else
   ↓
 ui/          shared view helpers: preview, pickers, copy blocks, lint panel, rich text
 templates/   the 8 CV layouts and the shared renderer      export/   Word files
-             (templates and export use only core and content)
+             (templates use only core and content; export also uses the templates' accent colours)
   ↓
 services/    browser services: storage, i18n, clipboard, downloads, printing, file reading, builder navigation
   ↓
