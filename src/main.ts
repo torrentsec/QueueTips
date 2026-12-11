@@ -55,7 +55,7 @@ app.innerHTML = `<a class="skip" href="#/"></a>
 const gnav = app.querySelector<HTMLElement>('.gnav')!;
 const tabbar = app.querySelector<HTMLElement>('.tabbar')!;
 const lnav = app.querySelector<HTMLElement>('.lnav')!;
-const view = app.querySelector<HTMLElement>('#view')!;
+let view = app.querySelector<HTMLElement>('#view')!;
 
 // The skip link must not change the hash (the router would read it as a page name).
 app.querySelector('.skip')!.addEventListener('click', (ev) => { ev.preventDefault(); focusView(); });
@@ -83,7 +83,10 @@ function route(): void {
   app.querySelector<HTMLAnchorElement>('.skip')!.textContent = t(UI.ux.skip);
   app.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
-  view.innerHTML = '';
+  // A fresh <main> per route: listeners a page added to its container never outlive it (or act on a stale CV).
+  const fresh = document.createElement('main');
+  fresh.id = 'view'; fresh.tabIndex = -1;
+  view.replaceWith(fresh); view = fresh;
   view.className = `page page-${name || 'home'}`;
   if (page) page(view, arg ? decodeURIComponent(arg) : undefined);
   else view.innerHTML = `<p>${t(UI.notFound)}</p>`;

@@ -18,6 +18,8 @@ let step: Step = 'country';
 export const setStep = (s: Step): void => { step = s; };
 let pendingFocus: string | null = null;
 let nextFocus: string | null = null;
+/** Listeners on the page container are removed on every re-render so they never pile up or keep a stale CV. */
+let listeners: AbortController | null = null;
 /** Open a step and focus a field in it (used by the checker's Fix buttons). */
 export const setStepFocus = (s: Step, selector: string): void => { step = s; pendingFocus = selector; };
 /** First content step after picking a role, so a new user walks the steps in order. */
@@ -261,6 +263,9 @@ function stepDone(cv: CV, s: Step): boolean {
 }
 
 export function renderBuilder(el: HTMLElement): void {
+  listeners?.abort();
+  listeners = new AbortController();
+  const { signal } = listeners;
   const cv = store.getActive();
   const role = roleOf(cv);
   const steps: Step[] = ['country', 'role', ...role.sectionOrder, 'layout'];
@@ -305,7 +310,7 @@ export function renderBuilder(el: HTMLElement): void {
             : `<a class="btn btn-primary" href="#/check">${t(UI.nav.check)} →</a>`}
         </div>
       </div>
-      <div class="preview-wrap" id="preview"><div class="preview-head no-print"><span>${t(UI.previewTitle)}</span><span id="pc">${pageInfo(cv)}</span></div>
+      <div class="preview-wrap" id="preview" tabindex="-1"><div class="preview-head no-print"><span>${t(UI.previewTitle)}</span><span id="pc">${pageInfo(cv)}</span></div>
         <div class="sheet" id="sheet">${renderFor(cv)}</div></div>
     </div>
     <button type="button" class="fab no-print" id="fab">${t(UI.ux.showPreview)}</button>`;
@@ -388,7 +393,7 @@ export function renderBuilder(el: HTMLElement): void {
       return commit();
     }
     const rd = tgt.closest<HTMLElement>('[data-ref-del]');
-    if (rd && cv.referees) { if (!confirm(t(UI.confirmRemove))) return; cv.referees.list.splice(Number(rd.dataset.refDel), 1); return commit(); }
+    if (rd && cv.referees) { if (!confirm(t(UI.confirmRemove))) return; nextFocus = '[data-ref-add]'; cv.referees.list.splice(Number(rd.dataset.refDel), 1); return commit(); }
     const roleBtn = tgt.closest<HTMLElement>('[data-role]');
     if (roleBtn) { cv.roleId = roleBtn.dataset.role; step = firstSection(cv); return commit(); }
     const tplBtn = tgt.closest<HTMLElement>('[data-tpl]');
@@ -403,7 +408,7 @@ export function renderBuilder(el: HTMLElement): void {
       if (!cv.skills.some((x) => x.trim().toLowerCase() === s.toLowerCase())) cv.skills = [...cv.skills.filter((x) => x.trim()), s];
       return commit();
     }
-  });
+  }, { signal });
 
   el.querySelector('.form')!.addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-act]');
@@ -450,12 +455,14 @@ export function renderBuilder(el: HTMLElement): void {
     else if (v === 'dup') store.duplicate(cv.id);
     else if (v === 'ren') { const name = prompt(t(UI.renamePrompt), cv.label); if (name) store.rename(cv.id, name); }
     else if (v === 'del') { if (!confirm(t(UI.confirmDelete))) return; store.remove(cv.id); }
+    vmenu.hidePopover?.();
+    nextFocus = '#ver';
     rerender();
   }));
   el.querySelector<HTMLInputElement>('#restore')!.addEventListener('change', async (ev) => {
     const file = (ev.target as HTMLInputElement).files?.[0];
     if (!file) return;
-    try { const n = store.restoreJSON(await file.text()); alert(`${n} ${t(UI.restored)}`); rerender(); }
+    try { const n = store.restoreJSON(await file.text()); alert(`${n} ${t(UI.restored)}`); nextFocus = '#ver'; rerender(); }
     catch { alert(t(UI.restoreFail)); }
   });
   const fab = el.querySelector<HTMLElement>('#fab')!;
@@ -465,6 +472,7 @@ export function renderBuilder(el: HTMLElement): void {
   }
   fab.addEventListener('click', () => {
     const pv = el.querySelector<HTMLElement>('#preview')!;
+    pv.focus({ preventScroll: true }); // the button hides once the preview is in view: move focus with it
     pv.scrollIntoView({ block: 'start', behavior: motion() });
   });
   const dlg = el.querySelector<HTMLDialogElement>('#worddlg')!;
