@@ -17,3 +17,4 @@
 - Fonts: Inter, Source Serif 4, IBM Plex Mono (OFL, Latin subset woff2) self-hosted under /fonts; Word export maps them to Calibri/Cambria/Georgia/Garamond/Arial.
 - Word export: Editorial stays single-column in Word (only Sidebar uses the borderless 2-column table). Hangul-only names give "CV.docx" (no romanisation library).
 - Backup restore adds the backed-up CVs as new versions with new ids; it never overwrites existing ones.
+- Deploy: the standard assets upload returned 401 behind this environment's proxy (it replaces the upload JWT), so the live Worker was deployed with `npm run deploy:embed` (dist/ embedded in the script, SPA fallback, X-Robots-Tag noindex). `wrangler.jsonc` with static assets is unchanged for normal machines.

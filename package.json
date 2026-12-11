@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:embed": "npm run build && node scripts/embed-assets.mjs && wrangler deploy -c wrangler.embed.jsonc"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

@@ -1,0 +1,7 @@
+// Fallback config: serves dist/ embedded in the script (see scripts/embed-assets.mjs). Normal deploys use wrangler.jsonc.
+{
+  "name": "queuetips",
+  "main": ".embed/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true
+}
