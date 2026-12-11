@@ -60,3 +60,8 @@
 - Exports are named after the candidate ("Name-CV.pdf/.docx"), since the file name is what recruiters and ATS store.
 - Keyword match (Polish → Keywords): paste a job advert; known skills/tools, acronyms and repeated phrases are extracted and checked against the CV with case, UK/US spelling, hyphen, plural and common-synonym folding. Runs in the browser; the advert is stored with the CV version.
 - Keyword match adds a missing skill only on request and reminds the user to add only what is true, ideally in a bullet with a result.
+- Keyword match ignores benefits, "about us" and diversity sections, sector words and boilerplate; terms under "Desirable"/"Nice to have" are marked and weigh less.
+- "A or B" options in an advert (ACCA or CIMA, Tableau or Power BI) count as one item met by either; a term also required on its own stays a separate item.
+- Only plain skills get a one-click Add; qualifications and either/or items need the user's own judgement. Results are announced by a short status line, not the whole list.
+- A Korean-only advert gets a note to paste the English advert instead of a score; an empty CV gets links to the builder and import instead of 0%.
+- Adverts are cut at 30k characters so matching stays instant on long pastes.
