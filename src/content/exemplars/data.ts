@@ -12,7 +12,7 @@ export const dataExemplars: RoleExemplars = {
       github: 'github.com/haeunjung',
       rightToWork: 'Full right to work in the UK (no sponsorship required)',
       summary:
-        'Data analyst with nearly nine years in e-commerce and mobile apps, turning customer data into decisions for product and marketing teams. Built a churn model (AUC 0.86) that cut attrition by 12%, worth c. £450k a year. Designs and analyses 60+ A/B tests a year. Skilled in SQL, Python and dashboarding. Seeking an analytics role in a UK product or retail business.',
+        'Data analyst with nearly nine years in e-commerce and mobile apps, turning customer data into decisions for product and marketing teams. Built a churn model (AUC 0.86) that cut attrition by 12%, worth c. £450k a year. Designs and runs 60+ A/B tests a year. Skilled in SQL, Python and dashboarding. Seeking an analytics role in a UK product or retail business.',
     },
     experience: [
       {
