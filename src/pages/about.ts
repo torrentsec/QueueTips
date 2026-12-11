@@ -2,7 +2,7 @@
 import { UI } from '../content/ui';
 import { COUNTRIES } from '../content/countries';
 import { STANDARDS } from '../content/standards';
-import { esc, t } from '../lib/i18n';
+import { esc, tr as t } from '../lib/i18n'; // About describes the product and all five countries: no per-country wording swap
 import * as store from '../lib/store';
 
 export function renderAbout(el: HTMLElement, section?: string): void {

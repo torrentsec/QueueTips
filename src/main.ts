@@ -1,6 +1,6 @@
 import './style.css';
 import type { Bi } from './types';
-import { getLang, onLangChange, setLang, setTransform, t } from './lib/i18n';
+import { getLang, onLangChange, setLang, setTransform, t, tr } from './lib/i18n';
 import { localise } from './lib/spelling';
 import { countryOf } from './lib/active';
 import { getActive } from './lib/store';
@@ -86,8 +86,8 @@ function route(): void {
     `<a href="#/${r}"${r === name ? ' aria-current="page"' : ''}>${t(l)}</a>`).join('')}</div>` : '';
   lnav.hidden = g.items.length <= 1;
   app.querySelector<HTMLAnchorElement>('.skip')!.textContent = t(UI.ux.skip);
-  app.querySelector<HTMLElement>('.site-foot')!.innerHTML = `<p>${t(UI.info.footer)}</p>
-    <p><a href="#/about">${t(UI.info.nav)}</a> · <a href="#/about/privacy">${t(UI.info.privacyH)}</a> · <a href="#/about/sources">${t(UI.info.sourcesH)}</a></p>`;
+  app.querySelector<HTMLElement>('.site-foot')!.innerHTML = `<p>${tr(UI.info.footer)}</p>
+    <p><a href="#/about">${tr(UI.info.nav)}</a> · <a href="#/about/privacy">${tr(UI.info.privacyH)}</a> · <a href="#/about/sources">${tr(UI.info.sourcesH)}</a></p>`;
   app.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
   // A fresh <main> per route: listeners a page added to its container never outlive it (or act on a stale CV).
@@ -98,7 +98,7 @@ function route(): void {
   if (page) page(view, arg ? decodeURIComponent(arg) : undefined);
   else view.innerHTML = `<p>${t(UI.notFound)}</p>`;
   const item = g.items.find(([r]) => r === name);
-  document.title = item && name ? `${t(item[1])} · QueueTips` : `QueueTips · ${t(UI.info.docTitle)}`;
+  document.title = item && name ? `${t(item[1])} · QueueTips` : `QueueTips · ${tr(UI.info.docTitle)}`;
 }
 
 /** Cross-fade between pages where View Transitions are supported; plain swap elsewhere. */
