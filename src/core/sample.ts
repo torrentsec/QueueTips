@@ -1,4 +1,11 @@
-/** Show UK-written sample/exemplar content for another country: spelling, currency, and local contact details. */
+/**
+ * Sample CVs for another country
+ * ==============================
+ *
+ * Example and sample CVs are written for the UK. This shows them as they would read in the
+ * target country: spelling and currency converted, and UK contact details swapped for local ones.
+ */
+
 import type { CVContent, CountryId, CountryProfile } from '../types';
 import { localise } from './spelling';
 
@@ -17,6 +24,10 @@ function deep<T>(v: T, c: CountryProfile): T {
   return v;
 }
 
+/**
+ * A sample or example CV (written in British English) as it would read for another country:
+ * spelling and currency converted, and a UK address and phone swapped for local ones.
+ */
 export function localiseSample(s: CVContent, c: CountryProfile): CVContent {
   if (c.id === 'uk') return s;
   const out = deep(s, c);

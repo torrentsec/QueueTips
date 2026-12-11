@@ -96,3 +96,11 @@ export function estimatePages(cv: CV): number {
   box.remove();
   return Math.max(1, Math.round((end / pageHeight) * 10) / 10);
 }
+
+/** Things that count as a word on the printed CV: words, numbers, and amounts such as "£1.2m" or "30%". */
+const WORD = /[\p{L}\p{N}£$€%][\p{L}\p{N}'’.,%-]*/gu;
+
+/** Words on the printed CV, counted from the rendered preview so headings and labels count too. */
+export function countWords(cv: CV): number {
+  return (renderFor(cv).replace(/<[^>]+>/g, ' ').match(WORD) ?? []).length;
+}

@@ -1,41 +1,54 @@
-/** Make → Examples: every role's exemplar CV at four levels, from graduate to senior, shown for the active CV's country. */
-import { EXEMPLARS } from '../content/exemplars';
+/**
+ * Example CVs (#/examples)
+ * ========================
+ *
+ * A full example CV for every role at four levels (graduate, junior, mid-level, senior), shown
+ * in the target country's spelling and currency. People pick a role and a level, read the CV
+ * and the notes on what makes it work, and can start their own CV from that role.
+ *
+ * The CVs are in content/exemplars; they are fictional and lint-clean.
+ */
+
+import { EXAMPLE_COUNT, EXEMPLARS, levelsFor } from '../content/exemplars';
 import { ROLES, getRole } from '../content/roles';
 import { UI } from '../content/ui';
 import { esc } from '../ui/html';
 import { t } from '../services/i18n';
-import { countryOf } from '../core/cvContext';
+import * as store from '../services/store';
+import { setBuilderStep } from '../services/builderNav';
+import { countryOf, firstSection, isBlank } from '../core/cvContext';
 import { localiseSample } from '../core/sample';
 import { DEFAULT_LAYOUT } from '../core/model';
 import { getTemplate } from '../templates';
-import { isBlank } from '../core/cvContext';
 import { renderCV } from '../templates/render';
-import { setBuilderStep } from '../services/builderNav';
-import { firstSection } from '../core/cvContext';
-import * as store from '../services/store';
-import { EXEMPLAR_LEVELS, type ExemplarLevel as Level } from '../types';
+import type { ExemplarLevel } from '../types';
 
+/** The role and level being shown. Module-level so they survive a redraw and a language change. */
 let roleId = '';
-let level: Level = 'mid';
+let level: ExemplarLevel = 'mid';
 
+/** The role to show first: the CV's own role if it has examples, otherwise data analyst. */
+const FALLBACK_ROLE = 'data';
+
+/** Draw the example picker and the chosen example CV. */
 export function renderExamples(el: HTMLElement): void {
   const cv = store.getActive();
-  if (!roleId) roleId = cv.roleId && EXEMPLARS[cv.roleId] ? cv.roleId : 'data';
-  const ex = EXEMPLARS[roleId];
-  const levels = EXEMPLAR_LEVELS.filter((l) => ex[l]);
-  if (!ex[level]) level = 'mid';
-  const role = getRole(roleId), country = countryOf(cv);
-  const content = localiseSample(ex[level]!, country);
-  const tpl = getTemplate(level === 'graduate' ? 'graduate' : role.recommendedTemplates[0]);
-  const count = Object.values(EXEMPLARS).reduce((n, e) => n + EXEMPLAR_LEVELS.filter((l) => e[l]).length, 0);
+  if (!roleId) roleId = cv.roleId && EXEMPLARS[cv.roleId] ? cv.roleId : FALLBACK_ROLE;
+  const examples = EXEMPLARS[roleId];
+  if (!examples[level]) level = 'mid'; // every role has a mid-level CV
+  const role = getRole(roleId);
+  const country = countryOf(cv);
+  const content = localiseSample(examples[level]!, country);
+  // Graduate CVs use the graduate template (education first); others use the role's recommended one.
+  const template = getTemplate(level === 'graduate' ? 'graduate' : role.recommendedTemplates[0]);
   const E = UI.ex;
 
   el.innerHTML = `<h1>${t(E.title)}</h1>
-    <p class="muted">${t(E.intro).replace('{n}', String(count))}</p>
+    <p class="muted">${t(E.intro).replace('{n}', String(EXAMPLE_COUNT))}</p>
     <div class="grid2">
       <label class="field"><span>${t(E.role)}</span><select id="ex-role">${ROLES.filter((r) => EXEMPLARS[r.id]).map((r) =>
         `<option value="${r.id}"${r.id === roleId ? ' selected' : ''}>${esc(t(r.label))}</option>`).join('')}</select></label>
-      <fieldset class="seg"><legend>${t(E.level)}</legend>${levels.map((l) =>
+      <fieldset class="seg"><legend>${t(E.level)}</legend>${levelsFor(examples).map((l) =>
         `<label><input type="radio" name="lvl" value="${l}"${l === level ? ' checked' : ''}><span>${t(E.levels[l])}</span></label>`).join('')}</fieldset>
     </div>
     <div class="ex-card">
@@ -45,17 +58,25 @@ export function renderExamples(el: HTMLElement): void {
       <div class="actions"><button type="button" class="btn btn-primary" id="ex-start">${t(E.start).replace('{role}', esc(t(role.label)))}</button>
         <a class="btn" href="#/phrases">${t(E.phrases)}</a></div>
     </div>
-    <div class="preview-wrap"><div class="sheet" role="document" aria-label="${esc(content.profile.fullName)}">${renderCV(content, role, tpl, { ...DEFAULT_LAYOUT, templateId: tpl.id }, country)}</div></div>`;
+    <div class="preview-wrap"><div class="sheet" role="document" aria-label="${esc(content.profile.fullName)}">${renderCV(content, role, template, { ...DEFAULT_LAYOUT, templateId: template.id }, country)}</div></div>`;
 
+  // Changing role or level redraws the page, so focus is put back on the control that changed.
   el.querySelector<HTMLSelectElement>('#ex-role')!.addEventListener('change', (ev) => {
-    roleId = (ev.target as HTMLSelectElement).value; renderExamples(el); el.querySelector<HTMLElement>('#ex-role')?.focus();
+    roleId = (ev.target as HTMLSelectElement).value;
+    renderExamples(el);
+    el.querySelector<HTMLElement>('#ex-role')?.focus();
   });
-  el.querySelectorAll<HTMLInputElement>('input[name="lvl"]').forEach((r) => r.addEventListener('change', () => {
-    level = r.value as Level; renderExamples(el); el.querySelector<HTMLElement>(`input[name="lvl"][value="${level}"]`)?.focus();
+  el.querySelectorAll<HTMLInputElement>('input[name="lvl"]').forEach((radio) => radio.addEventListener('change', () => {
+    level = radio.value as ExemplarLevel;
+    renderExamples(el);
+    el.querySelector<HTMLElement>(`input[name="lvl"][value="${level}"]`)?.focus();
   }));
+
+  // "Start my CV": never copies the example's text. It sets the role (and the graduate template
+  // for graduates) on the current CV if it is still blank, or on a new CV so nothing is overwritten.
   el.querySelector('#ex-start')!.addEventListener('click', () => {
-    const cur = store.getActive();
-    const target = isBlank(cur) ? cur : store.create(`${t(role.label)} CV`, { countryId: cur.countryId });
+    const current = store.getActive();
+    const target = isBlank(current) ? current : store.create(`${t(role.label)} CV`, { countryId: current.countryId });
     target.roleId = roleId;
     if (level === 'graduate') target.layout = { ...DEFAULT_LAYOUT, ...target.layout, templateId: 'graduate' };
     store.save(target, true);

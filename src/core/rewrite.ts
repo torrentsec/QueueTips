@@ -1,4 +1,18 @@
-/** Guided duty → achievement rewriter: builds one CV bullet from short answers (no AI). */
+/**
+ * Bullet rewriter
+ * ===============
+ *
+ * Builds one CV bullet from short answers, without AI: a verb, what was done, how big, how,
+ * what changed and what it was worth. The rewriter page (pages/rewrite.ts) asks the questions;
+ * this module turns the answers into a sentence with the right tense, articles and number format.
+ *
+ * Rules it follows:
+ *   - past tense for past jobs ("Built"), present for the current job ("Build"),
+ *     except that a bullet with a result is always past ("Cut costs by 8%");
+ *   - Korean won amounts are refused (they cannot follow a £ or $ sign);
+ *   - money is rounded and written the local way (£1.2m, $1.2M).
+ */
+
 import { CV_VERBS, fromIng, fromPast, past } from './verbs';
 
 export interface BulletParts {
@@ -8,6 +22,7 @@ export interface BulletParts {
   /** current role: present tense ("Build"), otherwise past ("Built") */
   current: boolean;
 }
+/** A blank set of answers. */
 export const emptyParts = (): BulletParts => ({ verb: '', what: '', scale: '', how: '', metric: '', dir: '', from: '', to: '', pct: '', worth: '', per: 'year', estimate: false, current: false });
 
 /** Verb choices by what the person did (base form). */
@@ -32,6 +47,7 @@ export const KO_VERB_HINTS: [RegExp, string[]][] = [
   [/이관|마이그레이션/, ['migrate']], [/조사|리서치/, ['research']], [/예측/, ['forecast']], [/감사/, ['audit']], [/정산/, ['reconcile']],
 ];
 
+/** English verbs that fit the Korean duty words in the original line (기획 → plan, design…), without repeats. */
 export function verbHints(original: string): string[] {
   return [...new Set(KO_VERB_HINTS.filter(([re]) => re.test(original)).flatMap(([, v]) => v))];
 }
@@ -81,6 +97,11 @@ const CHANGE_VERB = /^(cut|reduce|lower|halve|decrease|eliminate|grow|increase|r
 const NEEDS_THE = /\b(rate|time|score|margin|share|ratio|value|size|count|backlog|level|speed|volume|price|budget|cycle|average|uptime|lead time)$/i;
 const DETERMINER = /^(the|a|an|our|their|its|his|her|my|average|monthly|weekly|annual|yearly|daily)\b/i;
 
+/**
+ * Build the bullet from the answers: "<Verb> <what> <scale> using <how>, cutting <metric> from
+ * <from> to <to>, worth about <amount> a year". Missing answers are left out, the verb takes the
+ * right tense, and amounts use `symbol`.
+ */
 export function buildBullet(p: BulletParts, symbol = '£'): string {
   const what = trim(p.what);
   const scale = trim(p.scale), how = trim(p.how);

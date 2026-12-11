@@ -1,4 +1,10 @@
-/** Minimal English verb forms for CV bullets: base <-> past, -ing -> base. */
+/**
+ * English verb forms for CV bullets
+ * =================================
+ *
+ * Just enough morphology for CV verbs: base ↔ past ("lead" ↔ "led", "plan" ↔ "planned") and
+ * -ing → base ("managing" → "manage"). Used by the lint's tense check and by the bullet rewriter.
+ */
 
 const IRREGULAR: Record<string, string> = {
   lead: 'led', build: 'built', run: 'ran', make: 'made', write: 'wrote', sell: 'sold', oversee: 'oversaw', teach: 'taught',
@@ -30,6 +36,7 @@ export const CV_VERBS = new Set([
   'triple', 'troubleshoot', 'tune', 'turn', 'undertake', 'unify', 'update', 'upgrade', 'use', 'validate', 'verify', 'win', 'write',
 ]);
 
+/** The past tense of a base verb: lead → led, plan → planned, analyse → analysed. */
 export function past(base: string): string {
   const b = base.toLowerCase();
   if (IRREGULAR[b]) return IRREGULAR[b];
@@ -66,4 +73,5 @@ export function fromPresent(word: string): string | null {
   return null;
 }
 
+/** Capitalise the first letter. */
 export const cap = (s: string): string => (s ? s[0].toUpperCase() + s.slice(1) : s);

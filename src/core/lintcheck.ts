@@ -1,3 +1,12 @@
+/**
+ * The language check as a CV rule
+ * ================================
+ *
+ * Wraps the language lint (./lint.ts) as one rule for the CV check page: it runs the lint over
+ * the profile summary and every bullet, and fails if any line has an issue, listing the first six.
+ * Kept separate from content/checker.ts because it needs the lint engine, which is core logic.
+ */
+
 import type { CheckRule } from '../types';
 import { lint } from './lint';
 import { countryOf, standardsOf } from './cvContext';

@@ -1,4 +1,11 @@
-import type { RoleExemplars } from '../../types';
+/**
+ * All example CVs, keyed by role id.
+ *
+ * Each role has mid and senior CVs in its own file; graduate and junior CVs are kept together in
+ * graduate.ts and junior.ts and merged in here, so each role ends up with all four levels
+ * (see EXEMPLAR_LEVELS in types.ts).
+ */
+import { EXEMPLAR_LEVELS, type ExemplarLevel, type RoleExemplars } from '../../types';
 import { backendExemplars } from './backend';
 import { dataExemplars } from './data';
 import { financeExemplars } from './finance';
@@ -22,3 +29,9 @@ const BASE: Record<string, RoleExemplars> = {
 /** Every role at four levels: graduate, junior, mid and senior. */
 export const EXEMPLARS: Record<string, RoleExemplars> = Object.fromEntries(Object.entries(BASE).map(([id, ex]) =>
   [id, { graduate: GRADUATE[id], junior: JUNIOR[id], ...ex }]));
+
+/** The levels a role has example CVs for, in order from graduate to senior. */
+export const levelsFor = (examples: RoleExemplars): ExemplarLevel[] => EXEMPLAR_LEVELS.filter((level) => examples[level]);
+
+/** How many example CVs there are in total (shown on the Examples page and the home page link). */
+export const EXAMPLE_COUNT = Object.values(EXEMPLARS).reduce((n, examples) => n + levelsFor(examples).length, 0);

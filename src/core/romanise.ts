@@ -1,8 +1,14 @@
 /**
- * Korean names in English order with the usual passport spellings: family names use their common
- * spelling (김 → Kim, 이 → Lee), given names use Revised Romanization per syllable, hyphenated (Ji-woo), using the spellings most passports use for common syllables.
- * Always a suggestion: the CV must match the passport, which the user checks.
+ * Korean names in English
+ * =======================
+ *
+ * Writes a Korean name in English order with the usual passport spellings: family names use their
+ * common spelling (김 → Kim, 이 → Lee); given names use Revised Romanization per syllable, hyphenated
+ * (Ji-woo), with the spellings most passports use for common syllables.
+ *
+ * Always a suggestion: the CV must match the passport, which the person checks.
  */
+
 const INITIAL = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
 const VOWEL = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
 const FINAL = ['', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'l', 'l', 'l', 'p', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't'];

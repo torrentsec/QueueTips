@@ -10,10 +10,9 @@
  * The state lives in memory only: on a fresh visit the builder starts at the first step.
  */
 
-import type { SectionKey } from '../types';
+import type { BuilderStep } from '../types';
 
-/** A builder step: the two set-up steps, one per CV section, and the final layout step. */
-export type BuilderStep = 'country' | 'role' | SectionKey | 'layout';
+export type { BuilderStep };
 
 let step: BuilderStep = 'country';
 /** A CSS selector to focus when the builder next renders (consumed once). */

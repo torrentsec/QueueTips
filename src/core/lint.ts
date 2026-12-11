@@ -1,7 +1,16 @@
 /**
- * Rule-based language lint for CV text. Each check is tied to a StandardRuleId and runs only when the
- * target country's standards file sources that rule (no source, no rule).
+ * Language lint for CV text
+ * =========================
+ *
+ * Rule-based checks for the mistakes Korean writers most often make in English CVs: weak openers
+ * ("Responsible for"), translated phrasing ("participated in"), mixed tenses, foreign spelling,
+ * informal register and inconsistent bullet punctuation. Each issue has a position (for highlighting)
+ * and, where possible, a one-click fix.
+ *
+ * Every check is tied to a StandardRuleId and runs only when the target country's standards file
+ * cites a source for that rule: no source, no rule.
  */
+
 import type { LintContext, LintIssue, StandardRuleId } from '../types';
 import { PHRASES, WEAK_OPENERS } from '../content/lint';
 import { foreignSpellings, respell, spellingName } from './spelling';

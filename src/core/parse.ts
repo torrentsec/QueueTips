@@ -1,3 +1,20 @@
+/**
+ * Korean CV parser
+ * ================
+ *
+ * Turns the plain text of a Korean 이력서 (pasted, or read from a PDF, Word or Hangul file) into a
+ * CV. It works line by line:
+ *
+ *   1. a line that is a section heading (경력, 학력, 자격증…) switches the current section;
+ *   2. a line with a date range starts a new job or degree;
+ *   3. other lines are bullets, or details of the entry above;
+ *   4. personal details (photo, age, family, military service, test scores) are left out and listed.
+ *
+ * Korean grades, employers, universities, degrees and certificates are translated from the tables
+ * in content/korean.ts. Table rows from Word files arrive as "cell | cell | cell" and are split.
+ * Everything uncertain is reported for the person to check, never silently guessed.
+ */
+
 import type { Bi, CV, Education, Experience } from '../types';
 import { emptyEducation, emptyExperience } from './model';
 import { romaniseName } from './romanise';
@@ -165,6 +182,11 @@ function language(line: string): string {
   return `${name}${level || test ? ` (${[level, test].filter(Boolean).join(', ')})` : ''}`;
 }
 
+/**
+ * Convert the text of a Korean 이력서 into a CV, line by line: recognise section headings, dated
+ * entries, Korean grades, employers, universities and degrees, and translate what has a standard
+ * English form. Returns the CV and a report of what was converted, left out and still to do.
+ */
 export function convertKoreanCV(text: string): { cv: Partial<CV>; report: ImportReport } {
   const rep: ImportReport = { left: [], converted: [], todo: [], koreanBullets: 0, intro: '', manual: [], guessed: false };
   const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -277,4 +299,5 @@ export function convertKoreanCV(text: string): { cv: Partial<CV>; report: Import
   return { cv: out, report: rep };
 }
 
+/** Just the CV from convertKoreanCV, without the report. */
 export const parseKoreanCV = (text: string): Partial<CV> => convertKoreanCV(text).cv;

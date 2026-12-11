@@ -12,6 +12,7 @@ import { documentStem } from '../core/fileName';
 import type { CVContent, CountryProfile, CoverLetter, LayoutChoice, RoleProfile, SectionKey, TemplateDef } from '../types';
 import { ACCENTS } from '../templates/accents';
 import { refereePlan, workRightsLabel } from '../core/cvContext';
+import { coverLines } from '../core/coverLetter';
 import { officialLine } from '../content/native';
 
 type Child = Paragraph | Table;
@@ -74,6 +75,11 @@ function headerBlock(p: CVContent['profile'], accent: string): Paragraph[] {
   ];
 }
 
+/**
+ * The CV as a Word document, following the template's Word settings (margins, fonts, headings).
+ * Templates marked twoColumn get a borderless two-column table (sidebar on the left, 30% wide);
+ * all others are a single column, which applicant tracking systems read most reliably.
+ */
 export function buildDocx(cv: CVContent, role: RoleProfile, tpl: TemplateDef, layout: LayoutChoice, country: CountryProfile): Document {
   const d = tpl.docx;
   const { styles, numbering, page, accent } = docShell(tpl, layout);
@@ -215,17 +221,6 @@ export function buildCoverDocx(cv: CVContent, cover: CoverLetter, tpl: TemplateD
       new Paragraph({ children: [new TextRun({ text: name, bold: true })] }),
     ] }],
   });
-}
-
-/** Greeting / sign-off / recipient lines from the country's conventions. */
-export function coverLines(cover: CoverLetter, country: CountryProfile): { greeting: string; signOff: string; recipient: string[] } {
-  const known = has(cover.recipientName);
-  const cl = country.coverLetter;
-  return {
-    greeting: known ? cl.greeting.replace(/\[[^\]]*\](\s*\[[^\]]*\])?/, cover.recipientName.trim()) : cl.greetingUnknown,
-    signOff: known ? cl.signOff : cl.signOffUnknown,
-    recipient: [cover.recipientName, cover.company].filter(has).map((x) => x.trim()),
-  };
 }
 
 /** A Word file ready to save: its contents and a file name based on the person's name. */

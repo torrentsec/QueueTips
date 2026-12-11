@@ -1,3 +1,14 @@
+/**
+ * Shared types
+ * ============
+ *
+ * The shapes of the app's data, used by every layer: the CV itself (CV, Experience, Education…),
+ * the content that drives the app (RoleProfile, CountryProfile, CountryStandards, TemplateDef),
+ * and the check and lint results. Types only, plus the EXEMPLAR_LEVELS list.
+ *
+ * Bi is used everywhere for text shown in both languages: { en, ko }.
+ */
+
 export type Lang = 'en' | 'ko';
 export interface Bi { en: string; ko: string }
 
@@ -68,6 +79,8 @@ export interface ImportFlag {
 
 /* ---------- Role profiles ---------- */
 export type SectionKey = 'profile' | 'experience' | 'education' | 'skills' | 'extras';
+/** A step of the CV builder: the two set-up steps, one per CV section, and the final layout step. */
+export type BuilderStep = 'country' | 'role' | SectionKey | 'layout';
 /** Korean title/grade -> UK equivalent, e.g. {ko:'대리', uk:'Software Engineer', note:'2-4 yrs'} */
 export interface TitleMap { ko: string; uk: string; note?: string }
 /** Korean-style duty line (ko, as written in a 이력서) -> UK achievement bullet (English) */

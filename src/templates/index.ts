@@ -1,4 +1,9 @@
-import type { LayoutChoice, TemplateDef, TemplateId } from '../types';
+/**
+ * The list of CV templates and a lookup by id.
+ *
+ * Importing this file also loads the shared fonts and base CSS that every template uses.
+ */
+import type { TemplateDef, TemplateId } from '../types';
 import './fonts.css';
 import './base.css';
 import { modern } from './modern';
@@ -10,6 +15,7 @@ import { graduate } from './graduate';
 import { sidebar } from './sidebar';
 import { editorial } from './editorial';
 
+/** Every template, in the order the layout gallery shows them (before recommended ones are moved first). */
 export const TEMPLATES: TemplateDef[] = [modern, classic, compact, tech, consultant, graduate, sidebar, editorial];
-export const DEFAULT_LAYOUT: LayoutChoice = { templateId: 'modern', accent: 'navy', fontPair: 0 };
+/** A template by id; unknown or missing ids give the first (Modern). */
 export const getTemplate = (id: TemplateId | undefined): TemplateDef => TEMPLATES.find((t) => t.id === id) ?? modern;

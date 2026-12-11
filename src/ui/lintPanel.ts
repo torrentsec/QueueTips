@@ -36,6 +36,7 @@ export function lintPanel(cv: CV, path: string): string {
   return `<div class="lint" data-lint-for="${path}">${lintBody(cv, path)}</div>`;
 }
 
+/** The inside of a field's writing-check panel: date format advice for dates, otherwise the lint issues with one-click fixes. */
 export function lintBody(cv: CV, path: string): string {
   const val = valueAt(cv, path);
   if (/\.(start|end)$/.test(path)) {

@@ -98,6 +98,7 @@ export function stem(w: string): string {
 }
 const stemAll = (folded: string): string => folded.trim().split(' ').map(stem).join(' ');
 const foldTerm = (t: string): string => stemAll(fold(t));
+/** Text folded for matching (lower case, UK/US spelling, hyphens, word endings), padded with spaces so terms match on word boundaries. */
 export const haystack = (t: string): string => ` ${stemAll(fold(t))} `;
 const compact = (s: string): string => s.replace(/[\s.-]/g, '');
 const reEsc = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -208,6 +209,11 @@ please closing date equal employer diversity inclusive inclusion people person i
 bonus pension holiday holidays leave plus competitive successful ideal ideally minimum least e.g ie you'll we're you're it's
 around every everyone everything annual weekly daily monthly senior junior lead`.split(/\s+/));
 
+/**
+ * The keywords an advert stresses, most important first: known skills and qualifications from
+ * `vocab`, acronyms, and phrases the advert repeats. Sections nobody screens on (benefits, about
+ * us) are skipped. At most `max` keywords.
+ */
 export function extractKeywords(ad: string, vocab: string[], max = 30): Keyword[] {
   const segs = segments(ad);
   const out = new Map<string, Found>();
@@ -331,6 +337,10 @@ export function cvText(cv: CV): string {
     ...cv.education.flatMap((e) => [e.qualification, e.details]), ...cv.skills, cv.extras.certifications, cv.extras.languages].join('\n');
 }
 
+/**
+ * Does the CV contain this term? `cvHay` is the CV passed through haystack(); `cvRaw` is the
+ * original text, needed for very short terms (such as "R" or "Go") that only count in their exact form.
+ */
 export function inCv(term: string, cvHay: string, cvRaw = ''): boolean {
   const amb = AMBIGUOUS[term.toLowerCase()];
   if (amb && term.length <= 2) return new RegExp(amb.source, 'g').test(` ${cvRaw} `);
@@ -354,6 +364,10 @@ export const isKoreanAd = (ad: string): boolean => {
 /** True when the CV has nothing to compare yet. */
 export const cvIsEmpty = (cv: CV): boolean => !cvText(cv).replace(/\s+/g, '');
 
+/**
+ * Match an advert against a CV. `roles` gives the vocabulary of known skills, the CV's own role
+ * first. `korean` is true when the advert is mostly Korean, in which case the result is not meaningful.
+ */
 export function matchKeywords(ad: string, cv: CV, roles: RoleProfile[]): KeywordResult {
   const raw = cvText(cv);
   const hay = haystack(raw);
@@ -361,4 +375,35 @@ export function matchKeywords(ad: string, cv: CV, roles: RoleProfile[]): Keyword
     ...k, found: (k.alts ?? [k.term]).some((t) => inCv(t, hay, raw)),
   }));
   return { keywords, korean: isKoreanAd(ad) };
+}
+
+/** How well a CV covers an advert's keywords, grouped the way the keywords page shows them. */
+export interface MatchSummary {
+  found: Keyword[];
+  missing: Keyword[];
+  /** Missing skills and qualifications: the ones worth adding if the person really has them. */
+  missingCore: Keyword[];
+  /** Missing everyday terms from the advert ("stakeholders", "roadmap"): worth echoing in bullets. */
+  missingTerms: Keyword[];
+  /** Share of keywords found, 0 to 100. */
+  percent: number;
+  /** good at 70% and above, ok from 40%, bad below: the colour of the score ring. */
+  tone: 'good' | 'ok' | 'bad';
+}
+
+/** Score thresholds for the tone of the result. */
+const GOOD_FROM = 70;
+const OK_FROM = 40;
+
+/** Summarise a non-empty keyword list into the counts and groups the keywords page needs. */
+export function summariseMatch(keywords: Keyword[]): MatchSummary {
+  const found = keywords.filter((k) => k.found);
+  const missing = keywords.filter((k) => !k.found);
+  const percent = keywords.length ? Math.round((found.length / keywords.length) * 100) : 0;
+  return {
+    found, missing, percent,
+    missingCore: missing.filter((k) => k.kind !== 'term'),
+    missingTerms: missing.filter((k) => k.kind === 'term'),
+    tone: percent >= GOOD_FROM ? 'good' : percent >= OK_FROM ? 'ok' : 'bad',
+  };
 }

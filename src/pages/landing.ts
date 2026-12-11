@@ -1,3 +1,17 @@
+/**
+ * Home page (#/)
+ * ==============
+ *
+ * The first screen people see. It has three jobs:
+ *
+ *   1. explain in one line what the app does, with a live preview of a CV on the right,
+ *   2. let people pick a target country and a role (the two choices that shape everything else),
+ *   3. show the main differences between a Korean 이력서 and an English-language CV.
+ *
+ * Picking a country or role saves it to the active CV straight away, so the builder opens with
+ * those choices already made.
+ */
+
 import { LANDING } from '../content/landing';
 import { UI } from '../content/ui';
 import { esc } from '../ui/html';
@@ -8,9 +22,15 @@ import { firstSection } from '../core/cvContext';
 import { countryGrid, roleGrid } from '../ui/pickers';
 import { renderFor } from '../ui/cvPreview';
 
+/** Section headings in the copy start with "1. ", but the page shows the number in a badge instead. */
+const withoutNumber = (heading: string): string => heading.replace(/^\d+\.\s*/, '');
+
+/** Draw the home page into `el` and wire up the country and role pickers. */
 export function renderLanding(el: HTMLElement): void {
-  const rows = LANDING.diffs.map((d) =>
+  const cv = store.getActive();
+  const diffRows = LANDING.diffs.map((d) =>
     `<tr><td>${esc(t(d.korean))}</td><td>${esc(t(d.uk))}</td></tr>`).join('');
+
   el.innerHTML = `<section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">CV · résumé · UK · US · CA · AU · NZ</p>
@@ -22,30 +42,36 @@ export function renderLanding(el: HTMLElement): void {
         </div>
         <p class="small"><a href="#/examples">${t(UI.ex.link)} →</a></p>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="sheet">${renderFor(store.getActive(), { sampleIfSparse: true })}</div></div>
+      <!-- Decorative: the person's own CV, or a sample while theirs is still mostly empty. -->
+      <div class="hero-art" aria-hidden="true"><div class="sheet">${renderFor(cv, { sampleIfSparse: true })}</div></div>
     </section>
-    <section class="pick"><h2><span class="num">1</span>${t(UI.pickCountry).replace(/^\d+\.\s*/, '')}</h2><p class="muted small">${t(UI.countryIntro)}</p>${countryGrid(store.getActive().countryId)}</section>
-    <section class="pick"><h2><span class="num">2</span>${t(UI.pickRole).replace(/^\d+\.\s*/, '')}</h2><p class="muted small">${t(UI.roleIntro)}</p>${roleGrid(store.getActive().roleId)}
-      ${store.getActive().roleId ? `<div class="actions"><a class="btn btn-primary btn-lg" href="#/builder" id="go">${t(UI.ux.continueRole)} →</a></div>` : ''}</section>
+    <section class="pick"><h2><span class="num">1</span>${withoutNumber(t(UI.pickCountry))}</h2><p class="muted small">${t(UI.countryIntro)}</p>${countryGrid(cv.countryId)}</section>
+    <section class="pick"><h2><span class="num">2</span>${withoutNumber(t(UI.pickRole))}</h2><p class="muted small">${t(UI.roleIntro)}</p>${roleGrid(cv.roleId)}
+      ${cv.roleId ? `<div class="actions"><a class="btn btn-primary btn-lg" href="#/builder" id="go">${t(UI.ux.continueRole)} →</a></div>` : ''}</section>
     <table class="diff">
       <thead><tr><th>${t(UI.diffKorean)}</th><th>${t(UI.diffUk)}</th></tr></thead>
-      <tbody>${rows}</tbody>
+      <tbody>${diffRows}</tbody>
     </table>
     <p class="muted small">${t(UI.privacy)}</p>`;
-  el.querySelectorAll<HTMLElement>('[data-country]').forEach((b) => b.addEventListener('click', () => {
-    const cv = store.getActive();
-    cv.countryId = b.dataset.country as typeof cv.countryId;
-    store.save(cv, true);
+
+  // Country picker: save, redraw (the preview and wording change), and keep focus on the chosen card.
+  el.querySelectorAll<HTMLElement>('[data-country]').forEach((button) => button.addEventListener('click', () => {
+    const active = store.getActive();
+    active.countryId = button.dataset.country as typeof active.countryId;
+    store.save(active, true);
     renderLanding(el);
-    el.querySelector<HTMLElement>(`[data-country="${cv.countryId}"]`)?.focus({ preventScroll: true });
+    el.querySelector<HTMLElement>(`[data-country="${active.countryId}"]`)?.focus({ preventScroll: true });
   }));
-  el.querySelectorAll<HTMLElement>('[data-role]').forEach((b) => b.addEventListener('click', () => {
-    const cv = store.getActive();
-    cv.roleId = b.dataset.role;
-    store.save(cv, true);
-    setBuilderStep(firstSection(cv));
+
+  // Role picker: save, point the builder at the role's first section, redraw, and move focus to "Continue".
+  el.querySelectorAll<HTMLElement>('[data-role]').forEach((button) => button.addEventListener('click', () => {
+    const active = store.getActive();
+    active.roleId = button.dataset.role;
+    store.save(active, true);
+    setBuilderStep(firstSection(active));
     renderLanding(el);
     el.querySelector<HTMLElement>('#go')?.focus({ preventScroll: true });
   }));
+
   el.querySelector('#go')?.addEventListener('click', () => setBuilderStep(firstSection(store.getActive())));
 }

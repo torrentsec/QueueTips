@@ -7,7 +7,7 @@
  * no browser APIs.
  */
 
-import type { CV, Education, Experience, LayoutChoice } from '../types';
+import type { CV, Education, Experience, LayoutChoice, Referee } from '../types';
 
 /**
  * A short, random, collision-resistant id ("k3j9x0aq1b2c"): eight random base-36 characters plus four
@@ -51,4 +51,62 @@ export function normaliseCV(partial: Partial<CV>): CV {
     education: (partial.education ?? []).map((e) => ({ ...emptyEducation(), ...e })),
     skills: partial.skills ?? [],
   };
+}
+
+/**
+ * Add a bullet to the end of a job, dropping any empty bullets left behind by the form.
+ *
+ * `jobIndex` below zero (or past the end) means "there is no job yet": a new empty job is added
+ * and the bullet goes there. Returns the index of the job that received the bullet, so the
+ * caller can name it in a status message.
+ *
+ * Mutates `cv`; the caller decides when to save.
+ */
+export function appendBullet(cv: CV, jobIndex: number, text: string): number {
+  if (jobIndex < 0 || jobIndex >= cv.experience.length) {
+    cv.experience.push(emptyExperience());
+    jobIndex = cv.experience.length - 1;
+  }
+  const job = cv.experience[jobIndex];
+  job.bullets = [...job.bullets.filter((b) => b.trim()), text];
+  return jobIndex;
+}
+
+/**
+ * A short, human name for a job, for messages such as "Added to Data Analyst".
+ * Falls back to the employer, then to its position ("#2") when both are still blank.
+ */
+export const jobName = (cv: CV, jobIndex: number): string => {
+  const job = cv.experience[jobIndex];
+  return job?.title || job?.employer || `#${jobIndex + 1}`;
+};
+
+/**
+ * Add a skill unless the CV already lists it (compared without case or surrounding spaces).
+ * Empty skill boxes left by the form are dropped at the same time. Returns true if it was added.
+ *
+ * Mutates `cv`; the caller decides when to save.
+ */
+export function addSkill(cv: CV, skill: string): boolean {
+  const wanted = skill.trim().toLowerCase();
+  if (cv.skills.some((s) => s.trim().toLowerCase() === wanted)) return false;
+  cv.skills = [...cv.skills.filter((s) => s.trim()), skill];
+  return true;
+}
+
+/** A new, empty referee. */
+export const emptyReferee = (): Referee =>
+  ({ id: uid(), name: '', title: '', organisation: '', email: '', phone: '', relationship: '' });
+
+/**
+ * Swap an entry with its neighbour, for the ↑ and ↓ buttons on jobs and degrees.
+ * Returns the entry's new index, or null when it is already at that end of the list.
+ *
+ * Mutates `items`.
+ */
+export function moveEntry<T>(items: T[], index: number, direction: 'up' | 'down'): number | null {
+  const to = direction === 'up' ? index - 1 : index + 1;
+  if (to < 0 || to >= items.length) return null;
+  [items[index], items[to]] = [items[to], items[index]];
+  return to;
 }
