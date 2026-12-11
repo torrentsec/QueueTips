@@ -3,24 +3,49 @@ import { runChecks } from '../lib/check';
 import { roleOf } from '../lib/active';
 import { esc, t } from '../lib/i18n';
 import { getActive } from '../lib/store';
+import type { CheckRule } from '../types';
+import { setStep } from './builder';
+
+type StepId = Parameters<typeof setStep>[0];
+/** Which builder step fixes a rule, so each failed check links straight to the field (no navigational excise). */
+function stepFor(rule: CheckRule): StepId {
+  const k = `${rule.id} ${rule.title.en}`.toLowerCase();
+  if (/length|page/.test(k)) return 'layout';
+  if (/gpa|education|degree/.test(k)) return 'education';
+  if (/english|interest|referee|language(?!s and)/.test(k)) return 'extras';
+  if (/skill|stack|tools|tech-in/.test(k)) return 'skills';
+  if (/bullet|metric|number|scale|impact|lint|native english|employer|title|outcome|scope|budget|currency|engagement|anonymi|research|process|team/.test(k)) return 'experience';
+  return 'profile';
+}
 
 export function renderCheck(el: HTMLElement): void {
   const cv = getActive();
   const { score, pages, results } = runChecks(cv);
-  const sorted = [...results].sort((a, b) => Number(a.result.pass) - Number(b.result.pass) || b.rule.weight - a.rule.weight);
+  const failed = results.filter((r) => !r.result.pass).sort((a, b) => b.rule.weight - a.rule.weight);
+  const passed = results.filter((r) => r.result.pass);
+  const tone = score >= 80 ? 'good' : score >= 50 ? 'ok' : 'bad';
+  const item = ({ rule, result, roleSpecific }: (typeof results)[number]) => `<li class="${result.pass ? 'pass' : 'fail'}">
+      <div class="check-head"><strong>${esc(t(rule.title))}</strong>${roleSpecific ? ` <span class="badge badge-rec">${esc(t(roleOf(cv).label))}</span>` : ''}
+        ${result.pass ? '' : `<span class="impact" title="${esc(t(UI.ux.impact))}">${'●'.repeat(rule.weight >= 8 ? 3 : rule.weight >= 4 ? 2 : 1)}</span>
+        <button type="button" class="btn btn-sm" data-fix="${stepFor(rule)}">${t(UI.ux.fix)} →</button>`}</div>
+      ${result.pass ? '' : `<p>${esc(t(result.fix))}</p>`}
+      ${result.detail && !result.pass ? `<p class="muted small">${esc(result.detail)}</p>` : ''}
+    </li>`;
   el.innerHTML = `<h1>${t(UI.checkTitle)}</h1>
     <p class="muted">${t(UI.checkIntro)} ${t(UI.activeCv)}: <strong>${esc(cv.label)}</strong> · ${t(UI.roleNow)}: <strong>${esc(t(roleOf(cv).label))}</strong></p>
     <div class="score-box">
-      <div class="score ${score >= 80 ? 'good' : score >= 50 ? 'ok' : 'bad'}"><span>${score}</span>/100</div>
-      <div>${t(UI.pages)}: <strong>${pages}</strong></div>
-      <div class="actions"><button class="btn" id="recheck">${t(UI.recheck)}</button>
+      <div class="ring ${tone}" style="--p:${score}" role="img" aria-label="${score}/100"><span>${score}</span></div>
+      <dl class="stats"><div><dt>${t(UI.ux.toFix)}</dt><dd>${failed.length}</dd></div><div><dt>${t(UI.ux.passed)}</dt><dd>${passed.length}</dd></div>
+        <div><dt>${t(UI.pages)}</dt><dd>${pages}</dd></div></dl>
+      <div class="actions"><button class="btn btn-ghost" id="recheck">${t(UI.recheck)}</button>
         <a class="btn btn-primary" href="#/builder">${t(UI.editCv)}</a></div>
     </div>
-    <ul class="checks">${sorted.map(({ rule, result, roleSpecific }) => `<li class="${result.pass ? 'pass' : 'fail'}">
-      <div class="check-head"><span class="badge ${result.pass ? 'badge-pass' : 'badge-fail'}">${t(result.pass ? UI.pass : UI.fail)}</span>
-        <strong>${esc(t(rule.title))}</strong>${roleSpecific ? ` <span class="badge badge-rec">${esc(t(roleOf(cv).label))}</span>` : ''}<span class="muted small">${rule.weight}</span></div>
-      ${result.pass ? '' : `<p>${esc(t(result.fix))}</p>`}
-      ${result.detail ? `<p class="muted small">${esc(result.detail)}</p>` : ''}
-    </li>`).join('')}</ul>`;
+    ${failed.length ? `<h2>${t(UI.ux.toFix)} <span class="count">${failed.length}</span></h2><ul class="checks">${failed.map(item).join('')}</ul>`
+      : `<p class="all-pass">${t(UI.ux.allPass)}</p>`}
+    <details class="passed"><summary>${t(UI.ux.passed)} <span class="count">${passed.length}</span></summary><ul class="checks">${passed.map(item).join('')}</ul></details>`;
   el.querySelector('#recheck')!.addEventListener('click', () => renderCheck(el));
+  el.querySelectorAll<HTMLElement>('[data-fix]').forEach((b) => b.addEventListener('click', () => {
+    setStep(b.dataset.fix as StepId);
+    location.hash = '#/builder';
+  }));
 }
