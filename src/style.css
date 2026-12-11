@@ -333,3 +333,12 @@ dialog::backdrop { background: oklch(15% 0.02 var(--hue) / .45); backdrop-filter
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus, #preview:focus { outline: none; } /* focus target for route changes, not a control */
+/* ---------- keyword match ---------- */
+.kw-list { list-style: none; padding: 0; margin: .3rem 0 1rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.kw { display: inline-flex; align-items: center; gap: .35rem; min-height: 36px; padding: .2rem .35rem .2rem .75rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); font-size: .88rem; font-weight: 600; }
+.kw-missing { border-color: color-mix(in oklch, var(--bad) 55%, var(--line-strong)); background: var(--bad-soft); }
+.kw-found { border-color: color-mix(in oklch, var(--good) 55%, var(--line-strong)); background: var(--good-soft); padding-right: .75rem; }
+.kw-n { font-size: .75rem; font-weight: 500; color: var(--muted); }
+.kw .chip { min-height: 28px; font-size: .78rem; }
+.kw-score { margin: 0; font-size: 1.05rem; }
+#ad { width: 100%; }

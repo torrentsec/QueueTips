@@ -34,6 +34,8 @@ export interface CV {
   referees?: Referees;
   english?: EnglishLevel;
   cover?: CoverLetter;
+  /** Job advert pasted on the keyword-match page; kept with this CV version */
+  jobAd?: string;
   profile: Profile; experience: Experience[]; education: Education[];
   skills: string[]; extras: Extras;
 }

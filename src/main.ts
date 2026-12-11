@@ -13,12 +13,13 @@ import { renderCheck } from './pages/check';
 import { renderGuides } from './pages/guides';
 import { renderInterview, renderLinkedin, renderPhone, renderPhrases } from './pages/toolkit';
 import { renderCoverPage } from './pages/cover';
+import { renderKeywords } from './pages/keywords';
 
 type Page = (el: HTMLElement, arg?: string) => void;
 const ROUTES: Record<string, Page> = {
   '': renderLanding, builder: renderBuilder, import: renderImport,
   prompts: renderPrompts, check: renderCheck, guides: renderGuides,
-  cover: renderCoverPage, phrases: renderPhrases, interview: renderInterview, phone: renderPhone, linkedin: renderLinkedin,
+  cover: renderCoverPage, keywords: renderKeywords, phrases: renderPhrases, interview: renderInterview, phone: renderPhone, linkedin: renderLinkedin,
 };
 
 /** Global navigation: four task-based groups (Hick's law), each with its own local navigation. */
@@ -32,7 +33,7 @@ type GroupId = keyof typeof ICON;
 const GROUPS: { id: GroupId; label: Bi; items: [string, Bi][] }[] = [
   { id: 'home', label: UI.nav.home, items: [['', UI.nav.home]] },
   { id: 'make', label: UI.groups.make, items: [['builder', UI.nav.builder], ['cover', UI.nav2.cover], ['import', UI.nav.import]] },
-  { id: 'polish', label: UI.groups.polish, items: [['check', UI.nav.check], ['prompts', UI.nav.prompts], ['phrases', UI.nav2.phrases]] },
+  { id: 'polish', label: UI.groups.polish, items: [['check', UI.nav.check], ['keywords', UI.nav2.keywords], ['prompts', UI.nav.prompts], ['phrases', UI.nav2.phrases]] },
   { id: 'prepare', label: UI.groups.prepare, items: [['interview', UI.nav2.interview], ['phone', UI.nav2.phone], ['linkedin', UI.nav2.linkedin], ['guides', UI.nav.guides]] },
 ];
 const groupOf = (name: string) => GROUPS.find((g) => g.items.some(([r]) => r === name)) ?? GROUPS[0];

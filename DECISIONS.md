@@ -58,3 +58,5 @@
 - ATS: the sidebar template puts the main column first in the markup (CSS grid places it visually), so PDF text reads name, profile, experience, then sidebar.
 - ATS: section headings use standard names ("Technical skills", "Experience"); letter-spacing on headings stays ≤ .1em so text extraction does not split them into letters.
 - Exports are named after the candidate ("Name-CV.pdf/.docx"), since the file name is what recruiters and ATS store.
+- Keyword match (Polish → Keywords): paste a job advert; known skills/tools, acronyms and repeated phrases are extracted and checked against the CV with case, UK/US spelling, hyphen, plural and common-synonym folding. Runs in the browser; the advert is stored with the CV version.
+- Keyword match adds a missing skill only on request and reminds the user to add only what is true, ideally in a bullet with a result.
