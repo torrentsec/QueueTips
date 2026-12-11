@@ -1,0 +1,63 @@
+import type { CountryProfile, Spelling } from '../types';
+
+/** en-GB -> en-US pairs (stems are matched as whole words, with simple suffixes). */
+const PAIRS: [string, string][] = [
+  ['organise', 'organize'], ['organised', 'organized'], ['organising', 'organizing'], ['organisation', 'organization'], ['organisations', 'organizations'], ['organisational', 'organizational'],
+  ['optimise', 'optimize'], ['optimised', 'optimized'], ['optimising', 'optimizing'], ['optimisation', 'optimization'],
+  ['prioritise', 'prioritize'], ['prioritised', 'prioritized'], ['prioritising', 'prioritizing'], ['prioritisation', 'prioritization'],
+  ['standardise', 'standardize'], ['standardised', 'standardized'], ['standardisation', 'standardization'],
+  ['analyse', 'analyze'], ['analysed', 'analyzed'], ['analysing', 'analyzing'],
+  ['utilise', 'utilize'], ['utilised', 'utilized'], ['utilisation', 'utilization'],
+  ['specialise', 'specialize'], ['specialised', 'specialized'], ['specialising', 'specializing'], ['specialisation', 'specialization'],
+  ['recognise', 'recognize'], ['recognised', 'recognized'], ['summarise', 'summarize'], ['summarised', 'summarized'],
+  ['modernise', 'modernize'], ['modernised', 'modernized'], ['centralise', 'centralize'], ['centralised', 'centralized'],
+  ['digitise', 'digitize'], ['digitised', 'digitized'], ['digitisation', 'digitization'], ['localise', 'localize'], ['localised', 'localized'], ['localisation', 'localization'],
+  ['customise', 'customize'], ['customised', 'customized'], ['visualise', 'visualize'], ['visualisation', 'visualization'],
+  ['minimise', 'minimize'], ['minimised', 'minimized'], ['maximise', 'maximize'], ['maximised', 'maximized'],
+  ['mobilise', 'mobilize'], ['mobilised', 'mobilized'], ['monetise', 'monetize'], ['monetisation', 'monetization'],
+  ['capitalise', 'capitalize'], ['finalise', 'finalize'], ['finalised', 'finalized'], ['emphasise', 'emphasize'], ['apologise', 'apologize'],
+  ['revolutionise', 'revolutionize'], ['revolutionised', 'revolutionized'], ['synchronise', 'synchronize'], ['harmonise', 'harmonize'], ['harmonised', 'harmonized'],
+  ['colour', 'color'], ['colours', 'colors'], ['behaviour', 'behavior'], ['behaviours', 'behaviors'], ['behavioural', 'behavioral'],
+  ['favour', 'favor'], ['favourite', 'favorite'], ['honour', 'honor'], ['labour', 'labor'], ['neighbour', 'neighbor'], ['rumour', 'rumor'], ['endeavour', 'endeavor'],
+  ['centre', 'center'], ['centres', 'centers'], ['metre', 'meter'], ['metres', 'meters'], ['litre', 'liter'], ['theatre', 'theater'], ['fibre', 'fiber'],
+  ['programme', 'program'], ['programmes', 'programs'], ['catalogue', 'catalog'], ['dialogue', 'dialog'], ['analogue', 'analog'],
+  ['licence', 'license'], ['defence', 'defense'], ['offence', 'offense'], ['practise', 'practice'],
+  ['travelled', 'traveled'], ['travelling', 'traveling'], ['modelled', 'modeled'], ['modelling', 'modeling'], ['labelled', 'labeled'], ['labelling', 'labeling'],
+  ['cancelled', 'canceled'], ['cancelling', 'canceling'], ['fulfil', 'fulfill'], ['enrolment', 'enrollment'], ['enrol', 'enroll'], ['instalment', 'installment'],
+  ['judgement', 'judgment'], ['ageing', 'aging'], ['cheque', 'check'], ['grey', 'gray'], ['tyre', 'tire'], ['aluminium', 'aluminum'], ['learnt', 'learned'],
+];
+const GB2US = new Map(PAIRS);
+const US2GB = new Map(PAIRS.map(([g, u]) => [u, g]));
+// 'program' (software) and 'license' (verb) are valid in en-GB too, so never convert them US -> GB.
+US2GB.delete('program'); US2GB.delete('programs'); US2GB.delete('license'); US2GB.delete('practice'); US2GB.delete('check');
+
+const keepCase = (src: string, out: string): string =>
+  src === src.toUpperCase() && src.length > 1 ? out.toUpperCase() : src[0] === src[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;
+
+/** Convert spelling of free text to the target variety. */
+export function respell(text: string, to: Spelling): string {
+  const map = to === 'en-US' ? GB2US : US2GB;
+  return text.replace(/[A-Za-z]+/g, (w) => { const r = map.get(w.toLowerCase()); return r ? keepCase(w, r) : w; });
+}
+
+/** Words written in the other variety, for the checker. */
+export function foreignSpellings(text: string, target: Spelling): string[] {
+  const map = target === 'en-US' ? GB2US : US2GB;
+  const found = new Set<string>();
+  for (const w of text.match(/[A-Za-z]+/g) ?? []) { const r = map.get(w.toLowerCase()); if (r) found.add(`${w} → ${r}`); }
+  return [...found];
+}
+
+/**
+ * Adapt shared (UK-written) content to a country: spelling, "UK"/"영국" wording and CV/résumé.
+ * Keeps proper names such as UK ENIC.
+ */
+export function localise(text: string, c: CountryProfile, lang: 'en' | 'ko' = 'en'): string {
+  if (c.id === 'uk') return text;
+  let s = respell(text, c.spelling);
+  const theName = c.id === 'us' ? 'the US' : c.short;
+  s = s.replace(/\b[Tt]he UK\b(?! ENIC| NARIC)/g, theName).replace(/\bUK\b(?! ENIC| NARIC)/g, c.adjective);
+  s = s.replace(/영국/g, c.name.ko);
+  if (c.docName === 'résumé') s = lang === 'ko' ? s.replace(/\bCV\b/g, c.docNameKo) : s.replace(/\bCVs\b/g, 'résumés').replace(/\bCV\b/g, 'résumé');
+  return s;
+}

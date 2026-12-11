@@ -9,6 +9,11 @@ export interface Profile {
 export interface Experience {
   id: string; title: string; employer: string; employerNote: string;
   location: string; start: string; end: string; bullets: string[];
+  /** Korean grade (직급) chosen in the title translator, e.g. '대리' */
+  grade?: string;
+  managedPeople?: boolean;
+  /** One-line scope note under the title: team size, budget, remit */
+  scope?: string;
 }
 export interface Education {
   id: string; qualification: string; institution: string; location: string;
@@ -19,7 +24,12 @@ export interface CV {
   id: string; label: string; updatedAt: number;
   /** RoleProfile id; missing or unknown means 'other' */
   roleId?: string;
+  /** CountryProfile id; missing means 'uk' */
+  countryId?: CountryId;
   layout?: LayoutChoice;
+  referees?: Referees;
+  english?: EnglishLevel;
+  cover?: CoverLetter;
   profile: Profile; experience: Experience[]; education: Education[];
   skills: string[]; extras: Extras;
 }
@@ -32,7 +42,7 @@ export interface PromptDef {
   /** If set, the UI shows a textarea with this label; its value is passed as `input` */
   input?: Bi;
   /** Returns the English prompt, filled from the CV; use [PLACEHOLDER] for missing data */
-  build: (cv: CV, input: string) => string;
+  build: (cv: CV, input: string, ctx: PromptCtx) => string;
 }
 
 export interface GuideSection { heading: Bi; body: Bi } // body: paragraphs split by \n\n, lines starting "- " are bullets
@@ -41,6 +51,8 @@ export interface GuidePage { id: string; title: Bi; summary: Bi; sections: Guide
 export interface LandingContent { title: Bi; intro: Bi; diffs: { korean: Bi; uk: Bi }[] }
 
 export interface CheckContext { pages: number }
+/** Prompt builders may use the target country (third argument; older builders can ignore it). */
+export interface PromptCtx { country: CountryProfile }
 export interface CheckResult { pass: boolean; fix: Bi; detail?: string }
 export interface CheckRule { id: string; title: Bi; weight: number; run: (cv: CV, ctx: CheckContext) => CheckResult }
 
@@ -83,12 +95,26 @@ export interface RoleCore {
   /** Sample CV content used for gallery thumbnails before the user writes anything */
   sample: CVContent;
 }
-export interface RoleProfile extends RoleCore {
+/** Phrase bank + interview prep, one file per role (src/content/roles/<id>.extras.ts) */
+export interface InterviewQuestion {
+  kind: 'behavioural' | 'technical' | 'case';
+  /** English question as an interviewer would ask it */
+  q: string;
+  /** Korean meaning / what they are really testing */
+  ko: string;
+}
+export interface RoleExtras {
+  /** 15-20 Korean-style duty -> quantified achievement pairs (after in en-GB; adapted per country) */
+  phraseBank: BulletPair[];
+  /** Exactly 10: mix of behavioural and technical/case */
+  interviewQuestions: InterviewQuestion[];
+}
+export interface RoleProfile extends RoleCore, RoleExtras {
   /** Full prompt library for this role (shared templates with role context + role-only extras) */
   prompts: PromptDef[];
 }
 
-export type CVContent = Pick<CV, 'profile' | 'experience' | 'education' | 'skills' | 'extras'>;
+export type CVContent = Pick<CV, 'profile' | 'experience' | 'education' | 'skills' | 'extras'> & Partial<Pick<CV, 'referees'>>;
 
 /* ---------- Templates ---------- */
 export type TemplateId = 'classic' | 'modern' | 'compact' | 'tech' | 'consultant' | 'graduate' | 'sidebar' | 'editorial';
@@ -133,4 +159,72 @@ export interface DocxConfig {
   marginsMm: { top: number; right: number; bottom: number; left: number };
   /** Sidebar/Editorial only: one borderless 2-column table */
   twoColumn?: boolean;
+}
+
+/* ---------- Countries ---------- */
+export type CountryId = 'uk' | 'us' | 'ca' | 'au' | 'nz';
+export type Spelling = 'en-GB' | 'en-US';
+export interface OfficialLink {
+  label: Bi; url: string;
+  /** ISO date the link was last checked */
+  lastChecked: string;
+  /** true only if the URL was fetched and resolved */
+  verified: boolean;
+}
+export interface WorkRightsOption {
+  id: 'citizen-pr' | 'youth' | 'graduate' | 'sponsorship';
+  label: Bi;
+  /** English CV line; may contain [VISA NAME] / [DATE] placeholders */
+  template: string;
+  link: OfficialLink;
+}
+export type RefereesMode = 'with-contacts' | 'on-request' | 'omit';
+export interface CoverLetterRules {
+  greeting: string;          // with a name, e.g. 'Dear Ms [Surname],'
+  greetingUnknown: string;   // e.g. 'Dear Hiring Manager,'
+  signOff: string;           // when the name is known
+  signOffUnknown: string;    // when it is not
+  maxWords: number;
+  /** One line per paragraph: what it should do */
+  structure: Bi[];
+  notes: Bi;
+}
+export interface CountryProfile {
+  id: CountryId;
+  name: Bi;
+  /** Short English name used inside sentences: 'UK', 'US', 'Canada', 'Australia', 'New Zealand' */
+  short: string;
+  /** Adjective: 'UK', 'US', 'Canadian', 'Australian', 'New Zealand' */
+  adjective: string;
+  docName: 'CV' | 'résumé';
+  docNameKo: string;
+  typicalPages: string;      // e.g. '1-2'
+  maxPages: number;
+  spelling: Spelling;
+  dateFormat: string;        // e.g. 'Mar 2024'
+  personalDetails: Bi;       // the no-photo/DOB/personal-details rule
+  referees: RefereesMode;
+  workRights: WorkRightsOption[];
+  /** Country rules: build with the factories in src/content/countries/rules.ts */
+  checks: CheckRule[];
+  coverLetter: CoverLetterRules;
+  guideNotes: Bi[];
+  /** Plain-Korean explanation (with English) of how visa sponsorship generally works */
+  sponsorship: Bi;
+  /** How to find recruiters / talent acquisition people there (LinkedIn kit guide) */
+  recruiterTips: Bi[];
+  /** Tone hint for outreach prompts, English */
+  outreachTone: string;
+  /** Templates to add to the role's recommendations for this country */
+  recommendedTemplates?: TemplateId[];
+}
+
+/* ---------- Extra CV data ---------- */
+export interface Referee { id: string; name: string; title: string; organisation: string; email: string; phone: string; relationship: string }
+export interface Referees { enabled?: boolean; list: Referee[] }
+export type EnglishTest = '' | 'TOEIC' | 'IELTS' | 'OPIc' | 'TOEFL';
+export interface EnglishLevel { test: EnglishTest; score: string; tasks: string[] }
+export interface CoverLetter {
+  recipientName: string; company: string; jobTitle: string; ad: string;
+  opening: string; body: string; closing: string;
 }

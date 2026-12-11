@@ -12,7 +12,13 @@ export function setLang(l: Lang): void {
   listeners.forEach((f) => f());
 }
 export const onLangChange = (f: () => void): void => { listeners.push(f); };
-export const t = (bi: Bi): string => bi[lang] || bi.en;
+type Transform = (text: string, lang: Lang) => string;
+let transform: Transform = (x) => x;
+/** Set once at start-up: adapts every displayed string to the active CV's country (see lib/spelling localise). */
+export const setTransform = (f: Transform): void => { transform = f; };
+export const t = (bi: Bi): string => transform(bi[lang] || bi.en, lang);
+/** Localise a plain English string (content written in UK English) for the active country. */
+export const L = (s: string): string => transform(s, 'en');
 
 /** Escape text for safe insertion into HTML. */
 export const esc = (s: string): string =>
