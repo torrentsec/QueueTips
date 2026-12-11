@@ -332,4 +332,4 @@ dialog::backdrop { background: oklch(15% 0.02 var(--hue) / .45); backdrop-filter
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
-h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; } /* focus target for route changes, not a control */
+h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus, #preview:focus { outline: none; } /* focus target for route changes, not a control */

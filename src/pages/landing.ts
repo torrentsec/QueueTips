@@ -33,6 +33,7 @@ export function renderLanding(el: HTMLElement): void {
     cv.countryId = b.dataset.country as typeof cv.countryId;
     store.save(cv, true);
     renderLanding(el);
+    el.querySelector<HTMLElement>(`[data-country="${cv.countryId}"]`)?.focus({ preventScroll: true });
   }));
   el.querySelectorAll<HTMLElement>('[data-role]').forEach((b) => b.addEventListener('click', () => {
     const cv = store.getActive();

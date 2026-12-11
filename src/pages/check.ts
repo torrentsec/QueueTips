@@ -63,7 +63,7 @@ export function renderCheck(el: HTMLElement): void {
     ${failed.length ? `<h2>${t(UI.ux.toFix)} <span class="count">${failed.length}</span></h2><ul class="checks">${failed.map(item).join('')}</ul>`
       : `<p class="all-pass">${t(UI.ux.allPass)}</p>`}
     <details class="passed"><summary>${t(UI.ux.passed)} <span class="count">${passed.length}</span></summary><ul class="checks">${passed.map(item).join('')}</ul></details>`;
-  el.querySelector('#recheck')!.addEventListener('click', () => renderCheck(el));
+  el.querySelector('#recheck')!.addEventListener('click', () => { renderCheck(el); el.querySelector<HTMLElement>('#recheck')?.focus(); });
   el.querySelectorAll<HTMLElement>('[data-fix]').forEach((b) => b.addEventListener('click', () => {
     setStepFocus(b.dataset.fix as StepId, b.dataset.field!);
     location.hash = '#/builder';

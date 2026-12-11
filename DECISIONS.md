@@ -48,3 +48,4 @@
 - UX: no Korean webfont is bundled (keeps the worker small); Korean falls back to Apple SD Gothic Neo / Malgun Gothic / Noto Sans KR.
 - UX: after a re-render that removes the focused control (role picked, entry deleted), focus lands on the nearest sensible control, never <body>.
 - UX: the landing hero shows the sample CV until the user's CV has a summary and a titled job.
+- Each route gets a fresh <main> and the builder aborts its container listeners on re-render, so handlers never stack or edit a CV version that is no longer active.
