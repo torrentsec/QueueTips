@@ -39,6 +39,10 @@ export const UI = {
   email: b('Email', '이메일'), phone: b('Phone (+44 / +82)', '전화번호 (+44 / +82)'),
   location: b('Location (city, country)', '거주지 (도시, 국가)'), linkedin: b('LinkedIn URL', 'LinkedIn 주소'),
   rightToWork: b('Right to work in the UK', '영국 취업 자격 (비자)'),
+  // Placeholders use 홍길동, the name Korean forms use as an example, romanised as the app does it.
+  fullNamePh: b('e.g. Gil-dong Hong (given name first; add an English name in brackets if you use one)', '예: Gil-dong Hong (이름 먼저, 성은 뒤에. 영어 이름이 있으면 괄호 안에)'),
+  emailPh: b('e.g. gildong.hong@gmail.com', '예: gildong.hong@gmail.com'),
+  linkedinPh: b('e.g. linkedin.com/in/gildonghong', '예: linkedin.com/in/gildonghong'),
   rightToWorkPh: b('e.g. Youth Mobility Scheme visa, valid until Mar 2027', '예: Youth Mobility Scheme visa, valid until Mar 2027'),
   summary: b('Personal profile (3–4 sentences)', '자기소개 요약 (3–4문장)'),
   jobTitle: b('Job title', '직함'), employer: b('Employer', '회사명'),

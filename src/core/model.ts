@@ -15,6 +15,12 @@ import type { CV, Education, Experience, LayoutChoice, Referee } from '../types'
  */
 export const uid = (): string => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
+/**
+ * The name shown on a CV, cover letter or Word file until the person types theirs: 홍길동, the
+ * name Korean forms use as an example, romanised the way the app romanises names.
+ */
+export const PLACEHOLDER_NAME = 'Gil-dong Hong';
+
 /** The layout a CV uses until the person picks another: the Modern template, navy accent, first font pair. */
 export const DEFAULT_LAYOUT: Readonly<LayoutChoice> = Object.freeze({ templateId: 'modern', accent: 'navy', fontPair: 0 });
 

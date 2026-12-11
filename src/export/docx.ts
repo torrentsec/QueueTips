@@ -9,6 +9,7 @@ import {
   Table, TableCell, TableRow, TabStopType, TextRun, WidthType, convertMillimetersToTwip,
 } from 'docx';
 import { documentStem } from '../core/fileName';
+import { PLACEHOLDER_NAME } from '../core/model';
 import type { CVContent, CountryProfile, CoverLetter, LayoutChoice, RoleProfile, SectionKey, TemplateDef } from '../types';
 import { ACCENTS } from '../templates/accents';
 import { refereePlan, workRightsLabel } from '../core/cvContext';
@@ -69,7 +70,7 @@ function headerBlock(p: CVContent['profile'], accent: string): Paragraph[] {
   if (has(p.email)) add(link(p.email.trim(), `mailto:${p.email.trim()}`));
   for (const l of [p.linkedin, p.github, p.portfolio]) if (has(l)) add(link(l.trim(), href(l)));
   return [
-    new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun(has(p.fullName) ? p.fullName.trim() : 'Your Name')] }),
+    new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun(has(p.fullName) ? p.fullName.trim() : PLACEHOLDER_NAME)] }),
     ...(has(p.headline) ? [new Paragraph({ children: [new TextRun({ text: p.headline.trim(), color: accent })] })] : []),
     ...(contact.length ? [new Paragraph({ children: contact })] : []),
   ];

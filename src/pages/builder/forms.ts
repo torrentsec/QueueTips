@@ -229,9 +229,9 @@ export function stepForm(cv: CV, role: RoleProfile): string {
       return layoutForm(cv);
     case 'profile':
       return `${roleHelp(role, 'profile')}<div class="grid2">
-        ${field('profile.fullName', p.fullName, UI.fullName)}${field('profile.headline', p.headline, UI.headline, { ph: english(ph.headline) })}
-        ${field('profile.email', p.email, UI.email, { type: 'email' })}${field('profile.phone', p.phone, UI.phone, { type: 'tel' })}
-        ${field('profile.location', p.location, UI.location)}${field('profile.linkedin', p.linkedin, UI.linkedin)}
+        ${field('profile.fullName', p.fullName, UI.fullName, { ph: UI.fullNamePh })}${field('profile.headline', p.headline, UI.headline, { ph: english(ph.headline) })}
+        ${field('profile.email', p.email, UI.email, { type: 'email', ph: UI.emailPh })}${field('profile.phone', p.phone, UI.phone, { type: 'tel' })}
+        ${field('profile.location', p.location, UI.location)}${field('profile.linkedin', p.linkedin, UI.linkedin, { ph: UI.linkedinPh })}
         ${field('profile.github', p.github, UI.github)}${field('profile.portfolio', p.portfolio, UI.portfolio)}
       </div>
       ${field('profile.rightToWork', p.rightToWork, UI.rightToWork, { ph: UI.rightToWorkPh })}

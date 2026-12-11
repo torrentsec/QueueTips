@@ -20,6 +20,7 @@ import { officialLine } from '../content/native';
 import type { CVContent, CountryProfile, CoverLetter, LayoutChoice, RoleProfile, SectionKey, TemplateDef } from '../types';
 import { ACCENTS } from './accents';
 import { esc } from '../core/html';
+import { PLACEHOLDER_NAME } from '../core/model';
 import { refereePlan, workRightsLabel } from '../core/cvContext';
 import { coverLines } from '../core/coverLetter';
 
@@ -74,7 +75,7 @@ export function renderCV(cv: CVContent, role: RoleProfile, tpl: TemplateDef, lay
   const contact = [p.location, p.phone, p.email].filter(has).map((x) => `<span>${esc(x)}</span>`).concat(links)
     .map((x, i) => `<span class="ci">${i ? '<span class="sep"> | </span>' : ''}${x}</span>`).join('');
   const head = `<header class="cv-head">
-    <h1 class="cv-name">${has(p.fullName) ? esc(p.fullName) : '<span class="cv-ph">Your Name</span>'}</h1>
+    <h1 class="cv-name">${has(p.fullName) ? esc(p.fullName) : `<span class="cv-ph">${PLACEHOLDER_NAME}</span>`}</h1>
     ${has(p.headline) ? `<div class="cv-headline">${esc(p.headline)}</div>` : ''}
     ${contact ? `<div class="cv-contact">${contact}</div>` : ''}
   </header>`;
@@ -183,6 +184,6 @@ export function renderCover(cv: CVContent, cover: CoverLetter, role: RoleProfile
     ${has(cover.jobTitle) ? `<p class="cl-block"><strong>Re: ${esc(cover.jobTitle)}</strong></p>` : ''}
     <p class="cl-block">${esc(lines.greeting)}</p>
     ${blocks(cover.opening)}${blocks(cover.body)}${blocks(cover.closing)}
-    <p class="cl-block cl-sign">${esc(lines.signOff)}<br><strong>${esc(cv.profile.fullName || 'Your Name')}</strong></p></div>`;
+    <p class="cl-block cl-sign">${esc(lines.signOff)}<br><strong>${esc(cv.profile.fullName || PLACEHOLDER_NAME)}</strong></p></div>`;
   return headerOnly.replace(/<\/article>$/, `${letter}</article>`);
 }
