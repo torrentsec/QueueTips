@@ -36,3 +36,9 @@
 - Lint is shown as a panel under each field (highlighted line, message, one-tap rewrites) rather than an overlay inside the textarea: simpler and reliable on mobile.
 - Independent reviewer: an Opus subagent that wrote none of the content. Opus is the strongest model available to the Agent tool here.
 - Exemplars (mid + senior per role, UK English) replace the old role samples and feed the phrase bank and previews; other countries see them through the spelling, currency and contact-detail transform.
+- UX: navigation grouped into Home / Create / Polish / Prepare (Hick's law), with a sub-nav per group and a bottom tab bar on mobile.
+- UX: builder shows step completion, a progress bar and Back/Next; rare or destructive version actions moved into a "⋯" popover menu.
+- UX: the checker leads with a score ring, sorts fixes by weight and links each one to the builder step that fixes it.
+- UX: OKLCH colour tokens with automatic dark mode; the CV sheet stays white so the preview matches the printed result.
+- UX: View Transitions and the Popover API are progressive enhancements: the page works without them and motion respects reduced-motion.
+- UX: Korean text uses word-break: keep-all so lines break between words, not inside them.
