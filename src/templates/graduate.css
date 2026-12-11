@@ -1,0 +1,11 @@
+/* Graduate: spacious, education first, friendly hierarchy. */
+.cv.tpl-graduate .cv-head { padding-bottom: 3.5mm; border-bottom: .75pt solid var(--accent); }
+.cv.tpl-graduate .cv-name { font-size: 22pt; letter-spacing: -.01em; }
+.cv.tpl-graduate .cv-headline { color: var(--accent); font-weight: 600; }
+.cv.tpl-graduate .cv-sec > h2 { border-bottom: none; font-size: 11pt; letter-spacing: .06em; padding-bottom: 0; }
+.cv.tpl-graduate .cv-sec > h2::before { content: ''; display: inline-block; width: 3mm; height: 3mm; margin-right: 2mm; background: var(--accent); vertical-align: -.3mm; }
+.cv.tpl-graduate .cv-entry { padding-left: 5mm; }
+.cv.tpl-graduate .cv-role { color: #111; }
+.cv.tpl-graduate .cv-org { font-weight: 600; color: #333; }
+.cv.tpl-graduate .cv-details { color: #333; }
+.cv.tpl-graduate .cv-sec > p, .cv.tpl-graduate .cv-extras { padding-left: 5mm; }

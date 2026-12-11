@@ -10,8 +10,14 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "wrangler": "^4.173.1"
+  },
+  "dependencies": {
+    "docx": "^9.16.2"
   }
 }

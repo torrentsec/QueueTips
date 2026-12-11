@@ -1,0 +1,12 @@
+/* Compact: tight spacing for experienced candidates, minimal rules. */
+.cv.tpl-compact .cv-head { padding-bottom: 1.5mm; margin-bottom: 2.5mm; }
+.cv.tpl-compact .cv-name { font-size: 16pt; letter-spacing: -.01em; }
+.cv.tpl-compact .cv-headline { font-size: 10.5pt; margin-top: .5mm; color: var(--accent); font-weight: 600; }
+.cv.tpl-compact .cv-contact { font-size: 9pt; margin-top: 1mm; }
+.cv.tpl-compact .cv-sec > h2 { font-size: 9.5pt; border-bottom: none; padding-bottom: 0; margin-bottom: 1mm; letter-spacing: .08em; }
+.cv.tpl-compact .cv-entry-head { gap: 3mm; }
+.cv.tpl-compact .cv-meta, .cv.tpl-compact .cv-dates { font-size: 9pt; }
+.cv.tpl-compact ul { margin-top: .5mm; padding-left: 4mm; }
+.cv.tpl-compact li { margin-bottom: .3mm; }
+.cv.tpl-compact p { margin-bottom: .8mm; }
+.cv.tpl-compact .cv-skill-groups li { margin-bottom: .3mm; }

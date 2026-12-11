@@ -1,0 +1,7 @@
+/* Modern: single column, clean sans-serif, thin accent rules. The default. */
+.cv.tpl-modern .cv-head { padding-bottom: 3mm; border-bottom: .75pt solid var(--accent); }
+.cv.tpl-modern .cv-name { font-size: 21pt; letter-spacing: -.015em; }
+.cv.tpl-modern .cv-headline { color: var(--accent); font-weight: 600; }
+.cv.tpl-modern .cv-sec > h2 { border-bottom: none; padding-bottom: 0; display: flex; align-items: center; gap: 2.5mm; }
+.cv.tpl-modern .cv-sec > h2::after { content: ''; flex: 1; border-top: .5pt solid color-mix(in srgb, var(--accent) 45%, white); }
+.cv.tpl-modern .cv-org { font-weight: 600; color: #333; }

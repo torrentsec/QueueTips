@@ -1,0 +1,13 @@
+/* Tech: single column, mono accents for links and dates, skills band. */
+.cv.tpl-tech .cv-head { padding-bottom: 2.5mm; border-bottom: .75pt solid var(--accent); }
+.cv.tpl-tech .cv-name { font-size: 20pt; letter-spacing: -.01em; }
+.cv.tpl-tech .cv-headline { color: #333; font-weight: 500; }
+.cv.tpl-tech .cv-contact { font-size: 9.5pt; }
+.cv.tpl-tech .cv-link { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 9pt; color: var(--accent); font-weight: 500; }
+.cv.tpl-tech .cv-sec > h2 { border-bottom: .5pt solid #ccc; font-size: 10pt; letter-spacing: .09em; }
+.cv.tpl-tech .cv-dates { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 8.8pt; color: #555; }
+.cv.tpl-tech .cv-role { font-weight: 600; }
+.cv.tpl-tech .cv-org { color: var(--accent); font-weight: 500; }
+.cv.tpl-tech .cv-band { border-left-width: 2.5pt; background: color-mix(in srgb, var(--accent) 5%, white); }
+.cv.tpl-tech .cv-band p { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 9pt; line-height: 1.5; }
+.cv.tpl-tech li::marker { color: var(--accent); }
