@@ -2,7 +2,7 @@
 .cv.tpl-sidebar .cv-head { padding-bottom: 3mm; border-bottom: 1.5pt solid var(--accent); }
 .cv.tpl-sidebar .cv-name { font-size: 21pt; letter-spacing: -.01em; }
 .cv.tpl-sidebar .cv-headline { color: var(--accent); font-weight: 600; }
-.cv.tpl-sidebar .cv-cols { gap: 6mm; }
+
 .cv.tpl-sidebar .cv-side { background: color-mix(in srgb, var(--accent) 7%, white); padding: 3.5mm 3.5mm; border-top: 2pt solid var(--accent); align-self: start; }
 .cv.tpl-sidebar .cv-side .cv-sec > h2 { font-size: 9.5pt; border-bottom: .5pt solid color-mix(in srgb, var(--accent) 50%, white); }
 .cv.tpl-sidebar .cv-side .cv-skill-groups li { font-size: .95em; padding-left: 2.5mm; border-left: 1.5pt solid color-mix(in srgb, var(--accent) 45%, white); margin-bottom: 1.2mm; }
