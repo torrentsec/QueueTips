@@ -16,7 +16,7 @@ import { UI } from '../content/ui';
 import { esc } from '../core/html';
 import { t } from '../services/i18n';
 import { getActive } from '../services/store';
-import { copyText } from '../services/clipboard';
+import { copyFrom } from '../ui/copyBlock';
 import type { Section } from '../types';
 
 /** The order prompt groups appear in, matching the order of a CV. */
@@ -24,9 +24,6 @@ const ORDER: Section[] = ['general', 'profile', 'experience', 'education', 'skil
 
 /** What people typed into each prompt's input box, by prompt id. Module-level so it survives a redraw. */
 const inputs: Record<string, string> = {};
-
-/** How long the "Copied" confirmation stays on the button. */
-const COPIED_MS = 1500;
 
 /** Draw the prompts for the active CV's role into `el`. */
 export function renderPrompts(el: HTMLElement): void {
@@ -62,12 +59,7 @@ export function renderPrompts(el: HTMLElement): void {
     if (input) { input.value = inputs[def.id] ?? ''; input.addEventListener('input', update); }
 
     // Copy to the clipboard; if the browser refuses, select the text so people can copy it by hand.
-    copyButton.addEventListener('click', async () => {
-      if (await copyText(output.value)) {
-        copyButton.textContent = t(UI.copied);
-        setTimeout(() => { copyButton.textContent = t(UI.copy); }, COPIED_MS);
-      } else { output.focus(); output.select(); }
-    });
+    copyButton.addEventListener('click', () => { void copyFrom(output, copyButton); });
     update();
   });
 }

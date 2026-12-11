@@ -13,7 +13,7 @@
 import { UI } from '../content/ui';
 import { runChecks } from '../core/check';
 import { roleOf } from '../core/cvContext';
-import { fixTargetFor } from '../core/fixTarget';
+import { fixTargetFor, type FixField } from '../core/fixTarget';
 import { estimatePages } from '../ui/cvPreview';
 import { esc } from '../core/html';
 import { t } from '../services/i18n';
@@ -32,7 +32,7 @@ const impactLevel = (rule: CheckRule): 1 | 2 | 3 => (rule.weight >= 8 ? 3 : rule
  * The CSS selector for a fix target's field. The builder marks each input with data-f="<path>";
  * the referees switch is the one control without a path.
  */
-const selectorFor = (field: string): string => field === 'referees' ? '[data-ref-on]' : `[data-f="${field}"]`;
+const selectorFor = (field: FixField): string => field.kind === 'refereeSwitch' ? '[data-ref-on]' : `[data-f="${field.path}"]`;
 
 /** Draw the check results for the active CV. */
 export function renderCheck(el: HTMLElement): void {

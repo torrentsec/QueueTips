@@ -30,7 +30,7 @@ import { countWords, estimatePages, renderFor, templateOf } from '../../ui/cvPre
 import { countryOf, layoutOf, recommendedTemplates, roleOf } from '../../core/cvContext';
 import { TEMPLATES } from '../../templates';
 import { ACCENTS } from '../../templates/accents';
-import type { Bi, CV, Referee, RoleProfile, SectionKey } from '../../types';
+import type { Bi, CV, Referee, RoleProfile, SectionKey, TemplateId } from '../../types';
 
 /** Example text in placeholders is English in both languages (it shows what to write on the CV). */
 const english = (s: string): Bi => ({ en: s, ko: s });
@@ -156,7 +156,7 @@ function layoutForm(cv: CV): string {
   const current = templateOf(cv);
   const recommended = recommendedTemplates(cv);
   // Recommended templates first, in recommendation order; the rest keep their order.
-  const rank = (id: string): number => recommended.indexOf(id as never) + 1 || 99;
+  const rank = (id: TemplateId): number => recommended.indexOf(id) + 1 || 99;
   const sorted = [...TEMPLATES].sort((a, b) => rank(a.id) - rank(b.id));
   const cards = sorted.map((tpl) => `<button type="button" class="tpl-card" data-tpl="${tpl.id}" aria-pressed="${tpl.id === current.id}">
       <div class="thumb"><div class="sheet">${renderFor(cv, { tpl, sampleIfBlank: true })}</div></div>

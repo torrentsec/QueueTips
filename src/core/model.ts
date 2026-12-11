@@ -16,7 +16,7 @@ import type { CV, Education, Experience, LayoutChoice, Referee } from '../types'
 export const uid = (): string => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
 /** The layout a CV uses until the person picks another: the Modern template, navy accent, first font pair. */
-export const DEFAULT_LAYOUT: LayoutChoice = { templateId: 'modern', accent: 'navy', fontPair: 0 };
+export const DEFAULT_LAYOUT: Readonly<LayoutChoice> = Object.freeze({ templateId: 'modern', accent: 'navy', fontPair: 0 });
 
 /** A new, empty CV. `label` is the version name shown in the version picker, not the person's name. */
 export function emptyCV(label = 'My CV'): CV {

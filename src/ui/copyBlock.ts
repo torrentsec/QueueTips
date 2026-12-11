@@ -24,16 +24,23 @@ export const copyBlock = (text: string, rows = 6): string =>
  * person can copy it themselves.
  */
 export function wireCopy(container: HTMLElement): void {
-  container.addEventListener('click', async (ev) => {
+  container.addEventListener('click', (ev) => {
     const button = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]');
     if (!button) return;
-    const area = button.parentElement!.querySelector('textarea')!;
-    if (await copyText(area.value)) {
-      button.textContent = t(UI.copied);
-      setTimeout(() => { button.textContent = t(UI.copy); }, CONFIRM_MS);
-    } else {
-      area.focus();
-      area.select();
-    }
+    void copyFrom(button.parentElement!.querySelector('textarea')!, button);
   });
+}
+
+/**
+ * Copy the text in `area` and say "Copied!" on `button` for a moment. If the browser refuses, select
+ * the text so the person can copy it by hand. Shared by `wireCopy` and the AI prompts page.
+ */
+export async function copyFrom(area: HTMLTextAreaElement, button: HTMLButtonElement): Promise<void> {
+  if (await copyText(area.value)) {
+    button.textContent = t(UI.copied);
+    setTimeout(() => { button.textContent = t(UI.copy); }, CONFIRM_MS);
+  } else {
+    area.focus();
+    area.select();
+  }
 }

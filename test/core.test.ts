@@ -1,7 +1,8 @@
 /**
  * Unit tests for the small core modules that pages used to do inline: CV editing helpers,
  * builder steps, cover letter lines, the phrase bank, fix targets, the import review and
- * the rewriter's advice. Run as part of `npm test`.
+ * the rewriter's advice, backups, referees, keyword scores, sources, example counts and hash
+ * routing. Run as part of `npm test`.
  */
 import { addSkill, appendBullet, emptyCV, emptyExperience, jobName, moveEntry } from '../src/core/model';
 import { builderSteps, stepDone } from '../src/core/builderSteps';
@@ -15,7 +16,14 @@ import { getCountry } from '../src/content/countries';
 import { getStandards } from '../src/content/standards';
 import { getRole } from '../src/content/roles';
 import { EXEMPLARS } from '../src/content/exemplars';
-import type { CheckRule } from '../src/types';
+import { EXAMPLE_COUNT, levelsFor } from '../src/content/exemplars';
+import { BackupError, parseBackup, serialiseBackup } from '../src/core/backup';
+import { setAtPath } from '../src/core/cvPath';
+import { refereePlan } from '../src/core/cvContext';
+import { summariseMatch, type Keyword } from '../src/core/keywords';
+import { countrySources } from '../src/core/sources';
+import { pageChanged, parseHash } from '../src/core/hashRoute';
+import type { CheckRule, Referee } from '../src/types';
 
 let fail = 0;
 const ok = (cond: boolean, label: string): void => { if (!cond) { fail++; console.log(`FAIL ${label}`); } };
@@ -72,10 +80,10 @@ const ok = (cond: boolean, label: string): void => { if (!cond) { fail++; consol
   const length = fixTargetFor(rule('length', '2 pages or fewer'));
   ok(length.step === 'layout', 'page length is fixed on the layout step');
   const rights = fixTargetFor(rule('work-rights', 'Work rights in UK stated'));
-  ok(rights.step === 'profile' && rights.field === 'profile.rightToWork', 'work rights opens the right-to-work field');
+  ok(rights.step === 'profile' && rights.field.kind === 'input' && rights.field.path === 'profile.rightToWork', 'work rights opens the right-to-work field');
   const referees = fixTargetFor(rule('referees', 'Two referees with contact details'));
-  ok(referees.step === 'extras' && referees.field === 'referees', 'referees open the referee switch');
-  ok(fixTargetFor(rule('mystery', 'Something new')).field === 'experience.0.bullets', 'unknown rules go to the bullets');
+  ok(referees.step === 'extras' && referees.field.kind === 'refereeSwitch', 'referees open the referee switch');
+  ok(JSON.stringify(fixTargetFor(rule('mystery', 'Something new')).field) === JSON.stringify({ kind: 'input', path: 'experience.0.bullets' }), 'unknown rules go to the bullets');
 }
 
 /* ---- import review ---- */
@@ -99,6 +107,87 @@ const ok = (cond: boolean, label: string): void => { if (!cond) { fail++; consol
   ok(bulletAdvice(finishedBullet(good, settings), good, settings).length === 0, 'a complete bullet has no advice');
   const us = { country: getCountry('us'), standards: getStandards('us'), current: false };
   ok(/organized/i.test(finishedBullet({ ...emptyParts(), verb: 'organise', what: 'a hackathon' }, us)), 'US spelling in the finished bullet');
+}
+
+/* ---- import review: the duty-list flag ---- */
+{
+  const parsed = reviewImport('경력사항\n2019.03 ~ 현재 | (주)카카오 | 대리\n담당 업무: 결제 시스템 개선');
+  ok(parsed.report.koreanBullets > 0 && !parsed.fixes.some((m) => m.flag.id === 'duty-list'), 'duty list not repeated once the parser lists the Korean bullets');
+  const english = reviewImport('Responsible for payroll for 200 staff');
+  ok(english.fixes.some((m) => m.flag.id === 'duty-list'), 'duty list flagged when there are no Korean bullets');
+}
+
+/* ---- backup ---- */
+{
+  const problem = (text: string): string => { try { parseBackup(text); return 'none'; } catch (e) { return e instanceof BackupError ? e.problem : 'other'; } };
+  ok(problem('{nope') === 'not-json', 'broken JSON is not-json');
+  ok(problem('{"kind":"something-else","cvs":[]}') === 'not-backup', 'another JSON file is not-backup');
+  ok(problem('{"kind":"queuetips-backup","version":1,"cvs":[{"id":1}]}') === 'no-cvs', 'a backup with no valid CV is no-cvs');
+  const cv = emptyCV('Mine');
+  const restored = parseBackup(serialiseBackup([cv, { broken: true } as never]));
+  ok(restored.length === 1 && restored[0].label === 'Mine' && restored[0].id !== cv.id, 'valid CVs restore with a fresh id; broken ones are skipped');
+}
+
+/* ---- setAtPath ---- */
+{
+  const cv = emptyCV();
+  cv.experience.push(emptyExperience());
+  setAtPath(cv, 'profile.summary', 'Hello');
+  setAtPath(cv, 'experience.0.bullets', 'One\nTwo');
+  setAtPath(cv, 'skills', 'SQL\nPython');
+  ok(cv.profile.summary === 'Hello', 'setAtPath sets text');
+  ok(cv.experience[0].bullets.join('|') === 'One|Two' && cv.skills.join('|') === 'SQL|Python', 'setAtPath splits bullets and skills into lines');
+}
+
+/* ---- referees ---- */
+{
+  const ref = (name: string): Referee => ({ id: name || 'x', name, title: '', organisation: '', email: '', phone: '', relationship: '' });
+  const cv = emptyCV();
+  cv.referees = { list: [ref('Kim'), ref('  ')] };
+  const au = refereePlan(cv, getCountry('au'));
+  ok(au.list.length === 1 && !au.referencesLine, 'Australia lists named referees by default');
+  ok(refereePlan(cv, getCountry('uk')).list.length === 0 && refereePlan(cv, getCountry('uk')).referencesLine, 'the UK keeps the on-request line by default');
+  cv.referees.enabled = true;
+  ok(refereePlan(cv, getCountry('uk')).list.length === 1, 'the UK lists referees when switched on');
+  const us = refereePlan(cv, getCountry('us'));
+  ok(us.list.length === 0 && !us.referencesLine, 'the US never shows referees or the line');
+}
+
+/* ---- keyword summary ---- */
+{
+  const kw = (term: string, found: boolean, kind: Keyword['kind'] = 'skill'): Keyword => ({ term, kind, count: 1, found });
+  const summary = summariseMatch([kw('SQL', true), kw('Python', false), kw('roadmap', false, 'term'), kw('Excel', true)]);
+  ok(summary.percent === 50 && summary.tone === 'ok', '2 of 4 found is 50%, ok');
+  ok(summary.missingCore.map((k) => k.term).join() === 'Python' && summary.missingTerms.map((k) => k.term).join() === 'roadmap', 'missing keywords split into core and terms');
+  ok(summariseMatch([kw('SQL', true)]).tone === 'good' && summariseMatch([kw('SQL', false)]).tone === 'bad', 'tone thresholds');
+  ok(summariseMatch([]).percent === 0, 'an empty list scores 0 without dividing by zero');
+}
+
+/* ---- sources ---- */
+{
+  const uk = getCountry('uk');
+  const sources = countrySources(uk, getStandards('uk'), (l) => l.en);
+  const urls = sources.map((s) => s.url);
+  ok(sources.length > 0 && new Set(urls).size === urls.length, 'sources are listed once each');
+  ok(sources.every((s) => /^https:\/\//.test(s.url) && s.label.length > 0), 'every source has a label and an https link');
+}
+
+/* ---- example counts ---- */
+{
+  const counted = Object.values(EXEMPLARS).reduce((n, examples) => n + levelsFor(examples).length, 0);
+  ok(EXAMPLE_COUNT === counted && EXAMPLE_COUNT > 0, `EXAMPLE_COUNT matches the levels present (${EXAMPLE_COUNT})`);
+  ok(!levelsFor(Object.values(EXEMPLARS)[0]).includes('executive' as never), 'there are no executive examples');
+}
+
+/* ---- hash routing ---- */
+{
+  ok(parseHash('').page === '' && parseHash('#/').page === '', 'no hash and #/ are the home page');
+  const p = parseHash('#/examples/data%20analyst');
+  ok(p.page === 'examples' && p.arg === 'data analyst', 'parseHash decodes the argument');
+  ok(pageChanged('', '#/'), 'no hash to #/ counts as a change (focus moves to the heading)');
+  ok(!pageChanged('', '#'), "'' and # are both no hash");
+  ok(!pageChanged('#/examples/a', '#/examples/b'), 'same page with a different argument is not a page change');
+  ok(pageChanged('#/builder', '#/check'), 'a different page is a change');
 }
 
 if (fail) { console.log(`${fail} core test(s) failed`); process.exit(1); }

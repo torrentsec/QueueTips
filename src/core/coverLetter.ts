@@ -12,7 +12,7 @@
 import type { CountryProfile, CoverLetter } from '../types';
 
 /** A blank cover letter, used the first time someone opens the cover letter page for a CV. */
-export const EMPTY_COVER: CoverLetter = { recipientName: '', company: '', jobTitle: '', ad: '', opening: '', body: '', closing: '' };
+export const EMPTY_COVER: Readonly<CoverLetter> = Object.freeze({ recipientName: '', company: '', jobTitle: '', ad: '', opening: '', body: '', closing: '' });
 
 /** The lines around the letter's body that depend on whether the reader's name is known. */
 export interface CoverLines {

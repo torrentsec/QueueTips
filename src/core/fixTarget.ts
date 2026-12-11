@@ -15,11 +15,14 @@
 import type { BuilderStep, CheckRule } from '../types';
 
 /**
- * Where a fix happens: the builder step, and the field inside it.
- * `field` is a CV path such as "profile.summary" or "experience.0.bullets" (the builder marks
- * each input with data-f="<path>"), or "referees" for the show-referees switch.
+ * The control a fix lands on: an input named by its CV path, such as "profile.summary" or
+ * "experience.0.bullets" (the builder marks each input with data-f="<path>"), or the
+ * show-referees switch, which has no path of its own.
  */
-export interface FixTarget { step: BuilderStep; field: string }
+export type FixField = { kind: 'input'; path: string } | { kind: 'refereeSwitch' };
+
+/** Where a fix happens: the builder step, and the control inside it. */
+export interface FixTarget { step: BuilderStep; field: FixField }
 
 /** The text a rule is recognised by: its id and English title, lower-cased. */
 const keyOf = (rule: CheckRule): string => `${rule.id} ${rule.title.en}`.toLowerCase();
@@ -36,22 +39,23 @@ function stepFor(key: string): BuilderStep {
 }
 
 /** The field that fixes a rule. Checked in order: the first match wins. */
-function fieldFor(key: string): string {
+function fieldFor(key: string): FixField {
+  const input = (path: string): FixField => ({ kind: 'input', path });
   // Referees first: the referee rule's title mentions "contact details", which would otherwise
   // send it to the name field on the profile step.
-  if (/referee/.test(key)) return 'referees';
-  if (/work-rights|right to work/.test(key)) return 'profile.rightToWork';
-  if (/linkedin/.test(key)) return 'profile.linkedin';
-  if (/github|portfolio/.test(key)) return 'profile.github';
-  if (/name-contact|contact/.test(key)) return 'profile.fullName';
-  if (/summary|profile/.test(key)) return 'profile.summary';
-  if (/gpa|education|degree/.test(key)) return 'education.0.details';
-  if (/interest/.test(key)) return 'extras.interests';
-  if (/english|language/.test(key)) return 'extras.languages';
-  if (/skill|stack|tools|tech-in/.test(key)) return 'skills';
-  if (/employer/.test(key)) return 'experience.0.employerNote';
-  if (/title/.test(key)) return 'experience.0.title';
-  return 'experience.0.bullets';
+  if (/referee/.test(key)) return { kind: 'refereeSwitch' };
+  if (/work-rights|right to work/.test(key)) return input('profile.rightToWork');
+  if (/linkedin/.test(key)) return input('profile.linkedin');
+  if (/github|portfolio/.test(key)) return input('profile.github');
+  if (/name-contact|contact/.test(key)) return input('profile.fullName');
+  if (/summary|profile/.test(key)) return input('profile.summary');
+  if (/gpa|education|degree/.test(key)) return input('education.0.details');
+  if (/interest/.test(key)) return input('extras.interests');
+  if (/english|language/.test(key)) return input('extras.languages');
+  if (/skill|stack|tools|tech-in/.test(key)) return input('skills');
+  if (/employer/.test(key)) return input('experience.0.employerNote');
+  if (/title/.test(key)) return input('experience.0.title');
+  return input('experience.0.bullets');
 }
 
 /** Where in the builder to fix a failed rule. */
