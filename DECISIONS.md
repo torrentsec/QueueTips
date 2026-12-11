@@ -68,3 +68,6 @@
 - Korean CV import converts rather than copies: personal details (DOB, gender, military service, full address, high school, test scores, driving licence) are left out; well-known employers, universities, majors, grades (kept as the official title), departments, certificates, dates, phone and name are translated; the rest is listed as to-dos. A review panel shows all three before anything is created.
 - Names are romanised in English order with the spellings most passports use (김지우 → Ji-woo Kim), always with a reminder to match the passport.
 - Overseas GPAs are kept on their original scale (GPA 3.8/4.5), never converted to a UK classification, per the standards files.
+- Bullet rewriter (Polish → Rewrite a bullet): builds one achievement bullet from short answers (verb, what, scale, method, what changed from/to or by %, money value) with no AI. Korean duty words in the original suggest verbs (기획 → Planned, 절감 → Cut); tense follows whether the job is current; spelling and currency follow the country; the result runs through the same lint as the builder.
+- Numbers stay the user's own: the rewriter never invents a figure, marks estimates with "c.", and suggests giving scale when nothing can be measured.
+- Builder and lint link straight to the rewriter for a vague or still-Korean line.

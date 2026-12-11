@@ -133,6 +133,7 @@ function stepForm(cv: CV, role: RoleProfile): string {
         ${field(`experience.${i}.scope`, e.scope, TITLE_UI.scope, { ph: TITLE_UI.scopePh })}
         ${field(`experience.${i}.employerNote`, e.employerNote, UI.employerNote, { ph: UI.employerNotePh })}
         ${field(`experience.${i}.bullets`, e.bullets.join('\n'), UI.bullets, { area: 5, ph: en(ph.bullets) })}${lintPanel(cv, `experience.${i}.bullets`)}
+        <p class="small"><a href="#/rewrite/${i}.0">${t(UI.rw.link)} →</a></p>
       </fieldset>`).join('') + `<button type="button" class="btn" data-act="add" data-kind="experience">${t(UI.addExperience)}</button>`;
     case 'education': return cv.education.map((e, i) => `<fieldset class="entry">
         <legend>${esc(e.qualification || e.institution || `#${i + 1}`)}</legend>${entryTools('education', i, cv.education.length)}

@@ -5,6 +5,7 @@ import { lint, applyRewrite, normaliseDate, convertKRW } from '../lib/lint';
 import { countryOf, standardsOf } from '../lib/active';
 import { NATIVE_UI, isCurrent } from '../content/native';
 import { isNorthAmerican } from '../lib/money';
+import { UI } from '../content/ui';
 
 /** Paths that get a lint panel. */
 export const isLintPath = (p: string): boolean => /^(profile\.summary|experience\.\d+\.(bullets|start|end)|education\.\d+\.(start|end))$/.test(p);
@@ -48,7 +49,11 @@ export function lintBody(cv: CV, path: string): string {
     const issues = issuesFor(texts, ctx, li);
     const krw = standardsOf(cv).rules.some((r) => r.id === 'currency') || /₩|원|억/.test(text) ? convertKRW(text, cur.krwPerUnit, cur.symbol, isNorthAmerican(cv.countryId ?? 'uk')) : null;
     if (!issues.length && !krw) return;
-    rows.push(`<li><p class="lint-line">${mark(text, issues)}</p>${issues.map((is, k) => `<p class="small"><span class="badge badge-fail">${esc(is.rule)}</span> ${esc(t(is.message))}
+    const bm = /^experience\.(\d+)\.bullets$/.exec(path);
+    const k = bm ? cv.experience[Number(bm[1])].bullets.findIndex((x) => x.trim() === text) : -1;
+    const guide = bm && k >= 0 && issues.some((is) => is.rule === 'quantify' || /[가-힣]/.test(text))
+      ? ` <a class="small" href="#/rewrite/${bm[1]}.${k}">${t(UI.rw.link)} →</a>` : '';
+    rows.push(`<li><p class="lint-line">${mark(text, issues)}</p>${guide}${issues.map((is, k) => `<p class="small"><span class="badge badge-fail">${esc(is.rule)}</span> ${esc(t(is.message))}
       ${is.rewrites.map((r, c) => `<button type="button" class="chip" data-lint-fix="${path}|${li}|${k}|${c}">${r ? esc(r.trim()) : '✕'}</button>`).join('')}</p>`).join('')}
       ${krw ? `<p class="small">${t(NATIVE_UI.krwFix)}: <button type="button" class="chip" data-lint-krw="${path}|${li}">${esc(krw.match)} → ${esc(krw.replacement)}</button> <span class="muted">${t(NATIVE_UI.approx)}</span></p>` : ''}</li>`);
   });
