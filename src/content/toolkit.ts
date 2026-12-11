@@ -1,5 +1,6 @@
 /** Job-seeker toolkit content: title translator, English level helper, phone screen, LinkedIn, interview and cover letter prompts. */
 import type { Bi, CV, CountryProfile, InterviewQuestion, RoleProfile } from '../types';
+import { nativeBrief } from './persona';
 
 const b = (en: string, ko: string): Bi => ({ en, ko });
 const has = (s: string | undefined): s is string => !!s && !!s.trim();
@@ -47,35 +48,6 @@ export const TITLE_UI = {
   scopePh: b('e.g. Team of 6; £2m budget; owned checkout for 3 markets', '예: Team of 6; £2m budget; owned checkout for 3 markets'),
 };
 
-/* ---------- 3. English level helper ---------- */
-export const ENGLISH_TESTS = ['', 'TOEIC', 'IELTS', 'OPIc', 'TOEFL'] as const;
-export const ENGLISH_TASKS: { id: string; label: Bi }[] = [
-  { id: 'meetings', label: b('Led or ran meetings in English', '영어로 회의를 진행했다') },
-  { id: 'reports', label: b('Wrote reports, proposals or documentation in English', '영어로 보고서·제안서·문서를 작성했다') },
-  { id: 'clients', label: b('Presented or negotiated with clients or senior stakeholders in English', '고객이나 임원에게 영어로 발표·협상했다') },
-  { id: 'daily', label: b('Used English every day at work for a year or more', '1년 이상 업무에서 매일 영어를 썼다') },
-  { id: 'abroad', label: b('Studied or worked in an English-speaking country for a year or more', '영어권 국가에서 1년 이상 공부·근무했다') },
-  { id: 'calls', label: b('Handle unscripted calls and interviews in English comfortably', '대본 없이 영어 통화·인터뷰를 편하게 한다') },
-];
-export function englishLevel(tasks: string[]): { label: string; ko: string } {
-  const n = tasks.length;
-  if (n >= 5 && tasks.includes('abroad') && tasks.includes('daily')) return { label: 'Native or bilingual proficiency', ko: '원어민 또는 이중언어 수준' };
-  if (n >= 3) return { label: 'Full professional proficiency', ko: '업무 전반을 영어로 수행 가능한 수준' };
-  return { label: 'Professional working proficiency', ko: '업무에 영어를 사용할 수 있는 수준' };
-}
-export const ENGLISH_UI = {
-  title: b('English level', '영어 실력 표기'),
-  test: b('Test (recorded as a fact)', '시험 (사실 그대로 기록)'), score: b('Score / grade', '점수 / 등급'),
-  tasks: b('What have you actually done in English?', '실제로 영어로 해 본 일은?'),
-  suggested: b('Suggested wording', '추천 표현'), use: b('Use in Languages', '언어 항목에 넣기'),
-  why: b(
-    'Korean CVs often say "intermediate" out of modesty. Abroad that reads as "cannot do the job in English", and recruiters filter on it. Describe what you can do; the test score stays as a plain fact.',
-    '한국에서는 겸손하게 "중급"이라고 쓰는 경우가 많지만, 해외에서는 "영어로 업무가 어렵다"로 읽혀 서류에서 걸러집니다. 실제로 할 수 있는 일을 기준으로 수준을 쓰고, 시험 점수는 사실 그대로만 적으세요.',
-  ),
-};
-export const englishLine = (lvl: string, test: string, score: string): string =>
-  `English (${lvl}${test && has(score) ? `; ${test} ${score.trim()}` : ''})`;
-
 /* ---------- Shared CV summary for prompts ---------- */
 export function cvSummary(cv: CV): string {
   const exp = cv.experience.map((e) => `- ${val(e.title, 'TITLE')}, ${val(e.employer, 'EMPLOYER')} (${[e.start, e.end].filter(has).join('–')})${has(e.employerNote) ? ` — ${e.employerNote}` : ''}\n${e.bullets.filter(has).map((x) => `    • ${x.trim()}`).join('\n')}`).join('\n');
@@ -83,8 +55,8 @@ export function cvSummary(cv: CV): string {
     `Profile: ${val(cv.profile.summary, 'PROFILE')}`, `Experience:\n${exp || '[NO EXPERIENCE ENTERED]'}`,
     `Skills: ${cv.skills.filter(has).join(', ') || '[SKILLS]'}`, `Work rights: ${val(cv.profile.rightToWork, 'WORK RIGHTS')}`].join('\n');
 }
-const rules = (c: CountryProfile): string =>
-  `Write in ${c.spelling === 'en-US' ? 'US' : 'British'} English. Do not invent facts or numbers; use [PLACEHOLDER] where something is missing.`;
+/** Native-standard brief for toolkit prompts (persona, spelling, register, truthfulness). */
+const rules = (c: CountryProfile, role?: RoleProfile): string => `\n\n${nativeBrief(c, role?.label.en ?? 'Other')}`;
 
 /* ---------- 5. Interview prep ---------- */
 export function starPrompt(q: InterviewQuestion, cv: CV, role: RoleProfile, c: CountryProfile): string {
@@ -92,7 +64,7 @@ export function starPrompt(q: InterviewQuestion, cv: CV, role: RoleProfile, c: C
 "${q.q}"
 
 Using only the facts in my CV below, suggest the best example to use and draft a spoken answer of about 90 seconds in STAR form (Situation, Task, Action, Result), ending with a measurable result. Then list 2 follow-up questions the interviewer may ask and short notes on how to answer them. Keep the language simple and natural for a non-native speaker.
-${q.kind !== 'behavioural' ? 'This is a technical/case question: structure the answer clearly, state assumptions, and talk through the reasoning step by step.\n' : ''}${rules(c)}
+${q.kind !== 'behavioural' ? 'This is a technical/case question: structure the answer clearly, state assumptions, and talk through the reasoning step by step.\n' : ''}${rules(c, role)}
 
 MY CV:
 ${cvSummary(cv)}`;
@@ -140,7 +112,7 @@ export function linkedinHeadlines(cv: CV, role: RoleProfile, c: CountryProfile):
   ].map((h) => h.slice(0, 220));
 }
 export function aboutPrompt(cv: CV, role: RoleProfile, c: CountryProfile): string {
-  return `Write a LinkedIn "About" section (around 180 words, first person is fine on LinkedIn) for a ${role.label.en} looking for work in ${c.name.en}. Open with a one-line hook about the value I bring, give 2-3 achievements with numbers from my CV, list key skills naturally, and end with what I am looking for and my work rights. Tone: ${c.outreachTone}. Use keywords recruiters there search for: ${role.ukKeywords.slice(0, 10).join(', ')}. ${rules(c)}
+  return `Write a LinkedIn "About" section (around 180 words, first person is fine on LinkedIn) for a ${role.label.en} looking for work in ${c.name.en}. Open with a one-line hook about the value I bring, give 2-3 achievements with numbers from my CV, list key skills naturally, and end with what I am looking for and my work rights. Tone: ${c.outreachTone}. Use keywords recruiters there search for: ${role.ukKeywords.slice(0, 10).join(', ')}. ${rules(c, role)}
 
 MY CV:
 ${cvSummary(cv)}`;
@@ -148,11 +120,11 @@ ${cvSummary(cv)}`;
 export function outreachPrompts(cv: CV, role: RoleProfile, c: CountryProfile): { title: Bi; text: string }[] {
   return [
     { title: b('Message to an in-house recruiter', '사내 리크루터에게 보내는 메시지'),
-      text: `Write a LinkedIn connection note (max 300 characters) and a follow-up message (max 120 words) to a talent acquisition partner at [COMPANY] in ${c.name.en} about the [JOB TITLE] role. Mention one relevant achievement from my CV and my work rights early. Tone: ${c.outreachTone}. ${rules(c)}\n\nMY CV:\n${cvSummary(cv)}` },
+      text: `Write a LinkedIn connection note (max 300 characters) and a follow-up message (max 120 words) to a talent acquisition partner at [COMPANY] in ${c.name.en} about the [JOB TITLE] role. Mention one relevant achievement from my CV and my work rights early. Tone: ${c.outreachTone}. ${rules(c, role)}\n\nMY CV:\n${cvSummary(cv)}` },
     { title: b('Message to an agency recruiter', '에이전시 리크루터에게 보내는 메시지'),
-      text: `Write a short LinkedIn message (max 120 words) to an agency recruiter in ${c.name.en} who specialises in ${role.label.en} roles. Say what roles and locations I am looking for, my strongest 2 selling points, notice period [X weeks] and work rights. Tone: ${c.outreachTone}. ${rules(c)}\n\nMY CV:\n${cvSummary(cv)}` },
+      text: `Write a short LinkedIn message (max 120 words) to an agency recruiter in ${c.name.en} who specialises in ${role.label.en} roles. Say what roles and locations I am looking for, my strongest 2 selling points, notice period [X weeks] and work rights. Tone: ${c.outreachTone}. ${rules(c, role)}\n\nMY CV:\n${cvSummary(cv)}` },
     { title: b('Asking someone for a referral or a quick chat', '추천·커피챗 요청 메시지'),
-      text: `Write a polite LinkedIn message (max 100 words) to a ${role.label.en} at [COMPANY] in ${c.name.en} whom I do not know, asking for a 15-minute chat about their team, not directly for a job. Mention one genuine reason I chose them ([REASON]). Tone: ${c.outreachTone}. ${rules(c)}` },
+      text: `Write a polite LinkedIn message (max 100 words) to a ${role.label.en} at [COMPANY] in ${c.name.en} whom I do not know, asking for a 15-minute chat about their team, not directly for a job. Mention one genuine reason I chose them ([REASON]). Tone: ${c.outreachTone}. ${rules(c, role)}` },
   ];
 }
 
@@ -162,10 +134,10 @@ export function coverPrompts(cv: CV, role: RoleProfile, c: CountryProfile, ad: s
   const cl = c.coverLetter;
   return [
     { title: b('Match the advert to my evidence', '공고 요건과 내 경험 매칭'),
-      text: `List the 5 most important requirements in this job advert. For each, quote the best matching evidence from my CV, or say "gap" and suggest how to address it honestly in a cover letter. ${rules(c)}\n\n${adBlock}\n\nMY CV:\n${cvSummary(cv)}` },
+      text: `List the 5 most important requirements in this job advert. For each, quote the best matching evidence from my CV, or say "gap" and suggest how to address it honestly in a cover letter. ${rules(c, role)}\n\n${adBlock}\n\nMY CV:\n${cvSummary(cv)}` },
     { title: b('Draft the cover letter', '커버레터 초안 작성'),
-      text: `Write a cover letter for a ${role.label.en} applying in ${c.name.en}, under ${cl.maxWords} words. Structure:\n${cl.structure.map((s, i) => `${i + 1}. ${s.en}`).join('\n')}\nGreeting: "${cl.greeting}" (or "${cl.greetingUnknown}" if no name). Sign-off: "${cl.signOff}" (or "${cl.signOffUnknown}"). Use only facts from my CV. ${rules(c)}\n\n${adBlock}\n\nMY CV:\n${cvSummary(cv)}` },
+      text: `Write a cover letter for a ${role.label.en} applying in ${c.name.en}, under ${cl.maxWords} words. Structure:\n${cl.structure.map((s, i) => `${i + 1}. ${s.en}`).join('\n')}\nGreeting: "${cl.greeting}" (or "${cl.greetingUnknown}" if no name). Sign-off: "${cl.signOff}" (or "${cl.signOffUnknown}"). Use only facts from my CV. ${rules(c, role)}\n\n${adBlock}\n\nMY CV:\n${cvSummary(cv)}` },
     { title: b('Polish my draft', '내 초안 다듬기'),
-      text: `Improve my cover letter draft below for a ${c.adjective} employer: tighten it to under ${cl.maxWords} words, make the tone confident but not boastful, remove clichés and Korean-style humility, and keep all facts. Return the full revised letter, then 3 bullet notes on what you changed. ${rules(c)}\n\nMY DRAFT:\n"""\n${[cv.cover?.opening, cv.cover?.body, cv.cover?.closing].filter(has).join('\n\n') || '[PASTE YOUR DRAFT]'}\n"""\n\n${adBlock}` },
+      text: `Improve my cover letter draft below for a ${c.adjective} employer: tighten it to under ${cl.maxWords} words, make the tone confident but not boastful, remove clichés and Korean-style humility, and keep all facts. Return the full revised letter, then 3 bullet notes on what you changed. ${rules(c, role)}\n\nMY DRAFT:\n"""\n${[cv.cover?.opening, cv.cover?.body, cv.cover?.closing].filter(has).join('\n\n') || '[PASTE YOUR DRAFT]'}\n"""\n\n${adBlock}` },
   ];
 }

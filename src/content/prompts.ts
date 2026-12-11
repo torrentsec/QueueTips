@@ -5,7 +5,6 @@ const val = (s: string | undefined, label: string): string => (s && s.trim() ? s
 
 const RULES = [
   'Rules:',
-  '- Use UK English spelling and a professional, confident but factual tone.',
   '- Do not use the first person ("I", "my") in CV bullets.',
   '- Do not invent facts, numbers, employers or qualifications. If information is missing, ask me or leave a [PLACEHOLDER].',
 ].join('\n');
@@ -77,7 +76,7 @@ export const PROMPTS: PromptDef[] = [
     },
     build: (cv) =>
       [
-        'You are a UK CV coach. Write a personal profile for the top of my CV.',
+        'Write a personal profile for the top of my CV.',
         '',
         `Target role / headline: ${val(cv.profile.headline, 'TARGET ROLE')}`,
         `Location: ${val(cv.profile.location, 'LOCATION')}`,
@@ -105,7 +104,7 @@ export const PROMPTS: PromptDef[] = [
     },
     build: (cv) =>
       [
-        'You are a UK CV coach. Rewrite my experience bullets from duty lists into achievement bullets.',
+        'Rewrite my experience bullets from duty lists into achievement bullets.',
         '',
         'EXPERIENCE',
         fmtExperience(cv),
@@ -172,7 +171,7 @@ export const PROMPTS: PromptDef[] = [
     input: { en: 'Paste the job advert', ko: '채용공고를 붙여 넣으세요' },
     build: (cv, input) =>
       [
-        'You are a UK recruiter and CV coach. Tailor my CV to the job advert below.',
+        'Tailor my CV to the job advert below.',
         '',
         adBlock(input),
         '',
@@ -293,7 +292,7 @@ export const PROMPTS: PromptDef[] = [
         fmtFullCV(cv),
         '',
         'Structure: (1) why this role and company, (2) two or three specific achievements that match the advert, (3) a short close with my right to work and availability. Maximum 300 words, one page, "Dear Hiring Manager" if no name is given, end with "Yours sincerely" if a name is used or "Yours faithfully" if not.',
-        'Rules: UK English; a cover letter may use "I" naturally, but do not invent facts; use [PLACEHOLDER] for missing details; no personal data such as age, marital status or photo.',
+        'Rules: a cover letter may use "I" naturally, but do not invent facts; use [PLACEHOLDER] for missing details; no personal data such as age, marital status or photo.',
       ].join('\n'),
   },
   {
@@ -312,6 +311,27 @@ export const PROMPTS: PromptDef[] = [
         '',
         'Check: UK spelling (organise, centre, programme, licence/license), consistent tenses (past for old roles, present for the current role), consistent date format, no first-person pronouns in bullets, no Korean-style phrasing or unnatural collocations, no personal data (age, marital status, photo, family), and conciseness (bullets under 25 words).',
         'Output (a) the corrected CV text and (b) a short list of the changes you made and why.',
+        RULES,
+      ].join('\n'),
+  },
+  {
+    id: 'native-read-through',
+    section: 'general',
+    title: { en: 'Native read-through (final check)', ko: '원어민 최종 점검 (마지막 단계)' },
+    explain: {
+      en: 'The last step before you send: a local hiring manager reads the whole CV, lists every phrase that sounds translated or non-native, and rewrites each one.',
+      ko: '보내기 전 마지막 단계예요. 현지 채용 담당자의 눈으로 CV 전체를 읽고, 번역투이거나 원어민답지 않은 표현을 모두 찾아 하나씩 고쳐 줘요.',
+    },
+    build: (cv) =>
+      [
+        'Review my whole CV below as a hiring manager in this country would on first read.',
+        '',
+        fmtFullCV(cv),
+        '',
+        'Step 1. List every word or phrase that sounds translated from Korean, non-native or unusual for a local CV (wording, collocations, articles, tense, register, spelling, date format, job titles, section names, and anything a local recruiter would never write). Quote each one exactly.',
+        'Step 2. For each, give a native rewrite and one short reason. Keep the meaning and every fact; if a rewrite needs a number I have not given, write [NUMBER?] and ask me.',
+        'Step 3. Return the full corrected CV text.',
+        'Step 4. Finish with a one-line verdict: would a senior local recruiter see any sign this CV was translated? If yes, say where.',
         RULES,
       ].join('\n'),
   },
