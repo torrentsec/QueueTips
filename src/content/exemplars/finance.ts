@@ -23,7 +23,7 @@ export const financeExemplars: RoleExemplars = {
           'Analysed a c. £250m loan portfolio, cutting provisioning variance by 12% through a revised cash flow forecasting method',
           'Wrote credit committee papers for 15 new facilities a year, with a total approved value of c. £90m',
           'Built three-statement models and downside cases for shipping and steel borrowers, flagging two early covenant risks',
-          'Monitored covenants quarterly across 38 borrowers, and recommended watch-list moves that avoided c. £4m of expected loss',
+          'Monitored covenants quarterly across 38 borrowers, and recommended watch-list moves that avoided c. £4.5m of expected loss',
           'Train 3 new analysts on the internal rating model and IFRS 9 staging',
         ],
       },
