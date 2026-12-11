@@ -1,9 +1,10 @@
 import { IMPORT_FLAGS } from '../content/importFlags';
 import { UI } from '../content/ui';
-import { esc, t } from '../lib/i18n';
-import { convertKoreanCV } from '../lib/parse';
-import { getActive, create, save } from '../lib/store';
-import { ACCEPTED_FILES, readCvFile } from '../lib/files';
+import { esc } from '../ui/html';
+import { t } from '../services/i18n';
+import { convertKoreanCV } from '../core/parse';
+import { getActive, create, save } from '../services/store';
+import { ACCEPTED_FILES, readCvFile } from '../core/files';
 import type { ImportFlag } from '../types';
 
 let draft = ''; // keep pasted text across language switches

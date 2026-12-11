@@ -1,9 +1,10 @@
 import { UI } from '../content/ui';
 import { ROLES } from '../content/roles';
-import { esc, t } from '../lib/i18n';
-import { roleOf } from '../lib/active';
-import { matchKeywords, cvIsEmpty, type Keyword } from '../lib/keywords';
-import * as store from '../lib/store';
+import { esc } from '../ui/html';
+import { t } from '../services/i18n';
+import { roleOf } from '../core/cvContext';
+import { matchKeywords, cvIsEmpty, type Keyword } from '../core/keywords';
+import * as store from '../services/store';
 
 /** Only a plain skill can be added in one click: qualifications and either/or options need a human decision. */
 const addable = (k: Keyword): boolean => !k.found && k.kind === 'skill' && !k.alts;

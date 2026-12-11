@@ -1,30 +1,27 @@
 import { UI } from '../content/ui';
-import { esc, t } from '../lib/i18n';
-import * as store from '../lib/store';
+import { esc } from '../ui/html';
+import { t, L } from '../services/i18n';
+import * as store from '../services/store';
+import { emptyEducation, emptyExperience, uid } from '../core/model';
 import type { Bi, CV, Referee, RoleProfile, SectionKey } from '../types';
-import { ROLES } from '../content/roles';
 import { TEMPLATES } from '../templates';
 import { ACCENTS } from '../templates/accents';
-import { countryOf, estimatePages, layoutOf, recommendedTemplates, renderFor, roleOf, templateOf } from '../lib/active';
-import { COUNTRIES } from '../content/countries';
+import { countryOf, layoutOf, recommendedTemplates, roleOf } from '../core/cvContext';
+import { estimatePages, renderFor, templateOf } from '../ui/cvPreview';
 import { TITLE_UI, gradesFor, suggestTitles } from '../content/toolkit';
 import { ENGLISH_NATIVE_UI, NATIVE_UI, REQUIRED_TESTS, isCurrent, languagesLine } from '../content/native';
-import { applyLintAction, isLintPath, lintBody, lintPanel } from './lintpanel';
-import { L } from '../lib/i18n';
-import { printAs } from '../lib/filename';
+import { applyLintAction, isLintPath, lintBody, lintPanel } from '../ui/lintPanel';
+import { printAs } from '../services/print';
+import { builderStep, setBuilderStep, takePendingFocus, type BuilderStep } from '../services/builderNav';
+import { firstSection } from '../core/cvContext';
+import { setAtPath, setFlagAtPath } from '../core/cvPath';
+import { countryGrid, roleGrid } from '../ui/pickers';
+import { downloadBlob, downloadText } from '../services/download';
 
-type Step = 'country' | 'role' | SectionKey | 'layout';
-let step: Step = 'country';
-/** Open the builder on a given step (used by the landing page role picker). */
-export const setStep = (s: Step): void => { step = s; };
-let pendingFocus: string | null = null;
+type Step = BuilderStep;
 let nextFocus: string | null = null;
 /** Listeners on the page container are removed on every re-render so they never pile up or keep a stale CV. */
 let listeners: AbortController | null = null;
-/** Open a step and focus a field in it (used by the checker's Fix buttons). */
-export const setStepFocus = (s: Step, selector: string): void => { step = s; pendingFocus = selector; };
-/** First content step after picking a role, so a new user walks the steps in order. */
-export const firstSection = (cv: CV): Step => roleOf(cv).sectionOrder[0];
 const motion = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 const focusKey = (a: HTMLElement): string | null => {
   if (a.id) return `#${CSS.escape(a.id)}`;
@@ -44,40 +41,12 @@ function field(path: string, value: string | undefined, label: Bi, opts: { area?
   return `<label class="field"><span>${esc(t(label))}</span>${ctrl}</label>`;
 }
 
-function setPath(cv: CV, path: string, value: string): void {
-  const keys = path.split('.');
-  const last = keys.pop()!;
-  let obj = cv as unknown as Record<string, unknown>;
-  for (const k of keys) obj = obj[k] as Record<string, unknown>;
-  obj[last] = last === 'bullets' || last === 'skills' ? value.split('\n') : value;
-}
-
-function setBool(cv: CV, path: string, value: boolean): void {
-  const keys = path.split('.');
-  const last = keys.pop()!;
-  let obj = cv as unknown as Record<string, unknown>;
-  for (const k of keys) obj = obj[k] as Record<string, unknown>;
-  obj[last] = value;
-}
-
 function entryTools(kind: string, i: number, n: number): string {
   return `<div class="entry-tools">
     <button type="button" class="btn btn-sm" data-act="up" data-kind="${kind}" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="${t(UI.up)}">↑</button>
     <button type="button" class="btn btn-sm" data-act="down" data-kind="${kind}" data-i="${i}" ${i === n - 1 ? 'disabled' : ''} aria-label="${t(UI.down)}">↓</button>
     <button type="button" class="btn btn-sm btn-danger" data-act="remove" data-kind="${kind}" data-i="${i}">${t(UI.removeEntry)}</button>
   </div>`;
-}
-
-/** Country picker grid (also used on the landing page). */
-export function countryGrid(selected: string | undefined): string {
-  return `<div class="role-grid">${COUNTRIES.map((c) => `<button type="button" class="role-card" data-country="${c.id}" aria-pressed="${c.id === (selected ?? 'uk')}">
-    <strong>${esc(t(c.name))}</strong><span>${esc(c.docName)} · ${c.typicalPages}p · ${c.spelling}</span></button>`).join('')}</div>`;
-}
-
-/** Role picker grid (also used on the landing page). */
-export function roleGrid(selected: string | undefined): string {
-  return `<div class="role-grid">${ROLES.map((r) => `<button type="button" class="role-card" data-role="${r.id}" aria-pressed="${r.id === (selected ?? 'other')}">
-    <strong>${esc(t(r.label))}</strong><span>${esc(r.ukTitles.slice(0, 2).join(' · '))}</span></button>`).join('')}</div>`;
 }
 
 function roleHelp(role: RoleProfile, s: SectionKey): string {
@@ -100,7 +69,7 @@ function roleHelp(role: RoleProfile, s: SectionKey): string {
 function stepForm(cv: CV, role: RoleProfile): string {
   const p = cv.profile;
   const ph = role.placeholders;
-  switch (step) {
+  switch (builderStep()) {
     case 'country': {
       const c = countryOf(cv);
       return `<h2>${t(UI.countryQ)}</h2><p class="muted small">${t(UI.countryIntro)}</p>${countryGrid(cv.countryId)}
@@ -236,18 +205,16 @@ function pageInfo(cv: CV): string {
     ${over ? `<span>${t(UI.overTwo).replace(/\{max\}/g, String(max))}</span>${templateOf(cv).id !== 'compact' ? `<button type="button" class="btn btn-sm" data-tpl="compact">${t(UI.useCompact)}</button>` : ''}` : ''}</div>`;
 }
 
-function download(name: string, text: string, type: string): void {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: name });
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
-
+/** Build the CV as a Word file and save it. The Word library is loaded only now (it is large). */
 async function exportWord(cv: CV): Promise<void> {
   try {
-    const { downloadDocx } = await import('../export/docx');
-    await downloadDocx(cv, roleOf(cv), templateOf(cv), layoutOf(cv), countryOf(cv));
-  } catch (e) { console.error(e); alert(t(UI.wordFail)); }
+    const { cvDocx } = await import('../export/docx');
+    const file = await cvDocx(cv, roleOf(cv), templateOf(cv), layoutOf(cv), countryOf(cv));
+    downloadBlob(file.blob, file.fileName);
+  } catch (e) {
+    console.error(e);
+    alert(t(UI.wordFail));
+  }
 }
 
 /** Completion state per step, for the stepper and progress bar (goal-gradient). */
@@ -273,7 +240,7 @@ export function renderBuilder(el: HTMLElement): void {
   const role = roleOf(cv);
   const steps: Step[] = ['country', 'role', ...role.sectionOrder, 'layout'];
   const label = (s: Step): string => s === 'country' ? t(UI.countryStep) : s === 'role' ? t(UI.roleStep) : s === 'layout' ? t(UI.layoutStep) : t(UI.steps[s]);
-  const i = steps.indexOf(step);
+  const i = steps.indexOf(builderStep());
   const doneCount = steps.filter((x) => stepDone(cv, x)).length;
   const prev = steps[i - 1], next = steps[i + 1];
   el.innerHTML = `<h1 class="sr-only">${t(UI.nav.builder)}</h1><div class="toolbar no-print">
@@ -303,7 +270,7 @@ export function renderBuilder(el: HTMLElement): void {
         <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${doneCount}"
           aria-label="${doneCount}/${steps.length} ${esc(t(UI.ux.done))}"><span style="--p:${(doneCount / steps.length) * 100}%"></span></div>
         <nav class="stepper" aria-label="${esc(t(UI.ux.steps))}">${steps.map((s, n) =>
-          `<button type="button" data-step="${s}"${s === step ? ' aria-current="step"' : ''} class="${stepDone(cv, s) ? 'is-done' : ''}">
+          `<button type="button" data-step="${s}"${s === builderStep() ? ' aria-current="step"' : ''} class="${stepDone(cv, s) ? 'is-done' : ''}">
             <span class="dot" aria-hidden="true">${stepDone(cv, s) ? '✓' : n + 1}</span>${label(s)}${stepDone(cv, s) ? `<span class="sr-only"> (${esc(t(UI.ux.done))})</span>` : ''}</button>`).join('')}</nav>
         <p class="context small"><span>${esc(t(countryOf(cv).name))}</span><span>${esc(t(role.label))}</span><span class="muted">${t(UI.englishOnly)}</span></p>
         <form class="form" autocomplete="off">${stepForm(cv, role)}</form>
@@ -346,7 +313,7 @@ export function renderBuilder(el: HTMLElement): void {
   el.querySelector('.form')!.addEventListener('input', (ev) => {
     const target = ev.target as HTMLInputElement | HTMLTextAreaElement;
     if (!target.dataset.f) return;
-    setPath(cv, target.dataset.f, target.value);
+    setAtPath(cv, target.dataset.f, target.value);
     store.save(cv);
     sheet.innerHTML = renderFor(cv);
     clearTimeout(pcTimer);
@@ -366,7 +333,7 @@ export function renderBuilder(el: HTMLElement): void {
   // selects, checkboxes and the English helper commit on change (they also re-render dependent hints)
   el.querySelector('.form')!.addEventListener('change', (ev) => {
     const x = ev.target as HTMLInputElement;
-    if (x.dataset.bool) { setBool(cv, x.dataset.bool, x.checked); return commit(); }
+    if (x.dataset.bool) { setFlagAtPath(cv, x.dataset.bool, x.checked); return commit(); }
     if (x.tagName === 'SELECT' && x.dataset.f) return commit();
     if (x.dataset.refOn !== undefined) { cv.referees = { list: [], ...cv.referees, enabled: x.checked }; return commit(); }
     const en = cv.english ?? (cv.english = { test: '', score: '', tasks: [] });
@@ -379,7 +346,7 @@ export function renderBuilder(el: HTMLElement): void {
   el.addEventListener('click', (ev) => {
     const tgt = ev.target as HTMLElement;
     const cBtn = tgt.closest<HTMLElement>('[data-country]');
-    if (cBtn) { cv.countryId = cBtn.dataset.country as CV['countryId']; step = 'role'; return commit(); }
+    if (cBtn) { cv.countryId = cBtn.dataset.country as CV['countryId']; setBuilderStep('role'); return commit(); }
     const wr = tgt.closest<HTMLElement>('[data-wr]');
     if (wr) { cv.profile.rightToWork = wr.dataset.wr!; return commit(); }
     const ti = tgt.closest<HTMLElement>('[data-title]');
@@ -389,16 +356,16 @@ export function renderBuilder(el: HTMLElement): void {
     const lb = tgt.closest<HTMLElement>('[data-lint-fix],[data-lint-krw],[data-lint-set]');
     if (lb) {
       const r = applyLintAction(cv, lb);
-      if (r) { setPath(cv, r.path, r.value); return commit(); }
+      if (r) { setAtPath(cv, r.path, r.value); return commit(); }
     }
     if (tgt.closest('[data-ref-add]')) {
-      cv.referees = { ...(cv.referees ?? { list: [] }), list: [...(cv.referees?.list ?? []), { id: store.uid(), name: '', title: '', organisation: '', email: '', phone: '', relationship: '' }] };
+      cv.referees = { ...(cv.referees ?? { list: [] }), list: [...(cv.referees?.list ?? []), { id: uid(), name: '', title: '', organisation: '', email: '', phone: '', relationship: '' }] };
       return commit();
     }
     const rd = tgt.closest<HTMLElement>('[data-ref-del]');
     if (rd && cv.referees) { if (!confirm(t(UI.confirmRemove))) return; nextFocus = '[data-ref-add]'; cv.referees.list.splice(Number(rd.dataset.refDel), 1); return commit(); }
     const roleBtn = tgt.closest<HTMLElement>('[data-role]');
-    if (roleBtn) { cv.roleId = roleBtn.dataset.role; step = firstSection(cv); return commit(); }
+    if (roleBtn) { cv.roleId = roleBtn.dataset.role; setBuilderStep(firstSection(cv)); return commit(); }
     const tplBtn = tgt.closest<HTMLElement>('[data-tpl]');
     if (tplBtn) { cv.layout = { ...layoutOf(cv), templateId: tplBtn.dataset.tpl as never, fontPair: 0 }; return commit(); }
     const acc = tgt.closest<HTMLElement>('[data-accent]');
@@ -419,7 +386,7 @@ export function renderBuilder(el: HTMLElement): void {
     const items = (b.dataset.kind === 'experience' ? cv.experience : cv.education) as unknown[];
     const i = Number(b.dataset.i);
     const k = b.dataset.kind!;
-    if (b.dataset.act === 'add') items.push(b.dataset.kind === 'experience' ? store.emptyExperience() : store.emptyEducation());
+    if (b.dataset.act === 'add') items.push(b.dataset.kind === 'experience' ? emptyExperience() : emptyEducation());
     else if (b.dataset.act === 'remove') {
       if (!confirm(t(UI.confirmRemove))) return;
       items.splice(i, 1);
@@ -437,8 +404,8 @@ export function renderBuilder(el: HTMLElement): void {
   el.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
     b.addEventListener('click', () => {
       const fromBottom = !!b.closest('.step-nav');
-      step = b.dataset.step as Step; rerender();
-      const cur = el.querySelector<HTMLElement>(`.stepper [data-step="${step}"]`);
+      setBuilderStep(b.dataset.step as Step); rerender();
+      const cur = el.querySelector<HTMLElement>(`.stepper [data-step="${builderStep()}"]`);
       if (fromBottom) el.querySelector('.stepper')?.scrollIntoView({ block: 'start', behavior: motion() });
       cur?.scrollIntoView({ inline: 'center', block: 'nearest' });
       cur?.focus({ preventScroll: true });
@@ -453,8 +420,8 @@ export function renderBuilder(el: HTMLElement): void {
     store.save(cv, true);
     const v = b.dataset.v;
     if (v === 'restore') { vmenu.hidePopover(); return el.querySelector<HTMLInputElement>('#restore')!.click(); }
-    if (v === 'backup') return download(`queuetips-backup-${new Date().toISOString().slice(0, 10)}.json`, store.backupJSON(), 'application/json');
-    if (v === 'new') { store.create(`CV ${store.list().length + 1}`); step = 'role'; }
+    if (v === 'backup') return downloadText(`queuetips-backup-${new Date().toISOString().slice(0, 10)}.json`, store.backupJSON(), 'application/json');
+    if (v === 'new') { store.create(`CV ${store.list().length + 1}`); setBuilderStep('role'); }
     else if (v === 'dup') store.duplicate(cv.id);
     else if (v === 'ren') { const name = prompt(t(UI.renamePrompt), cv.label); if (name) store.rename(cv.id, name); }
     else if (v === 'del') { if (!confirm(t(UI.confirmDelete))) return; store.remove(cv.id); }
@@ -485,9 +452,9 @@ export function renderBuilder(el: HTMLElement): void {
     if (templateOf(cv).docx.twoColumn) { dlg.returnValue = ''; dlg.showModal(); } else void exportWord(cv);
   });
   el.querySelector('#print')!.addEventListener('click', () => { store.save(cv, true); printAs(cv.profile.fullName, 'CV'); });
+  const pendingFocus = takePendingFocus();
   if (pendingFocus) {
     const f = el.querySelector<HTMLElement>(pendingFocus) ?? el.querySelector<HTMLElement>('.form input, .form textarea, .form select, .form button');
-    pendingFocus = null;
     if (f) requestAnimationFrame(() => { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center' }); });
   }
 }

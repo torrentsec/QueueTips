@@ -1,9 +1,12 @@
 import { LANDING } from '../content/landing';
 import { UI } from '../content/ui';
-import { esc, t } from '../lib/i18n';
-import * as store from '../lib/store';
-import { countryGrid, firstSection, roleGrid, setStep } from './builder';
-import { renderFor } from '../lib/active';
+import { esc } from '../ui/html';
+import { t } from '../services/i18n';
+import * as store from '../services/store';
+import { setBuilderStep } from '../services/builderNav';
+import { firstSection } from '../core/cvContext';
+import { countryGrid, roleGrid } from '../ui/pickers';
+import { renderFor } from '../ui/cvPreview';
 
 export function renderLanding(el: HTMLElement): void {
   const rows = LANDING.diffs.map((d) =>
@@ -40,9 +43,9 @@ export function renderLanding(el: HTMLElement): void {
     const cv = store.getActive();
     cv.roleId = b.dataset.role;
     store.save(cv, true);
-    setStep(firstSection(cv));
+    setBuilderStep(firstSection(cv));
     renderLanding(el);
     el.querySelector<HTMLElement>('#go')?.focus({ preventScroll: true });
   }));
-  el.querySelector('#go')?.addEventListener('click', () => setStep(firstSection(store.getActive())));
+  el.querySelector('#go')?.addEventListener('click', () => setBuilderStep(firstSection(store.getActive())));
 }

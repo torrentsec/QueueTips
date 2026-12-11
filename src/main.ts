@@ -1,9 +1,9 @@
 import './style.css';
 import type { Bi } from './types';
-import { getLang, onLangChange, setLang, setTransform, t, tr } from './lib/i18n';
-import { localise } from './lib/spelling';
-import { countryOf } from './lib/active';
-import { getActive } from './lib/store';
+import { getLang, onLangChange, setLang, setTransform, t, tr } from './services/i18n';
+import { localise } from './core/spelling';
+import { countryOf } from './core/cvContext';
+import { getActive } from './services/store';
 import { UI } from './content/ui';
 import { renderLanding } from './pages/landing';
 import { renderBuilder } from './pages/builder';

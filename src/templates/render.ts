@@ -1,9 +1,9 @@
 import { officialLine } from '../content/native';
-import type { CVContent, CountryProfile, LayoutChoice, Referee, RoleProfile, SectionKey, TemplateDef } from '../types';
+import type { CVContent, CountryProfile, LayoutChoice, RoleProfile, SectionKey, TemplateDef } from '../types';
 import { ACCENTS } from './accents';
+import { esc } from '../ui/html';
+import { refereePlan, workRightsLabel } from '../core/cvContext';
 
-const esc = (s: string): string =>
-  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const has = (s: string | undefined): s is string => !!s && !!s.trim();
 const range = (a: string, b: string): string => esc([a, b].filter(has).join(' – '));
 const para = (s: string): string =>
@@ -12,24 +12,6 @@ const para = (s: string): string =>
 const DEFAULT_HEADINGS: Record<SectionKey, string> = {
   profile: 'Profile', experience: 'Experience', education: 'Education', skills: 'Skills', extras: 'Additional information',
 };
-
-/** Label for the work-rights line, by country. */
-export const workRightsLabel = (c: CountryProfile): string =>
-  c.id === 'us' ? 'Work authorization' : c.id === 'uk' ? 'Right to work' : 'Work rights';
-
-/** Referees shown as a section (AU/NZ style) or not; and whether a "references" line is allowed at all. */
-export function refereePlan(cv: CVContent, c: CountryProfile): { list: Referee[]; referencesLine: boolean } {
-  if (c.referees === 'omit') return { list: [], referencesLine: false };
-  const on = cv.referees?.enabled ?? c.referees === 'with-contacts';
-  const list = on ? (cv.referees?.list ?? []).filter((r) => r.name.trim()) : [];
-  return { list, referencesLine: !list.length };
-}
-
-/** True when the CV has no meaningful user content yet (gallery then shows the role sample). */
-export function isBlank(cv: CVContent): boolean {
-  const p = cv.profile;
-  return !has(p.fullName) && !has(p.summary) && !cv.experience.length && !cv.education.length && !cv.skills.length;
-}
 
 /** Bullets with a number in them, used by templates with an impact box. */
 function impactBullets(cv: CVContent): string[] {

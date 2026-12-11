@@ -1,5 +1,5 @@
 import type { Bi, CV, Education, Experience } from '../types';
-import { emptyEducation, emptyExperience } from './store';
+import { emptyEducation, emptyExperience } from './model';
 import { romaniseName } from './romanise';
 import { CERTS, DEGREES, DEPT_EN, EMPLOYERS, GRADE_EN, GRADE_NEAREST, HELPER_GRADES, MAJORS, UNIVERSITIES } from '../content/korean';
 

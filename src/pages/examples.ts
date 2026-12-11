@@ -2,13 +2,17 @@
 import { EXEMPLARS } from '../content/exemplars';
 import { ROLES, getRole } from '../content/roles';
 import { UI } from '../content/ui';
-import { esc, t } from '../lib/i18n';
-import { countryOf } from '../lib/active';
-import { localiseSample } from '../lib/sample';
-import { DEFAULT_LAYOUT, getTemplate } from '../templates';
-import { isBlank, renderCV } from '../templates/render';
-import { firstSection, setStep } from './builder';
-import * as store from '../lib/store';
+import { esc } from '../ui/html';
+import { t } from '../services/i18n';
+import { countryOf } from '../core/cvContext';
+import { localiseSample } from '../core/sample';
+import { DEFAULT_LAYOUT } from '../core/model';
+import { getTemplate } from '../templates';
+import { isBlank } from '../core/cvContext';
+import { renderCV } from '../templates/render';
+import { setBuilderStep } from '../services/builderNav';
+import { firstSection } from '../core/cvContext';
+import * as store from '../services/store';
 import { EXEMPLAR_LEVELS, type ExemplarLevel as Level } from '../types';
 
 let roleId = '';
@@ -55,7 +59,7 @@ export function renderExamples(el: HTMLElement): void {
     target.roleId = roleId;
     if (level === 'graduate') target.layout = { ...DEFAULT_LAYOUT, ...target.layout, templateId: 'graduate' };
     store.save(target, true);
-    setStep(firstSection(target));
+    setBuilderStep(firstSection(target));
     location.hash = '#/builder';
   });
 }

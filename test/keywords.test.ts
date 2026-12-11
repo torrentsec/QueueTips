@@ -1,5 +1,5 @@
 import { ROLES } from '../src/content/roles';
-import { extractKeywords, haystack, inCv, matchKeywords, vocabulary } from '../src/lib/keywords';
+import { extractKeywords, haystack, inCv, matchKeywords, vocabulary } from '../src/core/keywords';
 import type { CV } from '../src/types';
 
 const OPS_AD = `Operations Analyst – Asia Supply Chain (Hybrid, Manchester)

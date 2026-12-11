@@ -2,27 +2,16 @@ import { EXEMPLAR_LEVELS } from '../types';
 import { EXEMPLARS } from '../content/exemplars';
 import { UI } from '../content/ui';
 import { PHONE_GROUPS, aboutPrompt, linkedinHeadlines, outreachPrompts, starPrompt } from '../content/toolkit';
-import { L, esc, t } from '../lib/i18n';
-import { countryOf, roleOf } from '../lib/active';
-import * as store from '../lib/store';
-import { copyText } from './prompts';
+import { L, t } from '../services/i18n';
+import { esc } from '../ui/html';
+import { countryOf, roleOf } from '../core/cvContext';
+import * as store from '../services/store';
+import { emptyExperience } from '../core/model';
+import { copyBlock, wireCopy } from '../ui/copyBlock';
 
 const ctx = () => { const cv = store.getActive(); return { cv, role: roleOf(cv), country: countryOf(cv) }; };
 const who = (): string => { const { cv, role, country } = ctx();
   return `<p class="small">${t(UI.activeCv)}: <strong>${esc(cv.label)}</strong> · ${esc(t(country.name))} · ${esc(t(role.label))} · <a href="#/builder">${t(UI.editCv)}</a></p>`; };
-
-/** A read-only block with a Copy button. */
-export const copyBlock = (text: string, rows = 6): string =>
-  `<div class="copyblock"><textarea readonly rows="${rows}">${esc(text)}</textarea><button type="button" class="btn btn-sm btn-primary" data-copy>${t(UI.copy)}</button></div>`;
-export function wireCopy(el: HTMLElement): void {
-  el.addEventListener('click', async (ev) => {
-    const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]');
-    if (!btn) return;
-    const ta = btn.parentElement!.querySelector('textarea')!;
-    if (await copyText(ta.value)) { btn.textContent = t(UI.copied); setTimeout(() => { btn.textContent = t(UI.copy); }, 1500); }
-    else { ta.focus(); ta.select(); }
-  });
-}
 
 /* 4. Phrase bank */
 let query = '';
@@ -45,7 +34,7 @@ export function renderPhrases(el: HTMLElement): void {
   qi.addEventListener('input', () => { query = qi.value; renderPhrases(el); const n = el.querySelector<HTMLInputElement>('#q')!; n.focus(); n.setSelectionRange(n.value.length, n.value.length); });
   el.querySelectorAll<HTMLButtonElement>('[data-use]').forEach((b) => b.addEventListener('click', () => {
     let i = Number(el.querySelector<HTMLSelectElement>('#job')!.value);
-    if (i < 0) { cv.experience.push(store.emptyExperience()); i = cv.experience.length - 1; }
+    if (i < 0) { cv.experience.push(emptyExperience()); i = cv.experience.length - 1; }
     const e = cv.experience[i];
     e.bullets = [...e.bullets.filter((x) => x.trim()), b.dataset.use!];
     store.save(cv, true);

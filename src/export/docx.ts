@@ -8,10 +8,10 @@ import {
   AlignmentType, BorderStyle, Document, ExternalHyperlink, HeadingLevel, LevelFormat, Packer, Paragraph,
   Table, TableCell, TableRow, TabStopType, TextRun, WidthType, convertMillimetersToTwip,
 } from 'docx';
-import { nameStem } from '../lib/filename';
+import { documentStem } from '../core/fileName';
 import type { CVContent, CountryProfile, CoverLetter, LayoutChoice, RoleProfile, SectionKey, TemplateDef } from '../types';
 import { ACCENTS } from '../templates/accents';
-import { refereePlan, workRightsLabel } from '../templates/render';
+import { refereePlan, workRightsLabel } from '../core/cvContext';
 import { officialLine } from '../content/native';
 
 type Child = Paragraph | Table;
@@ -25,11 +25,6 @@ const DEFAULT_HEADINGS: Record<SectionKey, string> = {
 /** Make a URL for a hyperlink from what the user typed (linkedin.com/in/x -> https://linkedin.com/in/x). */
 const href = (s: string): string => (/^https?:\/\//i.test(s) ? s : `https://${s.trim()}`);
 
-/** ASCII file name from the CV name; Hangul-only names fall back to CV.docx. */
-export function docxFileName(fullName: string): string {
-  const stem = nameStem(fullName);
-  return stem ? `${stem}-CV.docx` : 'CV.docx';
-}
 
 /** Shared Word styles, numbering and A4 page setup for a template (CV and cover letter use the same). */
 function docShell(tpl: TemplateDef, layout: LayoutChoice) {
@@ -233,17 +228,15 @@ export function coverLines(cover: CoverLetter, country: CountryProfile): { greet
   };
 }
 
-/** Download a generated Word document. */
-async function save(doc: Document, fileName: string): Promise<void> {
-  const blob = await Packer.toBlob(doc);
-  const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement('a'), { href: url, download: fileName });
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+/** A Word file ready to save: its contents and a file name based on the person's name. */
+export interface DocxFile { blob: Blob; fileName: string }
+
+/** Build the CV as a Word document. The page saves it with services/download. */
+export async function cvDocx(cv: CVContent, role: RoleProfile, tpl: TemplateDef, layout: LayoutChoice, country: CountryProfile): Promise<DocxFile> {
+  return { blob: await Packer.toBlob(buildDocx(cv, role, tpl, layout, country)), fileName: `${documentStem(cv.profile.fullName, 'CV')}.docx` };
 }
 
-export const downloadDocx = (cv: CVContent, role: RoleProfile, tpl: TemplateDef, layout: LayoutChoice, country: CountryProfile): Promise<void> =>
-  save(buildDocx(cv, role, tpl, layout, country), docxFileName(cv.profile.fullName));
-
-export const downloadCoverDocx = (cv: CVContent, cover: CoverLetter, tpl: TemplateDef, layout: LayoutChoice, country: CountryProfile): Promise<void> =>
-  save(buildCoverDocx(cv, cover, tpl, layout, country), docxFileName(cv.profile.fullName).replace(/CV\.docx$/, 'Cover-Letter.docx'));
+/** Build the cover letter as a Word document. */
+export async function coverDocx(cv: CVContent, cover: CoverLetter, tpl: TemplateDef, layout: LayoutChoice, country: CountryProfile): Promise<DocxFile> {
+  return { blob: await Packer.toBlob(buildCoverDocx(cv, cover, tpl, layout, country)), fileName: `${documentStem(cv.profile.fullName, 'Cover-Letter')}.docx` };
+}

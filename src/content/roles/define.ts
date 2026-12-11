@@ -1,6 +1,6 @@
 import type { CountryProfile, PromptDef, RoleCore, RoleExtras, RoleProfile } from '../../types';
 import { PROMPTS } from '../prompts';
-import { localise } from '../../lib/spelling';
+import { localise } from '../../core/spelling';
 import { nativeBrief } from '../persona';
 
 /** A role without its phrase bank / interview questions (those live in <id>.extras.ts). */

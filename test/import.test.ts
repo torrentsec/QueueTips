@@ -1,5 +1,5 @@
-import { convertKoreanCV } from '../src/lib/parse';
-import { romaniseName } from '../src/lib/romanise';
+import { convertKoreanCV } from '../src/core/parse';
+import { romaniseName } from '../src/core/romanise';
 
 export const SAMPLE = `이 력 서
 이름: 김지우

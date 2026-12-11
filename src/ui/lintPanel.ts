@@ -1,10 +1,11 @@
 /** Inline native-language lint under Builder fields: highlighted line, message, one-tap rewrites. */
 import type { CV, LintContext, LintIssue } from '../types';
-import { esc, t } from '../lib/i18n';
-import { lint, applyRewrite, normaliseDate, convertKRW } from '../lib/lint';
-import { countryOf, standardsOf } from '../lib/active';
+import { esc } from './html';
+import { t } from '../services/i18n';
+import { lint, applyRewrite, normaliseDate, convertKRW } from '../core/lint';
+import { countryOf, standardsOf } from '../core/cvContext';
 import { NATIVE_UI, isCurrent } from '../content/native';
-import { isNorthAmerican } from '../lib/money';
+import { isNorthAmerican } from '../core/money';
 import { UI } from '../content/ui';
 
 /** Paths that get a lint panel. */

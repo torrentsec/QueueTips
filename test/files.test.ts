@@ -1,5 +1,5 @@
 /**
- * Tests for reading uploaded CV files (src/lib/files).
+ * Tests for reading uploaded CV files (src/core/files).
  *
  * Fixtures in test/fixtures/ are small real files: cv.docx (made with the docx library, with a header
  * and an experience table), cv.hwpx (a minimal Hangul archive), old.doc (an old binary Word header),
@@ -8,10 +8,10 @@
  * directly through itemsToLines.
  */
 import { readFileSync } from 'node:fs';
-import { docxToText, hwpxToText, xmlToText } from '../src/lib/files/officeText';
-import { itemsToLines } from '../src/lib/files/pdfText';
-import { readCvFile } from '../src/lib/files';
-import { convertKoreanCV } from '../src/lib/parse';
+import { docxToText, hwpxToText, xmlToText } from '../src/core/files/officeText';
+import { itemsToLines } from '../src/core/files/pdfText';
+import { readCvFile } from '../src/core/files';
+import { convertKoreanCV } from '../src/core/parse';
 
 let fail = 0;
 const check = (ok: boolean, label: string, detail = ''): void => { if (!ok) { fail++; console.log(`FAIL ${label}${detail ? `\n  ${detail}` : ''}`); } };

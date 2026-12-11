@@ -1,8 +1,9 @@
 import { GUIDES } from '../content/guides';
 import { UI } from '../content/ui';
-import { esc, t } from '../lib/i18n';
-import { countryOf, roleOf } from '../lib/active';
-import { getActive } from '../lib/store';
+import { esc } from '../ui/html';
+import { t } from '../services/i18n';
+import { countryOf, roleOf } from '../core/cvContext';
+import { getActive } from '../services/store';
 
 /** Role-specific UK hiring tips, shown on every guide screen. */
 function roleNotes(): string {

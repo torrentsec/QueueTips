@@ -1,4 +1,4 @@
-import { buildBullet, emptyParts, money, verbForm, verbHints } from '../src/lib/rewrite';
+import { buildBullet, emptyParts, money, verbForm, verbHints } from '../src/core/rewrite';
 
 let fail = 0;
 const eq = (got: string, want: string, label: string) => { if (got !== want) { fail++; console.log(`FAIL ${label}\n  got:  ${got}\n  want: ${want}`); } };

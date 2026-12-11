@@ -1,12 +1,14 @@
 /** Polish → Rewrite: turn one duty line (Korean or English) into an achievement bullet, step by step. */
 import { UI } from '../content/ui';
-import { esc, getLang, t } from '../lib/i18n';
-import { countryOf, standardsOf } from '../lib/active';
+import { esc } from '../ui/html';
+import { getLang, t } from '../services/i18n';
+import { countryOf, standardsOf } from '../core/cvContext';
 import { isCurrent } from '../content/native';
-import { lint } from '../lib/lint';
-import { respell } from '../lib/spelling';
-import { VERB_GROUPS, buildBullet, emptyParts, isKrw, verbForm, verbHints, type BulletParts } from '../lib/rewrite';
-import * as store from '../lib/store';
+import { lint } from '../core/lint';
+import { respell } from '../core/spelling';
+import { VERB_GROUPS, buildBullet, emptyParts, isKrw, verbForm, verbHints, type BulletParts } from '../core/rewrite';
+import * as store from '../services/store';
+import { emptyExperience } from '../core/model';
 
 /** Form state survives language switches and re-renders. */
 let parts: BulletParts = emptyParts();
@@ -134,7 +136,7 @@ export function renderRewrite(el: HTMLElement, arg?: string): void {
     const text = bulletText();
     if (!text || !ready()) { status.textContent = t(R.emptyPreview); return; }
     const c = store.getActive();
-    if (!c.experience.length) c.experience.push(store.emptyExperience());
+    if (!c.experience.length) c.experience.push(emptyExperience());
     // With a source line, both buttons write to that line's job, and the status names it.
     const j = source ? Number(source.split('.')[0]) : Math.min(target, c.experience.length - 1);
     const job = c.experience[j];

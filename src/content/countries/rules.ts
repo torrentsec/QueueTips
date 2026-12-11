@@ -1,6 +1,6 @@
 import type { CheckRule, CountryProfile, RefereesMode, Spelling } from '../../types';
 import { allText } from '../checker';
-import { foreignSpellings, spellingName } from '../../lib/spelling';
+import { foreignSpellings, spellingName } from '../../core/spelling';
 
 /** Country rule factories, so every CountryProfile states its rules the same way. */
 export const lengthRule = (maxPages: number, docName: string): CheckRule => ({

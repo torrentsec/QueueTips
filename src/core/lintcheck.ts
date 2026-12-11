@@ -1,6 +1,6 @@
 import type { CheckRule } from '../types';
 import { lint } from './lint';
-import { countryOf, standardsOf } from './active';
+import { countryOf, standardsOf } from './cvContext';
 import { isCurrent } from '../content/native';
 
 /** Checker entry that runs the language lint over the profile and every bullet. */

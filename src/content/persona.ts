@@ -1,7 +1,7 @@
 /** Shared native-standard brief prepended to every AI prompt: persona, spelling, register, truthfulness, no Korean-English tells. */
 import type { CountryProfile } from '../types';
 import { getStandards } from './standards';
-import { spellingName } from '../lib/spelling';
+import { spellingName } from '../core/spelling';
 
 export const TELLS = ['in charge of', 'responsible for', 'participated in', 'as a member of', 'etc.', 'various', 'handphone', 'skill-up', 'had meetings with', 'made a plan', 'successfully', 'actively', 'best', 'outstanding', 'English (fluent)', 'TOEIC', 'OPIc'];
 

@@ -1,22 +1,13 @@
-import { countryOf, roleOf } from '../lib/active';
+import { countryOf, roleOf } from '../core/cvContext';
 import { UI } from '../content/ui';
-import { esc, t } from '../lib/i18n';
-import { getActive } from '../lib/store';
+import { esc } from '../ui/html';
+import { t } from '../services/i18n';
+import { getActive } from '../services/store';
+import { copyText } from '../services/clipboard';
 import type { Section } from '../types';
 
 const ORDER: Section[] = ['general', 'profile', 'experience', 'education', 'skills', 'extras'];
 const inputs: Record<string, string> = {}; // survive language re-render
-
-export async function copyText(text: string): Promise<boolean> {
-  try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back */ }
-  const ta = document.createElement('textarea');
-  ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;';
-  document.body.appendChild(ta); ta.select();
-  let ok = false;
-  try { ok = document.execCommand('copy'); } catch { ok = false; }
-  ta.remove();
-  return ok;
-}
 
 export function renderPrompts(el: HTMLElement): void {
   const cv = getActive();

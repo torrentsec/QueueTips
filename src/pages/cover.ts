@@ -1,12 +1,15 @@
-import { printAs } from '../lib/filename';
+import { printAs } from '../services/print';
+import { downloadBlob } from '../services/download';
 import { UI } from '../content/ui';
 import { coverPrompts } from '../content/toolkit';
-import { esc, t } from '../lib/i18n';
-import { countryOf, layoutOf, roleOf, templateOf } from '../lib/active';
-import * as store from '../lib/store';
+import { esc } from '../ui/html';
+import { t } from '../services/i18n';
+import { countryOf, layoutOf, roleOf } from '../core/cvContext';
+import { templateOf } from '../ui/cvPreview';
+import * as store from '../services/store';
 import { renderCover } from '../templates/render';
 import type { CV, CoverLetter } from '../types';
-import { copyBlock, wireCopy } from './toolkit';
+import { copyBlock, wireCopy } from '../ui/copyBlock';
 
 const EMPTY: CoverLetter = { recipientName: '', company: '', jobTitle: '', ad: '', opening: '', body: '', closing: '' };
 /** Greeting/sign-off from country conventions (kept here so the PDF view does not load the docx chunk). */
@@ -62,7 +65,13 @@ export function renderCoverPage(el: HTMLElement): void {
   el.querySelector('#print')!.addEventListener('click', () => { store.save(cv, true); printAs(cv.profile.fullName, 'Cover-Letter'); });
   el.querySelector('#word')!.addEventListener('click', async () => {
     store.save(cv, true);
-    try { const m = await import('../export/docx'); await m.downloadCoverDocx(cv, cover, templateOf(cv), layoutOf(cv), countryOf(cv)); }
-    catch (e) { console.error(e); alert(t(UI.wordFail)); }
+    try {
+      const { coverDocx } = await import('../export/docx'); // loaded only when needed (large)
+      const file = await coverDocx(cv, cover, templateOf(cv), layoutOf(cv), countryOf(cv));
+      downloadBlob(file.blob, file.fileName);
+    } catch (e) {
+      console.error(e);
+      alert(t(UI.wordFail));
+    }
   });
 }

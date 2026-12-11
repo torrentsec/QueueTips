@@ -1,9 +1,9 @@
 /** Lint engine unit test: 30 seeded Konglish/translated sentences must each be flagged, and autofix must clear them. */
 import { ieltsCefr } from '../src/content/native';
-import { lint, autofix, normaliseDate, convertKRW } from '../src/lib/lint';
+import { lint, autofix, normaliseDate, convertKRW } from '../src/core/lint';
 import { getCountry } from '../src/content/countries';
 import { getStandards } from '../src/content/standards';
-import { convertGBP } from '../src/lib/spelling';
+import { convertGBP } from '../src/core/spelling';
 import type { CountryStandards, LintContext, StandardRuleId } from '../src/types';
 
 const ALL: StandardRuleId[] = ['title-market', 'no-english-skill', 'test-only-if-required', 'local-certs', 'gpa-context', 'military', 'interests', 'currency', 'employer-context', 'name-contact', 'konglish', 'articles', 'tense', 'spelling', 'date-format', 'bullet-punctuation', 'register', 'superlatives', 'strong-verbs', 'quantify', 'over-claiming'];

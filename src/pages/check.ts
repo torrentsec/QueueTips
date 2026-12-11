@@ -1,12 +1,14 @@
 import { UI } from '../content/ui';
-import { runChecks } from '../lib/check';
-import { roleOf } from '../lib/active';
-import { esc, t } from '../lib/i18n';
-import { getActive } from '../lib/store';
+import { runChecks } from '../core/check';
+import { roleOf } from '../core/cvContext';
+import { estimatePages } from '../ui/cvPreview';
+import { esc } from '../ui/html';
+import { t } from '../services/i18n';
+import { getActive } from '../services/store';
 import type { CheckRule } from '../types';
-import { setStep, setStepFocus } from './builder';
+import { setBuilderStep, type BuilderStep } from '../services/builderNav';
 
-type StepId = Parameters<typeof setStep>[0];
+type StepId = BuilderStep;
 /** Which builder step fixes a rule, so each failed check links straight to the field (no navigational excise). */
 function stepFor(rule: CheckRule): StepId {
   const k = `${rule.id} ${rule.title.en}`.toLowerCase();
@@ -39,7 +41,7 @@ function fieldFor(rule: CheckRule): string {
 
 export function renderCheck(el: HTMLElement): void {
   const cv = getActive();
-  const { score, pages, results } = runChecks(cv);
+  const { score, pages, results } = runChecks(cv, estimatePages(cv));
   const failed = results.filter((r) => !r.result.pass).sort((a, b) => b.rule.weight - a.rule.weight);
   const passed = results.filter((r) => r.result.pass);
   const tone = score >= 80 ? 'good' : score >= 50 ? 'ok' : 'bad';
@@ -65,7 +67,7 @@ export function renderCheck(el: HTMLElement): void {
     <details class="passed"><summary>${t(UI.ux.passed)} <span class="count">${passed.length}</span></summary><ul class="checks">${passed.map(item).join('')}</ul></details>`;
   el.querySelector('#recheck')!.addEventListener('click', () => { renderCheck(el); el.querySelector<HTMLElement>('#recheck')?.focus(); });
   el.querySelectorAll<HTMLElement>('[data-fix]').forEach((b) => b.addEventListener('click', () => {
-    setStepFocus(b.dataset.fix as StepId, b.dataset.field!);
+    setBuilderStep(b.dataset.fix as StepId, b.dataset.field!);
     location.hash = '#/builder';
   }));
 }

@@ -1,8 +1,8 @@
-import { lint } from '../src/lib/lint';
+import { lint } from '../src/core/lint';
 import { getCountry } from '../src/content/countries';
 import { getStandards } from '../src/content/standards';
 import { EXEMPLARS } from '../src/content/exemplars';
-import { respell } from '../src/lib/spelling';
+import { respell } from '../src/core/spelling';
 import { EXEMPLAR_LEVELS, type CountryId } from '../src/types';
 let n = 0, bad = 0;
 for (const cid of ['uk', 'us'] as CountryId[]) {
