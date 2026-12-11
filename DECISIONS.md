@@ -42,3 +42,7 @@
 - UX: OKLCH colour tokens with automatic dark mode; the CV sheet stays white so the preview matches the printed result.
 - UX: View Transitions and the Popover API are progressive enhancements: the page works without them and motion respects reduced-motion.
 - UX: Korean text uses word-break: keep-all so lines break between words, not inside them.
+- UX: in-page jumps (skip link, mobile preview) use focus/scroll in script, never a #hash, because the hash is the router.
+- UX: control borders are ≥3:1 against the background (WCAG 1.4.11); quiet dividers stay light.
+- UX: picking a role continues to the first content step, not the last; the landing page selects the role and offers an explicit Continue.
+- UX: no Korean webfont is bundled (keeps the worker small); Korean falls back to Apple SD Gothic Neo / Malgun Gothic / Noto Sans KR.
