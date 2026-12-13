@@ -116,7 +116,7 @@ How to calculate from an HR extract. You need one row per person with a unique I
 - Layers: trace each person up the manager chain to the CEO and count the steps. Report the maximum and the typical number.
 - Cut them by function, location and grade, because averages hide a lot.
 
-Typical targets. There is no universal number. Service and operations work with similar tasks often supports spans of about 8–15, and sometimes more. Knowledge work, regulated work or complex teams often sit at about 5–8. Many consultancies and clients use target ranges of six to ten and five to seven layers for large organisations. Treat these as starting points to be challenged, not answers.
+Typical targets. There is no universal number. Service and operations work with similar tasks often supports spans of about 8–15, and sometimes more. Knowledge work, regulated work or complex teams often sit at about 5–8. Practitioners sometimes quote indicative ranges of six to ten layers for large organisations, but these vary widely by sector and are not a standard. Treat any such figure as a starting point to be challenged, not an answer.
 
 What the numbers do not tell you. A narrow span may be right: the manager may also do technical work, supervise regulated activity or coach new staff. A wide span can hide poor management. Layers in the HR system may not match real decision layers, because job titles are inflated or reporting lines are formal only. Spans also say nothing about quality of decisions, customer outcomes or whether the people removed were doing needed work.
 
@@ -168,7 +168,7 @@ How to reduce them:
 - Protect the run-the-business teams and agree who is accountable for performance during the move.
 - Track a few leading indicators, such as attrition of key staff, service levels and decision times, and be ready to pause.
 
-UK employment law shapes timing. Proposing to dismiss 20 or more employees at one establishment within 90 days triggers collective consultation, which must start at least 30 days before the first dismissal for 20–99 proposed redundancies, or 45 days for 100 or more. Changes to this regime are being phased in, so check the current position before giving dates. A consultation period also means decisions are proposals, not announcements. Say so to the client.
+UK employment law shapes timing. Proposing to dismiss 20 or more employees at one establishment within 90 days triggers collective consultation, which must start at least 30 days before the first dismissal for 20–99 proposed redundancies, or 45 days for 100 or more. Since 6 April 2026 the maximum protective award for failing to consult is 180 days' pay per affected employee, up from 90. The Employment Rights Act 2025 also adds an organisation-wide trigger, expected in 2027, so check the current position before giving dates. A consultation period also means decisions are proposals, not announcements. Say so to the client.
 
 Finally, count one-off costs: redundancy, retention payments, programme team, technology and parallel running. A saving without its cost to achieve is half the answer.`,
       summaryKo: '주요 위험은 사업 중단, 핵심 인력과 지식의 유실, 새 역할과 기존 역할이 겹치는 기간의 책임 불명확, 프로그램 거버넌스 약화, Day 1 준비와 전체 설계 사이의 긴장, 변화 피로입니다.',
@@ -179,7 +179,7 @@ Finally, count one-off costs: redundancy, retention payments, programme team, te
       id: 'operating-model-canvas',
       name: { en: `Operating model canvas`, ko: '운영모델 캔버스' },
       whatItIs: `A one-page description of an operating model by Andrew Campbell, Mikel Gutierrez and Mark Lancelott. It lays out what value the organisation delivers and the processes, organisation, locations, information and technology, suppliers and management systems that deliver it.`,
-      howToUse: `Use it to check you have covered the whole model. Say: "I will describe the operating model in six parts: value delivered, processes, organisation, locations, technology and data, and suppliers. Today the weak points are in organisation and decision rights, so I will go deep there." Then focus on the two or three parts that the strategy and symptoms point to.`,
+      howToUse: `Use it to check you have covered the whole model. Say: "I will describe the operating model in seven parts: value delivered, processes, organisation, locations, technology and data, suppliers and the management system. Today the weak points are in organisation and decision rights, so I will go deep there." Then focus on the two or three parts that the strategy and symptoms point to.`,
       whenNotToUse: `Do not walk through every box when the question is narrow, for example how many layers to remove. Do not use it as a checklist to fill in aloud. For a quick structured answer in a short case, use a simpler list such as people, process, technology and location, and go deeper where the problem is.`,
       summaryKo: '가치 제공, 프로세스, 조직, 입지, 기술과 데이터, 공급사의 여섯 부분으로 운영모델 전체를 점검하는 한 쪽짜리 도구입니다. 약한 부분을 골라 깊이 들어가는 데 활용합니다.',
     },
@@ -409,7 +409,7 @@ Finally, count one-off costs: redundancy, retention payments, programme team, te
           kind: 'analysis',
           heading: { en: `Making it happen`, ko: '실행 방안' },
           interviewer: `If the board agrees, what are the main risks in implementing this in the UK?`,
-          candidate: `The biggest is the number of people affected: at around 44 to 73 roles, if they are at one site, collective consultation duties may apply, which means at least 30 days of consultation before the first dismissal if 20 or more are proposed. So the timetable has to allow for it, and the plan is a proposal until consultation ends. Second, selection: a fair, documented method, and retention of key managers who might leave first. Third, the people who remain: wider spans mean new skills and support, and I would check workload. Fourth, performance risk: service levels and complaints could dip, so I would phase it by function and watch the measures. I would also explore redeployment, natural attrition and a hiring freeze, which reduce the cost and the risk.`,
+          candidate: `The biggest is the number of people affected: at around 44 to 73 roles, if they are at one establishment, collective consultation duties may apply, which means at least 30 days of consultation before the first dismissal if 20 or more are proposed. Failing to consult can mean a protective award of up to 180 days' pay per employee. So the timetable has to allow for it, and the plan is a proposal until consultation ends. Second, selection: a fair, documented method, and retention of key managers who might leave first. Third, the people who remain: wider spans mean new skills and support, and I would check workload. Fourth, performance risk: service levels and complaints could dip, so I would phase it by function and watch the measures. I would also explore redeployment, natural attrition and a hiring freeze, which reduce the cost and the risk.`,
           notes: `Specific UK points (consultation timing, fair selection) show awareness. Say "may apply" and check the facts with HR or legal; do not give legal advice.`,
         },
         {
@@ -713,28 +713,26 @@ I would mitigate by fixing process design and data first, agreeing service level
     },
     {
       id: 'q16',
-      q: `A client plans to announce a major restructure on Monday and go live on 1 April. How would you assess the transition risk?`,
-      qKo: '고객이 월요일에 대규모 구조조정을 발표하고 4월 1일에 시행하려 합니다. 전환 위험을 어떻게 평가하겠습니까?',
+      q: `A client plans to cut 60 roles across four sites, 15 at each, and announce it on Monday for a 1 April go-live. Its lawyers say no collective consultation is needed because no site reaches 20. How would you advise?`,
+      qKo: '고객이 네 개 사업장에서 사업장당 15명씩 60개 직무를 줄이고 월요일에 발표해 4월 1일에 시행하려 합니다. 변호사는 어느 사업장도 20명에 못 미치므로 집단 협의가 필요 없다고 말합니다. 어떻게 조언하겠습니까?',
       level: 'manager',
-      answer: `I would test the plan on four fronts before agreeing to the dates.
+      answer: `I would not treat the lawyers' answer as the end of the question. The legal minimum and a safe plan are different things.
 
-Legal and people: a restructure that proposes 20 or more redundancies at one establishment within 90 days needs collective consultation starting at least 30 days before the first dismissal (45 days for 100 or more). So a Monday announcement is a proposal, and a fixed go-live may not be possible until consultation closes. I would involve HR and legal now, not later.
+First, the legal point is not mine to settle, but I would ask the lawyers to confirm how "establishment" applies, since the sites may share management or a function. Getting it wrong is costly: since 6 April 2026 the maximum protective award is 180 days' pay per affected employee. I would never suggest splitting numbers across sites to stay under a threshold. Also, the Employment Rights Act 2025 adds an organisation-wide trigger, expected in 2027, so a design that relies on the current threshold may age badly.
 
-Business continuity: what must work on day 1? Customers served, people paid, decisions possible, controls in place. I would agree a minimum day-1 design and phase the rest.
+Second, even if collective consultation is not required, individual consultation, fair selection and notice still apply. A Monday announcement with a fixed 1 April date leaves little room for them, so the plan should be a proposal with a window to listen.
 
-Capacity: key staff leave early in uncertain times. I would identify critical people, plan retention, and appoint leaders first so teams know who they report to.
+Third, the commercial risk. 60 people is a small number of exits but a large signal: key staff leave early, and the same roles may be hard to cover. I would identify critical people, appoint leaders first, define a minimum day-1 design, and set indicators and a pause point.
 
-Governance: one accountable owner, a risk log, leading indicators such as attrition and service levels, and a clear point to pause.
-
-My recommendation might be a pilot in one unit and a go-live in waves, with the date as a target and not a promise. I would say so plainly to the client.`,
+My advice: consult properly anyway, in proportion to the size, treat 1 April as a target, and phase the go-live by site.`,
       strongIncludes: [
-        `Raises UK collective consultation timing and the proposal nature`,
-        `Defines a minimum day-1 design`,
-        `Plans retention and early leader appointments`,
-        `Proposes waves, indicators and a pause point`,
-        `Challenges the date constructively`,
+        `Does not accept the legal minimum as the whole answer`,
+        `Warns against structuring numbers to stay under a threshold`,
+        `Mentions the 180-day protective award and the expected organisation-wide trigger`,
+        `Notes individual consultation and fair selection still apply`,
+        `Plans retention, a minimum day-1 design and a pause point`,
       ],
-      summaryKo: '네 가지 측면에서 계획을 점검합니다. 법적 협의 일정, Day 1 준비, 핵심 인력 유지와 사업 중단 위험을 확인하고, 일정이 비현실적이면 단계적 전환이나 일정 조정을 권고합니다.',
+      summaryKo: '법적 최소 요건을 충족하는 것과 안전한 계획은 다릅니다. 사업장 기준을 변호사와 확인하고, 숫자를 쪼개 기준을 피하지 않으며, 개별 협의와 핵심 인력 유지, 단계적 시행을 포함해 일정을 목표로 두라고 조언합니다.',
     },
     {
       id: 'q17',
@@ -866,22 +864,14 @@ Finally, I would look at how ready the organisation is and the transition risk. 
     { en: `Collective consultation`, ko: `집단 협의 절차`, definition: { en: `The UK duty to consult employee representatives when proposing a set number of redundancies at one establishment.`, ko: '한 사업장에서 일정 인원 이상의 감원을 제안할 때 직원 대표와 협의해야 하는 영국의 의무입니다.' } },
     { en: `Service level agreement (SLA)`, ko: `서비스 수준 협약(SLA)`, definition: { en: `An agreed standard for the service one unit or supplier provides to another, such as response time.`, ko: '한 부문이나 공급사가 다른 부문에 제공하는 서비스의 합의된 기준으로, 응답 시간 등이 해당됩니다.' } },
   ],
-  marketNotes: [
-    {
-      market: 'uk',
-      note: {
-        en: `In the UK, redundancy, outsourcing and offshoring raise employment law steps early: collective consultation for 20 or more proposed redundancies at one establishment, and TUPE for transfers of work. Mention them as timetable factors and say you would check with HR or legal.`,
-        ko: '영국에서는 감원, 아웃소싱, 오프쇼어링이 고용법상 절차를 일찍부터 요구합니다. 한 사업장에서 20명 이상의 감원을 제안하면 집단 협의를 해야 하고, 업무 이전에는 TUPE가 적용됩니다. 일정에 영향을 주는 요인으로 언급하고, HR 또는 법무와 확인하겠다고 말하십시오.',
-      },
-    },
-  ],
+  marketNotes: [],
   sources: [
     {
-      title: `Collective redundancy (Employment Rights Bill factsheet)`,
-      publisher: `GOV.UK`,
-      url: `https://www.gov.uk/government/publications/employment-rights-bill-factsheets/collective-redundancy`,
+      title: `Employment Rights Act 2025 (c. 36)`,
+      publisher: `legislation.gov.uk`,
+      url: `https://www.legislation.gov.uk/ukpga/2025/36/contents`,
       checked: '2026-12',
-      supports: `Collective consultation applies to 20 or more proposed redundancies at one establishment within 90 days; consultation starts at least 30 days before the first dismissal for 20–99, and 45 days for 100 or more; further changes are being introduced under the Employment Rights Act.`,
+      supports: `Collective consultation applies to 20 or more proposed redundancies at one establishment within 90 days; consultation starts at least 30 days before the first dismissal for 20–99, and 45 days for 100 or more; the Employment Rights Act 2025 raises the maximum protective award to 180 days' pay from 6 April 2026 and adds an organisation-wide trigger expected in 2027 (confirmed via GOV.UK factsheet and law-firm summaries; check commencement orders).`,
     },
   ],
 };

@@ -76,7 +76,7 @@ Fix the perimeter early and put changes under formal control, because every chan
 
 - People. Staff who split time between the division and the group, shared leaders, and group functions that serve the division (finance, HR, legal). Ask where each person is employed, where they work and who they report to.
 - Systems. Shared ERP, email, networks, data centres, licences and applications. Licences often forbid transfer without the vendor's consent.
-- Contracts. Customer and supplier agreements held by the group but used by the division, such as a group-wide supply deal with volume rebates. Splitting them may lose price tiers.
+- Contracts. Customer and supplier agreements held by the group but used by the division, such as a group-wide supply deal with volume rebates. Splitting them may lose price tiers, and the seller's remaining business can lose volume tiers too, so dis-synergies hit both sides.
 - Sites. Shared factories, warehouses or offices, which may need a lease split, a sublease or a site service agreement.
 - Legal entities. A single company that holds both divisional and group assets, which must be split, or hived down into a new company before the sale.
 - Data. Customer data, product data and historic financial records that sit in group systems, and must be copied or cut out without breaching data protection law.
@@ -143,7 +143,7 @@ Reverse TSAs matter because the retained business may depend on shared systems o
 Check each area.
 
 - Legal and regulatory. The new or transferred legal entities exist, contracts are novated or assigned, licences and permits are in place, tax and VAT registrations are done, and regulatory approvals are received.
-- People. Employees know their new employer, contracts and terms have transferred under the applicable rules (in the UK, usually TUPE, which protects employee terms on a business transfer), payroll runs on time, pensions are arranged, and benefits and key leaders are retained.
+- People. Employees know their new employer, contracts and terms have transferred under the applicable rules (in the UK, TUPE protects employee terms on a business transfer. It generally applies to asset sales and hive-downs, where the business moves to a new employer, but not to a pure share sale, where the employer does not change), payroll runs on time, pensions are arranged, and benefits and key leaders are retained.
 - Finance. Bank accounts, signatories and cash management are ready, so the business can collect and pay. Invoicing, credit control, purchase-to-pay and a first month-end close work, even if done manually. Opening balance sheet and reporting lines are agreed.
 - IT. The minimum is email and identity, access to core applications, network connectivity, security controls, and a working service desk. Often the business keeps using the seller's systems under the TSA with ring-fenced access.
 - Commercial. Customers and suppliers are told in the right order. Key accounts hear from a senior person first. Branding, letterheads, websites and invoices may need to change, though some can be delayed under a transitional trademark licence.
@@ -277,7 +277,7 @@ As a consultant, state which side you serve before you answer. The same fact, su
           interviewer: 'Here are the allocated costs, and the share that you can assume transfers with the business, and the share of the remainder that the group could remove over two years. What do you take from this?',
           candidate: 'Of the £28m, IT and finance are the largest at £9m and £8m, so they are 61 per cent of the total. Those are also the functions with the most shared infrastructure, which makes them hardest to remove. Group management has £3m allocated with nothing transferring, so all of it stays, and only 30 per cent is removable. I would expect group management to be where the stranded cost is stickiest. Let me calculate the totals.',
           exhibit: {
-            title: { en: 'Allocated central costs and removal assumptions (illustrative)', ko: '좌초 비용 산정' },
+            title: { en: 'Allocated central costs and removal assumptions (illustrative)', ko: '기능별 배분 비용과 제거 가정(예시)' },
             headers: ['Function', 'Allocated (£m)', 'Moves with business (%)', 'Removable from remainder (%)'],
             rows: [
               ['Finance', '8.0', '25%', '60%'],
@@ -292,9 +292,9 @@ As a consultant, state which side you serve before you answer. The same fact, su
         },
         {
           kind: 'maths',
-          heading: { en: 'Size the stranded cost', ko: '기능별 배분 비용과 제거 가정(예시)' },
+          heading: { en: 'Size the stranded cost', ko: '좌초 비용 산정' },
           interviewer: 'Please calculate the gross stranded cost, the amount you can remove and the residual. Then tell me what that is worth.',
-          candidate: 'Total allocated is £28.0m. What moves with the business is £7.55m, so the gross stranded cost is £20.45m, about £20.5m. Applying the removal rates to what remains, the group can remove about £10.3m, which leaves a residual of about £10.2m a year. At the group multiple of 8x, £10.2m of permanent cost is worth around £81m, which is roughly 19 per cent of the division\'s EBITDA. So I would tell the CFO that the sale price must be judged net of this, and that the removal plan is worth real money.',
+          candidate: 'Total allocated is £28.0m. What moves with the business is £7.55m, so the gross stranded cost is £20.45m, about £20.5m. Applying the removal rates to what remains, the group can remove about £10.3m, which leaves a residual of about £10.2m a year. The £10.2m is about 19 per cent of the division\'s £54m EBITDA, and at the group multiple of 8x that permanent cost is worth around £81m. So I would tell the CFO that the sale price must be judged net of this, and that the removal plan is worth real money.',
           working: [
             'Moves with business: Finance 8.0 x 25% = 2.00; IT 9.0 x 40% = 3.60; HR 3.5 x 30% = 1.05; Procurement 2.0 x 20% = 0.40; Legal 2.5 x 20% = 0.50; Group management 3.0 x 0% = 0.00',
             'Total moves = 2.00 + 3.60 + 1.05 + 0.40 + 0.50 + 0.00 = 7.55',
@@ -311,7 +311,7 @@ As a consultant, state which side you serve before you answer. The same fact, su
           kind: 'analysis',
           heading: { en: 'What should the CFO do about it?', ko: 'CFO는 이를 어떻게 해야 하는가?' },
           interviewer: 'The CFO asks whether £10m is just the price of doing the deal. What would you say?',
-          candidate: 'Not entirely. I would say that £10.2m is the number before action beyond the plan. There are three levers. First, speed: the removal rates are over two years, so there is a cliff when the TSA ends and the buyer stops paying for the capacity. Second, the price: the CFO can ask the buyer to take more people, for example the finance staff who mostly serve Aldermoor, which moves cost out of the remainder. Third, the perimeter: some group management cost could be re-allocated to other divisions, which does not save money but is honest about what each unit earns. I would also warn that a deal with a higher price and heavy stranded cost may be worth less than a lower price with a clean exit.',
+          candidate: 'Not entirely. I would say that £10.2m is the number before action beyond the plan. There are three levers. First, speed: the removal rates are over two years, so there is a cliff when the TSA ends and the buyer stops paying for the capacity. Second, the perimeter: the CFO can ask the buyer to take more people, for example the finance staff who mostly serve Aldermoor, which moves cost out of the remainder. Third, re-allocation: some group management cost could be moved to other divisions, which does not save money but is honest about what each unit earns. I would also warn that a deal with a higher price and heavy stranded cost may be worth less than a lower price with a clean exit.',
           notes: 'Good answers separate real savings from re-labelling. Weak answers say "cut costs" without a mechanism.',
         },
         {
@@ -362,7 +362,7 @@ As a consultant, state which side you serve before you answer. The same fact, su
           kind: 'exhibit',
           heading: { en: 'Readiness status at day 60', ko: '60일 전 준비 상태' },
           interviewer: 'Here is the tracker at 60 days before completion. What do you read from it, and which items worry you most?',
-          candidate: 'Four items worry me. First, contract assignments: only 84 of 140 key contracts are done, so 56 are open, which is 40 per cent, and supplier consents can take weeks. Second, IT access is amber, but it depends on a vendor consent for the ERP licence, so I would treat it as red until the vendor answers. Third, bank accounts: three of five are opened, and without the last two the business cannot collect from two customer groups, so that is a must-have. Fourth, payroll is green, because it will run on the TSA. I am less worried about the brand, which is amber but a nice-to-have, and covered by a transitional trademark licence.',
+          candidate: 'One item is red and three ambers worry me. First, the red: contract assignments: only 84 of 140 key contracts are done, so 56 are open, which is 40 per cent, and supplier consents can take weeks. Second, IT access is amber, but it depends on a vendor consent for the ERP licence, so I would treat it as red until the vendor answers. Third, bank accounts: three of five are opened, and without the last two the business cannot collect from two customer groups, so that is a must-have. I would also watch customer contact, with 8 of the top 20 done. Payroll is green because it will run on the TSA. I am less worried about the brand, which is amber but a nice-to-have, and covered by a transitional trademark licence.',
           exhibit: {
             title: { en: 'Day 1 readiness tracker, 60 days before completion (illustrative)', ko: '클로징 60일 전 Day 1 준비 트래커(예시)' },
             headers: ['Workstream', 'Day 1 requirement', 'Progress', 'Status'],
@@ -433,7 +433,7 @@ As a consultant, state which side you serve before you answer. The same fact, su
           kind: 'synthesis',
           heading: { en: 'Summary for the steering group', ko: '운영위원회를 위한 요약' },
           interviewer: 'Summarise for the steering group in a few sentences.',
-          candidate: 'Brightmoor is not yet ready for Day 1, but it can be, if we act on four reds in the next two weeks: contract consents, bank accounts, the ERP licence and customer calls. The reported profit overstates standalone profit by £2.5m, so standalone EBITDA is about £24.5m, and the buyer can argue for a price reduction of up to £22.5m at 9x. My recommendation is to fix the must-haves first, to run a go or no-go gate at day 30, and to prepare the seller to defend a standalone number of around £11.5m of costs, with a plan to bring it down. The main risk is the contract consents, so I would escalate those first.',
+          candidate: 'Brightmoor is not yet ready for Day 1, but it can be, if we act on four priorities in the next two weeks: contract consents (the one red), bank accounts, the ERP licence and customer calls. The reported profit overstates standalone profit by £2.5m, so standalone EBITDA is about £24.5m, and the buyer can argue for a price reduction of up to £22.5m at 9x. My recommendation is to fix the must-haves first, to run a go or no-go gate at day 30, and to prepare the seller to defend a standalone number of around £11.5m of costs, with a plan to bring it down. The main risk is the contract consents, so I would escalate those first.',
         },
       ],
     },
@@ -767,7 +767,7 @@ As a consultant, state which side you serve before you answer. The same fact, su
     { en: 'Clean team', ko: '클린 팀', definition: { en: 'A restricted group allowed to see competitively sensitive information from both sides under strict controls.', ko: '양측의 경쟁상 민감한 정보를 엄격한 통제 아래 볼 수 있도록 허가된 제한된 그룹입니다.' } },
     { en: 'Gun-jumping', ko: '건점핑(조기 경영 개입)', definition: { en: 'Acting as though a deal has completed, or sharing sensitive information, before the required approvals are given.', ko: '필요한 승인이 나기 전에 딜이 완료된 것처럼 행동하거나 민감 정보를 공유하는 것입니다.' } },
     { en: 'Vendor due diligence', ko: '매도자 실사(VDD)', definition: { en: 'A report commissioned by the seller and shared with buyers to describe the business and speed up the sale.', ko: '매도자가 의뢰해 매수자에게 공유하는 사업 설명 보고서로, 매각 절차를 빠르게 합니다.' } },
-    { en: 'Spin-off (demerger)', ko: '분할 상장(스핀오프)', definition: { en: 'A separation in which shares of the new company are given to the parent\'s existing shareholders.', ko: '신설 회사의 주식을 모회사의 기존 주주에게 배분하는 분리 방식입니다.' } },
+    { en: 'Spin-off (demerger)', ko: '인적분할(스핀오프)', definition: { en: 'A separation in which shares of the new company are given to the parent\'s existing shareholders in proportion to their holdings, with no cash sale. This differs from an equity carve-out, where shares are sold to new investors.', ko: '신설 회사의 주식을 모회사의 기존 주주에게 지분율대로 배분하는 방식으로, 현금 매각이 없습니다. 자회사 지분을 새 투자자에게 파는 지분 분리 상장과 구별됩니다.' } },
     { en: 'Equity carve-out', ko: '지분 분리 상장', definition: { en: 'A separation in which the parent sells shares of the subsidiary to the public, usually through an IPO.', ko: '모회사가 자회사 지분을 대중에게 매각하는 분리 방식으로, 보통 IPO를 통해 이루어집니다.' } },
     { en: 'Separation management office (SMO)', ko: '분리 관리 사무국(SMO)', definition: { en: 'The central team that plans, tracks and governs all separation workstreams.', ko: '모든 분리 워크스트림을 계획하고 추적하고 관리하는 중앙 조직입니다.' } },
     { en: 'Novation', ko: '계약 경개(노베이션)', definition: { en: 'The transfer of a contract to a new party, with the consent of all parties.', ko: '모든 당사자의 동의를 받아 계약을 새 당사자에게 이전하는 것입니다.' } },
@@ -777,8 +777,8 @@ As a consultant, state which side you serve before you answer. The same fact, su
     {
       market: 'us',
       note: {
-        en: 'In the US, tax often shapes whether a separation is a spin-off or a sale. Under section 355 of the Internal Revenue Code, a distribution of a subsidiary\'s shares can be tax-free to the parent and shareholders if conditions are met, including that both companies are engaged in an active trade or business (with a five-year history) and that the deal is not a device to distribute earnings. Those conditions limit what can be done before and after the spin, so tax counsel is involved early. This is a high-level note, not tax advice.',
-        ko: '미국에서는 세금이 분리를 스핀오프로 할지 매각으로 할지를 좌우하는 경우가 많습니다. 미국 내국세법 355조에 따르면, 두 회사가 모두 적극적으로 사업을 영위하고(5년간의 이력 필요) 이익 배분의 수단이 아니라는 등의 요건을 충족하면, 자회사 주식 분배가 모회사와 주주에게 비과세가 될 수 있습니다. 이러한 요건은 스핀 전후에 할 수 있는 일을 제한하므로 세무 자문이 초기에 관여합니다. 개괄적 설명이며 세무 자문이 아닙니다.',
+        en: 'In the US, tax often shapes whether a separation is a spin-off or a sale. Under section 355 of the Internal Revenue Code, a distribution of a subsidiary\'s shares can be tax-free to the parent and shareholders if conditions are met, including that both companies are engaged in an active trade or business (with a five-year history) that the parent controlled the subsidiary (generally at least 80 per cent of its voting stock) and that the deal is not a device to distribute earnings. Section 355(e) can also make the spin taxable to the parent if a 50 per cent or greater stake in either company is acquired as part of the same plan. Those conditions limit what can be done before and after the spin, so tax counsel is involved early. This is a high-level note, not tax advice.',
+        ko: '미국에서는 세금이 분리를 스핀오프로 할지 매각으로 할지를 좌우하는 경우가 많습니다. 미국 내국세법 355조에 따르면, 두 회사가 모두 적극적으로 사업을 영위하고(5년간의 이력 필요) 모회사가 자회사 의결권 주식의 80% 이상을 지배했고 이익 배분의 수단이 아니라는 등의 요건을 충족하면, 자회사 주식 분배가 모회사와 주주에게 비과세가 될 수 있습니다. 이러한 요건은 스핀 전후에 할 수 있는 일을 제한하며, 355(e)조에 따라 같은 계획의 일부로 어느 한 회사의 지분 50% 이상이 인수되면 모회사에 과세될 수도 있으므로 세무 자문이 초기에 관여합니다. 개괄적 설명이며 세무 자문이 아닙니다.',
       },
     },
   ],
@@ -786,7 +786,7 @@ As a consultant, state which side you serve before you answer. The same fact, su
     {
       title: '26 U.S. Code section 355: Distribution of stock and securities of a controlled corporation',
       publisher: 'U.S. House of Representatives, Office of the Law Revision Counsel',
-      url: 'https://uscode.house.gov/us/usc/119-124/t26/s355/',
+      url: 'https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section355',
       checked: '2026-12',
       supports: 'US market note: tax-free spin-off conditions under section 355, including the active trade or business and five-year requirements.',
     },
