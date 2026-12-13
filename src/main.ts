@@ -27,37 +27,30 @@ import { getActive } from './services/store';
 import { localise } from './core/spelling';
 import { countryOf } from './core/cvContext';
 import { UI } from './content/ui';
+import { PREP_UI } from './content/interview/ui';
 import { GROUPS, PREP_PAGE, ROUTES, groupOf, icon } from './routes';
 import { pageChanged, parseHash } from './core/hashRoute';
 import { PREP_BASE, isPrepPath, parsePrepPath } from './core/prepRoute';
-import { renderPrepHub } from './pages/interviewPrep/hub';
-import { renderPrepModule } from './pages/interviewPrep/module';
-import { renderPractice } from './pages/interviewPrep/practice';
 import { applyHead, restoreHead } from './pages/interviewPrep/head';
-import { headFor } from './views/interview/seo';
+import { frameHtml } from './views/frame';
 
 // Every t() call passes its text through the active CV's country: CV → résumé, British → American spelling.
 setTransform((text, lang) => localise(text, countryOf(getActive()), lang));
 
 /* ---- The fixed frame around every page ---- */
 const app = document.getElementById('app')!;
-app.innerHTML = `<a class="skip" href="#/"></a>
-<header class="site-head no-print">
-  <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">Q</span>QueueTips</a>
-  <nav class="gnav" aria-label="Main"></nav>
-  <div class="lang" role="group" aria-label="Language">
-    <button data-lang="ko">KO</button><button data-lang="en">EN</button>
-  </div>
-</header>
-<nav class="lnav no-print" aria-label="Section"></nav>
-<main id="view" tabindex="-1"></main>
-<footer class="site-foot no-print"></footer>
-<nav class="tabbar no-print" aria-label="Main"></nav>`;
+// A prerendered prep page (scripts/prerender-interview.mjs) arrives with the frame and its content
+// already in the HTML. Keep that <main> on screen: the frame below is identical markup, so only
+// the empty navigation bars and footer are filled in and nothing flashes or moves.
+const prerendered = app.querySelector<HTMLElement>('main#view[data-prerendered]');
+app.innerHTML = frameHtml();
+if (prerendered) app.querySelector('#view')!.replaceWith(prerendered);
 
 const groupNav = app.querySelector<HTMLElement>('.gnav')!; // groups, desktop header
 const tabBar = app.querySelector<HTMLElement>('.tabbar')!; // groups, phone tab bar
 const pageNav = app.querySelector<HTMLElement>('.lnav')!; // pages in the current group
-let view = app.querySelector<HTMLElement>('#view')!; // replaced on every route
+let view = app.querySelector<HTMLElement>('#view')!; // replaced on every route (the prerendered one stays for the first)
+let takeover = prerendered !== null; // true until the first route() has drawn over the prerendered content
 
 /**
  * Move focus to the new page's heading, so keyboard and screen-reader users start there.
@@ -80,12 +73,32 @@ app.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((button) =>
 /** Where a navigation link goes: the interview-prep section is a real path, everything else a hash route. */
 const hrefOf = (pageName: string): string => (pageName === PREP_PAGE ? PREP_BASE : `#/${pageName}`);
 
-/** Draw whichever interview-prep page the path names. Async pages (module chunks) finish on their own. */
-function drawPrep(el: HTMLElement): void {
+/**
+ * Draw whichever interview-prep page the path names. The prep pages are their own chunks (the
+ * content and the practice tools are large), fetched here on first use; the nav and routing stay in
+ * this file. Plain-string dynamic imports so Vite can split them.
+ */
+async function drawPrep(el: HTMLElement): Promise<void> {
   const prep = parsePrepPath(location.pathname);
-  if (prep.page === 'module') void renderPrepModule(el, prep.slug);
-  else if (prep.page === 'practice') { applyHead(headFor(prep, undefined, getLang())); void renderPractice(el); }
-  else renderPrepHub(el, prep.page === 'not-found');
+  try {
+    if (prep.page === 'module') {
+      const { renderPrepModule } = await import('./pages/interviewPrep/module');
+      if (el.isConnected) await renderPrepModule(el, prep.slug);
+    } else if (prep.page === 'practice') {
+      const [{ renderPractice }, { headFor }] = await Promise.all([
+        import('./pages/interviewPrep/practice'), import('./views/interview/seo')]);
+      if (!el.isConnected) return;
+      applyHead(headFor(prep, undefined, getLang()));
+      renderPractice(el);
+    } else {
+      const { renderPrepHub } = await import('./pages/interviewPrep/hub');
+      if (el.isConnected) renderPrepHub(el, prep.page === 'not-found');
+    }
+  } catch {
+    // Chunk failed to load (offline?). Leave a prerendered page as it is; otherwise say so.
+    if (el.isConnected && !el.hasAttribute('data-prerendered')) el.innerHTML = `<p role="alert">${t(PREP_UI.loadFailed)}</p>`;
+  }
+  el.removeAttribute('data-prerendered'); // the app now owns this page's content
 }
 
 /** Draw the navigation, footer and page for the current URL. */
@@ -111,13 +124,19 @@ function route(): void {
     button.setAttribute('aria-pressed', String(button.dataset.lang === getLang())));
 
   // A fresh <main> per route: listeners a page added to its container never outlive it (or act on a stale CV).
-  const fresh = document.createElement('main');
-  fresh.id = 'view';
-  fresh.tabIndex = -1;
-  view.replaceWith(fresh);
-  view = fresh;
+  // The exception is the first route on a prerendered page: its <main> is reused, so the static
+  // content stays visible until the real page is ready to replace it in place.
+  if (takeover && prep) takeover = false;
+  else {
+    takeover = false;
+    const fresh = document.createElement('main');
+    fresh.id = 'view';
+    fresh.tabIndex = -1;
+    view.replaceWith(fresh);
+    view = fresh;
+  }
   view.className = `page page-${name || 'home'}`;
-  if (prep) drawPrep(view); // sets its own title, description and structured data
+  if (prep) void drawPrep(view); // sets its own title, description and structured data
   else {
     restoreHead(); // back from a prep page: the original description, canonical link and so on
     if (page) page(view, arg);
@@ -153,7 +172,7 @@ window.addEventListener('hashchange', () => {
   // (#/rewrite/0.1 → #/rewrite/0.2) just redraws.
   // Two frames: one for the transition to start, one for the new page to lay out.
   if (pageChanged(lastHash, location.hash)) transition(() => { route(); requestAnimationFrame(() => requestAnimationFrame(focusView)); });
-  else route();
+  else route(); // first draw: no View Transition and no focus move, so a prerendered page does not flash or jump
   if (location.hash !== lastHash) window.scrollTo(0, 0);
   lastHash = location.hash;
 });
@@ -200,4 +219,4 @@ document.addEventListener('click', (ev) => {
 
 onLangChange(route);
 document.documentElement.lang = getLang();
-route();
+route(); // first draw: no View Transition and no focus move, so a prerendered page does not flash or jump

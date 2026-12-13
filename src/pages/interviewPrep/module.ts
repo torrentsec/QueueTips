@@ -122,7 +122,7 @@ function wireQuestion(details: HTMLDetailsElement, slug: string): void {
 }
 
 /** Draw the module, then wire it. */
-function draw(el: HTMLElement, m: PrepModule): void {
+function draw(el: HTMLElement, m: PrepModule, takeover: boolean): void {
   const lang = getLang();
   el.innerHTML = renderModule(m, lang);
   applyHead(headFor({ page: 'module', slug: m.slug }, m, lang));
@@ -133,7 +133,7 @@ function draw(el: HTMLElement, m: PrepModule): void {
   // section named in the URL (/interview-prep/x#cases).
   const target = location.hash.length > 1 && !location.hash.startsWith('#/') ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   if (target) target.scrollIntoView();
-  else if (!el.contains(document.activeElement) || document.activeElement === el) {
+  else if (!takeover && (!el.contains(document.activeElement) || document.activeElement === el)) {
     const h1 = el.querySelector<HTMLElement>('h1');
     h1?.setAttribute('tabindex', '-1');
     h1?.focus({ preventScroll: true });
@@ -146,11 +146,14 @@ function draw(el: HTMLElement, m: PrepModule): void {
  */
 export async function renderPrepModule(el: HTMLElement, slug: ModuleSlug): Promise<void> {
   const meta = MODULE_META.find((m) => m.slug === slug);
-  el.innerHTML = `<h1>${esc(meta ? t(meta.title) : '')}</h1><p role="status">${esc(t(PREP_UI.loading))}</p>`;
+  // A prerendered page already shows the whole article: keep it on screen while the chunk loads, then
+  // replace it in place (no "Loading…" flash, and focus is not stolen from the page the reader is reading).
+  const takeover = el.hasAttribute('data-prerendered');
+  if (!takeover) el.innerHTML = `<h1>${esc(meta ? t(meta.title) : '')}</h1><p role="status">${esc(t(PREP_UI.loading))}</p>`;
   try {
     const m = await loadModule(slug);
-    if (el.isConnected) draw(el, m); // skip if the reader already moved on
+    if (el.isConnected) draw(el, m, takeover); // skip if the reader already moved on
   } catch {
-    if (el.isConnected) el.innerHTML = `<h1>${esc(meta ? t(meta.title) : '')}</h1><p role="alert">${esc(t(PREP_UI.loadFailed))}</p><p><a href="${PREP_BASE}">${esc(pick(PREP_UI.backToHub, getLang()))}</a></p>`;
+    if (el.isConnected && !takeover) el.innerHTML = `<h1>${esc(meta ? t(meta.title) : '')}</h1><p role="alert">${esc(t(PREP_UI.loadFailed))}</p><p><a href="${PREP_BASE}">${esc(pick(PREP_UI.backToHub, getLang()))}</a></p>`;
   }
 }

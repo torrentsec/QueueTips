@@ -1,5 +1,10 @@
 {
   "name": "queuetips",
   "compatibility_date": "2026-12-01",
+  // Preview URLs: `wrangler versions upload` prints a per-version URL, so a change can be checked before it goes live.
+  "preview_urls": true,
+  // The prerendered interview-prep pages are dist/interview-prep/<x>/index.html. With the default
+  // html_handling ("auto-trailing-slash") Workers serves that file for /interview-prep/<x> and for
+  // /interview-prep/<x>/, so no routing config is needed. Anything else that is not a file falls back to the SPA shell.
   "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
 }

@@ -14,6 +14,7 @@ export const PRACTICE_UI = {
   title: b('Practice tools', '연습 도구'),
   lead: b('Four short tools for the parts of a case interview you can drill alone: pacing, quick maths, technical questions and full cases. Progress is saved in this browser only.',
     '혼자서 연습할 수 있는 네 가지 도구입니다: 시간 관리, 암산, 기술 질문, 전체 케이스. 진행 상황은 이 브라우저에만 저장됩니다.'),
+  needsJs: b('The practice tools need JavaScript. Turn it on in your browser and reload this page.', '연습 도구는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켠 뒤 새로고침하세요.'),
   panelsLabel: b('Practice tools', '연습 도구'),
   loading: b('Loading practice material…', '연습 자료를 불러오는 중…'),
   loadError: b('Could not load the practice material. Check your connection and reload the page.', '연습 자료를 불러오지 못했습니다. 연결을 확인하고 새로고침하세요.'),
