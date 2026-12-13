@@ -23,7 +23,7 @@ Before writing, read these in full:
 - Use WebSearch only to verify time-sensitive facts: regulation dates, thresholds and published interview formats. Record each in `sources` with its URL and the month you checked it. Prefer regulators' own pages. Do not fetch large pages.
 - Leave every Korean field as `''`, except `glossary[].ko`, the Korean term itself, which you fill.
 - Check your maths line by line in `working`.
-- Before you finish, run `npx tsc --noEmit -p .` and fix any errors in your file. If `test/interview.test.ts` exists, also run `npx esbuild test/interview.test.ts --bundle --platform=node --format=esm --outfile=.embed/interview.test.mjs --log-level=warning && node .embed/interview.test.mjs` and fix what it reports for your module.
+- Before you finish, run `npx tsc --noEmit -p .` and `PREP_STAGE=draft node test/interview.test.mjs <slug>`, and fix everything either reports for your file. Other modules may be mid-write by other agents: ignore errors in files that are not yours.
 
 ## Translating
 When asked to translate:
