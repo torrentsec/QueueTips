@@ -19,12 +19,14 @@
  * Storage keys (all prefixed "qt:" so wipeAll can find them):
  *   qt:v1     the CVs (this module)
  *   qt:lang   interface language (services/i18n.ts)
+ *   qt:prep   interview-prep progress (services/prepProgress.ts)
  *   qt:wiped  time of the last "delete everything" (this module)
  */
 
 import type { CV } from '../types';
 import { emptyCV, normaliseCV, uid } from '../core/model';
-import { parseBackup, serialiseBackup } from '../core/backup';
+import { parseBackup, parseBackupPrep, serialiseBackup } from '../core/backup';
+import { backupProgress, markWiped, restoreProgress } from './prepProgress';
 
 const KEY = 'qt:v1';
 const WIPED_KEY = 'qt:wiped';
@@ -142,7 +144,7 @@ export function save(cv: CV, immediate = false): void {
 /* ---------- Backup and restore ---------- */
 
 /** The JSON text of a backup file with every CV version. */
-export const backupJSON = (): string => serialiseBackup(state.cvs);
+export const backupJSON = (): string => serialiseBackup(state.cvs, new Date(), backupProgress());
 
 /**
  * Add the CVs from a backup file (with new ids, so nothing is overwritten) and make the last one active.
@@ -152,6 +154,8 @@ export const backupJSON = (): string => serialiseBackup(state.cvs);
  */
 export function restoreJSON(text: string): number {
   const restored = parseBackup(text);
+  const prep = parseBackupPrep(text);
+  if (prep) restoreProgress(prep);
   state.cvs.push(...restored);
   state.activeId = restored[restored.length - 1].id;
   persist();
@@ -167,6 +171,7 @@ export function restoreJSON(text: string): number {
 export function wipeAll(): void {
   wiped = true;
   clearTimeout(timer);
+  markWiped(); // interview-prep progress (qt:prep) is deleted below and must not be written back
   Object.keys(localStorage)
     .filter((k) => k.startsWith('qt:'))
     .forEach((k) => localStorage.removeItem(k));
