@@ -11,6 +11,7 @@
 
 import type { CV } from '../types';
 import { normaliseCV, uid } from './model';
+import { normalise as normaliseProgress, type PrepProgress } from './prep/progress';
 
 /** Marks a JSON file as a QueueTips backup, so an unrelated JSON file is rejected. */
 const BACKUP_KIND = 'queuetips-backup';
@@ -45,9 +46,22 @@ function looksLikeCV(c: unknown): c is CV {
   return true;
 }
 
-/** The text of a backup file for these CVs (pretty-printed so it is readable if opened). */
-export function serialiseBackup(cvs: CV[], now = new Date()): string {
-  return JSON.stringify({ kind: BACKUP_KIND, version: BACKUP_VERSION, exportedAt: now.toISOString(), cvs }, null, 2);
+/**
+ * The text of a backup file for these CVs (pretty-printed so it is readable if opened). The
+ * interview-prep progress is an optional extra field, so older backups without it still restore.
+ */
+export function serialiseBackup(cvs: CV[], now = new Date(), prep?: PrepProgress): string {
+  return JSON.stringify({ kind: BACKUP_KIND, version: BACKUP_VERSION, exportedAt: now.toISOString(), cvs, ...(prep ? { prep } : {}) }, null, 2);
+}
+
+/** The interview-prep progress in a backup file (repaired), or null if the file has none or is unreadable. */
+export function parseBackupPrep(text: string): PrepProgress | null {
+  try {
+    const data: unknown = JSON.parse(text);
+    return isObject(data) && isObject(data.prep) ? normaliseProgress(data.prep) : null;
+  } catch {
+    return null;
+  }
 }
 
 /**

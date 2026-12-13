@@ -10,6 +10,7 @@
  *   core/       logic: parsing, lint, rewriting, the CV model     pure
  *   services/   storage, i18n, clipboard, downloads, printing, file reading
  *   ui/         shared view helpers that build HTML strings and wire events
+ *   views/      pure HTML-string renderers (interview prep); prerendered in Node and used by pages     pure
  *   templates/  CV templates (HTML + CSS) used by the preview and print
  *   export/     file generators (Word)
  *   pages/      one module per route; composes everything above
@@ -55,15 +56,19 @@ const ALLOWED = {
   core: ['content'],
   services: ['core', 'content'],
   templates: ['core', 'content'],
+  // views/ turns content into HTML strings for the interview-prep pages. It is pure (no browser
+  // APIs, no services): the pages draw it in the browser and scripts/prerender-interview.mjs runs the
+  // same code in Node, so crawlers and readers see identical HTML. Language comes in as a parameter.
+  views: ['core', 'content'],
   // ui/ shows CV previews, so it uses the templates.
   ui: ['services', 'core', 'content', 'templates'],
   // export/ reuses the templates' accent colours so a Word file matches the preview.
   export: ['core', 'content', 'templates'],
-  pages: ['ui', 'services', 'core', 'content', 'templates', 'export'],
+  pages: ['ui', 'services', 'core', 'content', 'templates', 'export', 'views'],
 };
 
 /** Layers that must stay free of browser APIs so they run (and are tested) in Node. */
-const PURE = new Set(['content', 'core']);
+const PURE = new Set(['content', 'core', 'views']);
 
 /**
  * Globals pure code may use: the standard JavaScript ones (read from a bare V8 context, so the list
