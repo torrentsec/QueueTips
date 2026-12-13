@@ -360,7 +360,7 @@ As a consultant, state which side you serve before you answer. The same fact, su
         },
         {
           kind: 'exhibit',
-          heading: { en: 'Readiness status at day 60', ko: '60일 전 준비 상태' },
+          heading: { en: 'Readiness status 60 days before completion', ko: '60일 전 준비 상태' },
           interviewer: 'Here is the tracker at 60 days before completion. What do you read from it, and which items worry you most?',
           candidate: 'One item is red and three ambers worry me. First, the red: contract assignments: only 84 of 140 key contracts are done, so 56 are open, which is 40 per cent, and supplier consents can take weeks. Second, IT access is amber, but it depends on a vendor consent for the ERP licence, so I would treat it as red until the vendor answers. Third, bank accounts: three of five are opened, and without the last two the business cannot collect from two customer groups, so that is a must-have. I would also watch customer contact, with 8 of the top 20 done. Payroll is green because it will run on the TSA. I am less worried about the brand, which is amber but a nice-to-have, and covered by a transitional trademark licence.',
           exhibit: {
@@ -380,7 +380,7 @@ As a consultant, state which side you serve before you answer. The same fact, su
         },
         {
           kind: 'analysis',
-          heading: { en: 'Prioritising the reds', ko: '적색 항목의 우선순위' },
+          heading: { en: 'Prioritising the red', ko: '적색 항목의 우선순위' },
           interviewer: 'You have limited team capacity. What do you do in the next two weeks?',
           candidate: 'I would put the effort where a missed item stops trading. Ranked: one, the contract consents, starting with the contracts that carry the most revenue and the sole-source suppliers, and escalating to senior contacts at the counterparties. Two, the two outstanding bank accounts. Three, the ERP licence consent, with a fallback of keeping access under the TSA. Four, customer calls to the remaining twelve of the top twenty, led by a senior executive, since a customer who learns of a sale from a rumour may pause orders. I would move the brand and website work to after completion. I would set a go or no-go gate at day 30, with clear criteria agreed with the buyer.',
         },
@@ -433,7 +433,7 @@ As a consultant, state which side you serve before you answer. The same fact, su
           kind: 'synthesis',
           heading: { en: 'Summary for the steering group', ko: '운영위원회를 위한 요약' },
           interviewer: 'Summarise for the steering group in a few sentences.',
-          candidate: 'Brightmoor is not yet ready for Day 1, but it can be, if we act on four priorities in the next two weeks: contract consents (the one red), bank accounts, the ERP licence and customer calls. The reported profit overstates standalone profit by £2.5m, so standalone EBITDA is about £24.5m, and the buyer can argue for a price reduction of up to £22.5m at 9x. My recommendation is to fix the must-haves first, to run a go or no-go gate at day 30, and to prepare the seller to defend a standalone number of around £11.5m of costs, with a plan to bring it down. The main risk is the contract consents, so I would escalate those first.',
+          candidate: 'Brightmoor is not yet ready for Day 1, but it can be, if we act on four priorities in the next two weeks: contract consents (the one red), bank accounts, the ERP licence and customer calls. The reported profit overstates standalone profit by £2.5m, so standalone EBITDA is about £24.5m, and the buyer can argue for a price reduction of up to £22.5m at 9x. My recommendation is to fix the must-haves first, to run a go or no-go gate at day 30, and to prepare the seller to challenge the standalone cost estimate of £11.5m, with a plan to bring it down. The main risk is the contract consents, so I would escalate those first.',
         },
       ],
     },

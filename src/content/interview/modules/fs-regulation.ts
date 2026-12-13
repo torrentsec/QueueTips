@@ -86,10 +86,10 @@ What changed recently: the FCA has been simplifying rules around the Duty and, i
 
 SM&CR is being reformed. In April 2026 the FCA (PS26/6) and PRA (PS12/26) confirmed Phase 1 changes, most effective from 24 April 2026 with further tranches on 10 July and 1 September 2026. On 22 October 2026 the PRA (CP14/26) and the FCA (CP26/37) both published Phase 2 consultations proposing to remove the Certification Regime entirely, which would depend on primary legislation. Know the direction, a lighter regime and less pre-approval, and do not quote the detail.
 
-Third-party risk has two layers. Firms stay responsible for their outsourcing and third-party arrangements and have to manage them proportionately (in the PRA's case under SS2/21). Then the critical third parties (CTP) regime gives the regulators direct oversight of providers whose failure could threaten UK financial stability. Rules came into force on 1 January 2025, but obligations only apply to a provider once HM Treasury designates it. HM Treasury made the first designations with effect from 13 July 2026: Amazon Web Services EMEA SARL, Google Cloud EMEA Limited, Microsoft Ireland Operations Limited and Oracle Corporation UK Limited. A second batch of five followed in a gov.uk notice dated 17 November 2026: BlackRock Financial Management, Bloomberg L.P., Bottomline Technologies, Broadridge Financial Solutions and Form3 UK. That makes nine designated providers in total. The list is not exhaustive and may grow.
+Third-party risk has two layers. Firms stay responsible for their outsourcing and third-party arrangements and have to manage them proportionately (in the PRA's case under SS2/21). Then the critical third parties (CTP) regime gives the regulators direct oversight of providers whose failure could threaten UK financial stability. Rules came into force on 1 January 2025, but obligations only apply to a provider once HM Treasury designates it. HM Treasury made the first designations with effect from 13 July 2026: Amazon Web Services EMEA SARL, Google Cloud EMEA Limited, Microsoft Ireland Operations Limited and Oracle Corporation UK Limited. A second batch of five was announced on 17 November 2026, effective 23 November 2026 (SI 2026/1203, made 16 November): BlackRock Financial Management, Bloomberg L.P., Bottomline Technologies, Broadridge Financial Solutions and Form3 UK. That makes nine designated providers in total. The list is not exhaustive and may grow.
 
 Designation does not remove a firm's own responsibility. Firms still need exit plans, concentration analysis and resilience testing for the services they buy, and the new incident and third-party reporting rules add a register of material arrangements from March 2027.`,
-      summaryKo: 'SM&CR은 지명된 개인에게 개인적 책임을 지우는 제도로, 모든 규제 프로그램에는 책임 임원이 필요합니다. 영국 핵심 제3자(CTP) 제도는 지정된 제공자(2026년 7월 13일 4곳, 11월 17일 5곳 추가, 총 9곳)를 규제 당국이 직접 감독하게 하지만 회사 자신의 제3자 리스크 책임을 줄여 주지는 않습니다. 2026년 10월 PRA(CP14/26)와 FCA(CP26/37)는 인증 제도의 전면 폐지를 제안했으며 이는 1차 입법이 필요합니다.',
+      summaryKo: 'SM&CR은 지명된 개인에게 개인적 책임을 지우는 제도로, 모든 규제 프로그램에는 책임 임원이 필요합니다. 영국 핵심 제3자(CTP) 제도는 지정된 제공자(2026년 7월 13일 4곳, 11월 17일 발표·11월 23일 발효 5곳 추가, 총 9곳)를 규제 당국이 직접 감독하게 하지만 회사 자신의 제3자 리스크 책임을 줄여 주지는 않습니다. 2026년 10월 PRA(CP14/26)와 FCA(CP26/37)는 인증 제도의 전면 폐지를 제안했으며 이는 1차 입법이 필요합니다.',
     },
     {
       id: 'dora',
@@ -438,7 +438,7 @@ Consultants care because every regulatory programme needs an accountable executi
 
 Also be aware that the regime is being reformed: the FCA and PRA confirmed Phase 1 changes in April 2026, and in October 2026 the PRA (CP14/26) and FCA (CP26/37) both proposed removing the Certification Regime altogether, which would need primary legislation. I would describe the direction as lighter touch and not quote detail I have not checked.`,
       strongIncludes: [`Personal accountability of named individuals`, `Statements of responsibilities and responsibilities map`, `Links to programme ownership`, `Knows reform is under way`],
-      summaryKo: 'SM&CR이 무엇이며 컨설턴트에게 왜 중요한지를 묻는 질문입니다. 지명된 임원에게 개인적 책임을 지우므로 모든 규제 프로그램에 책임 임원이 필요하고, 소유자가 불분명한 것이 흔한 지적 사항입니다. 2026년 10월 PRA와 FCA가 인증 제도 폐지를 제안한 개혁 방향도 알아 두십시오.',
+      summaryKo: 'SM&CR이 무엇이며 컨설턴트에게 왜 중요한지를 묻는 질문입니다. 지명된 임원에게 개인적 책임을 지우므로 모든 규제 프로그램에 책임 임원이 필요하고, 소유자가 불분명한 것이 흔한 지적 사항입니다. 2026년 10월 PRA(CP14/26)와 FCA(CP26/37)가 인증 제도 폐지를 제안한 개혁 방향(1차 입법 필요)도 알아 두십시오.',
     },
     {
       id: 'q09',
@@ -447,11 +447,11 @@ Also be aware that the regime is being reformed: the FCA and PRA confirmed Phase
       level: 'senior-consultant',
       answer: `It gives UK regulators direct oversight of providers whose failure could threaten the stability of, or confidence in, the UK financial system. HM Treasury designates the provider, on regulators' recommendation, and designated providers must meet rules on risk management, incident reporting and testing for the services they supply to the sector.
 
-The rules took effect on 1 January 2025 but bind a provider only once designated. HM Treasury made the first designations with effect from 13 July 2026: Amazon Web Services, Google Cloud, Microsoft and Oracle entities. A second batch of five followed on 17 November 2026 (BlackRock Financial Management, Bloomberg L.P., Bottomline Technologies, Broadridge Financial Solutions and Form3 UK), making nine in total.
+The rules took effect on 1 January 2025 but bind a provider only once designated. HM Treasury made the first designations with effect from 13 July 2026: Amazon Web Services, Google Cloud, Microsoft and Oracle entities. A second batch of five was announced on 17 November 2026, effective 23 November 2026 (BlackRock Financial Management, Bloomberg L.P., Bottomline Technologies, Broadridge Financial Solutions and Form3 UK), making nine in total.
 
 Firms remain responsible for their own third-party risk, including exit plans and concentration. The regime complements their duties and does not replace them.`,
-      strongIncludes: [`Explains who designates and the test`, `Notes obligations bite only on designation`, `Both dates: 13 July and 17 November 2026 (nine in total)`, `Says firms stay responsible`],
-      summaryKo: '영국 핵심 제3자(CTP) 제도의 내용과 지금까지의 진행을 묻는 질문입니다. 시스템 안정성에 중요한 제공자를 HM Treasury가 지정하고 규제 당국이 직접 감독하지만, 회사 자신의 책임은 그대로 남습니다. 2026년 7월 13일 첫 지정(4곳)에 이어 11월 17일 5곳이 추가되어 총 9곳입니다.',
+      strongIncludes: [`Explains who designates and the test`, `Notes obligations bite only on designation`, `Both batches: 13 July, and 17 November (effective 23 November) 2026`, `Says firms stay responsible`],
+      summaryKo: '영국 핵심 제3자(CTP) 제도의 내용과 지금까지의 진행을 묻는 질문입니다. 시스템 안정성에 중요한 제공자를 HM Treasury가 지정하고 규제 당국이 직접 감독하지만, 회사 자신의 책임은 그대로 남습니다. 2026년 7월 13일 첫 지정(4곳)에 이어 11월 17일 5곳이 발표되어 11월 23일 발효, 총 9곳입니다.',
     },
     {
       id: 'q10',
@@ -673,7 +673,7 @@ For a multinational client I would map the regimes to shared capabilities and tr
     { en: `Customers in vulnerable circumstances`, ko: `취약 고객`, definition: { en: `Customers who, because of their personal situation, are especially susceptible to harm, and who the Duty requires firms to treat with particular care.`, ko: '개인 사정 때문에 피해를 입기 쉬워 Consumer Duty에 따라 회사가 특별히 신경 써서 대해야 하는 고객입니다.' } },
     { en: `Senior Managers and Certification Regime (SM&CR)`, ko: `고위 경영진 및 인증 제도(SM&CR)`, definition: { en: `The UK regime that makes named senior individuals personally accountable and requires firms to certify other key staff as fit and proper.`, ko: '지명된 상급 관리자에게 개인적 책임을 지우고, 다른 핵심 인력에 대해 적격성을 인증하도록 요구하는 영국 제도입니다.' } },
     { en: `Statement of responsibilities`, ko: `책임 범위 기술서`, definition: { en: `A document setting out what a senior manager is accountable for, held with the regulator.`, ko: '상급 관리자가 책임지는 범위를 규정한 문서로, 규제 당국에 보관됩니다.' } },
-    { en: `Critical third party (CTP)`, ko: `핵심 제3자 제공업체(CTP)`, definition: { en: `A provider designated by HM Treasury because its failure could threaten UK financial stability, and subject to direct regulatory oversight. Four were designated from 13 July 2026 and five more on 17 November 2026, nine in total.`, ko: '실패하면 영국 금융 안정성을 위협할 수 있어 HM Treasury가 지정한 제공자로, 규제 당국의 직접 감독을 받습니다. 2026년 7월 13일 4곳, 2026년 11월 17일 5곳이 지정되어 총 9곳입니다.' } },
+    { en: `Critical third party (CTP)`, ko: `핵심 제3자 제공업체(CTP)`, definition: { en: `A provider designated by HM Treasury because its failure could threaten UK financial stability, and subject to direct regulatory oversight. Four were designated with effect from 13 July 2026 and five more announced on 17 November 2026, effective 23 November 2026, nine in total.`, ko: '실패하면 영국 금융 안정성을 위협할 수 있어 HM Treasury가 지정한 제공자로, 규제 당국의 직접 감독을 받습니다. 2026년 7월 13일 발효 4곳, 2026년 11월 17일 발표·11월 23일 발효 5곳으로 총 9곳입니다.' } },
     { en: `Outsourcing and third-party risk management`, ko: `아웃소싱 및 제3자 리스크 관리`, definition: { en: `A firm's processes for assessing, contracting, monitoring and exiting arrangements with suppliers, which remain its own responsibility.`, ko: '공급업체와의 계약을 평가, 체결, 모니터링하고 종료하는 회사의 프로세스로, 이에 대한 책임은 회사에 남습니다.' } },
     { en: `Concentration risk`, ko: `집중 리스크`, definition: { en: `The risk that many firms, or many critical services of one firm, depend on the same provider or location.`, ko: '많은 회사 또는 한 회사의 여러 핵심 서비스가 같은 제공자나 같은 지역에 의존하는 리스크입니다.' } },
     { en: `Digital Operational Resilience Act (DORA)`, ko: `디지털 운영 복원력법(DORA)`, definition: { en: `The EU regulation, applying since 17 January 2025, setting digital operational resilience rules for financial entities and their ICT providers.`, ko: '2025년 1월 17일부터 적용되는 EU 규정으로, 금융기관과 그 ICT 제공자에 대한 디지털 운영 복원력 규칙을 정합니다.' } },
@@ -797,7 +797,7 @@ For a multinational client I would map the regimes to shared capabilities and tr
       publisher: `HM Treasury (gov.uk)`,
       url: `https://www.gov.uk/government/news/five-further-critical-third-parties-designated`,
       checked: '2026-12',
-      supports: `Second CTP batch dated 17 November 2026: BlackRock Financial Management, Bloomberg L.P., Bottomline Technologies, Broadridge Financial Solutions, Form3 UK; nine designated in total.`,
+      supports: `Second CTP batch announced 17 November 2026, effective 23 November 2026 (SI 2026/1203, made 16 November): BlackRock Financial Management, Bloomberg L.P., Bottomline Technologies, Broadridge Financial Solutions, Form3 UK; nine designated in total.`,
     },
     {
       title: `CP14/26 Review of the SM&CR: Phase 2`,
