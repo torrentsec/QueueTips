@@ -25,6 +25,8 @@ import { refereePlan } from '../src/core/cvContext';
 import { summariseMatch, type Keyword } from '../src/core/keywords';
 import { countrySources } from '../src/core/sources';
 import { pageChanged, parseHash } from '../src/core/hashRoute';
+import { isPrepPath, modulePath, parsePrepPath, prepPath } from '../src/core/prepRoute';
+import { MODULE_SLUGS } from '../src/content/interview/schema';
 import type { CheckRule, Referee } from '../src/types';
 
 let fail = 0;
@@ -192,6 +194,23 @@ const ok = (cond: boolean, label: string): void => { if (!cond) { fail++; consol
   ok(!pageChanged('', '#'), "'' and # are both no hash");
   ok(!pageChanged('#/examples/a', '#/examples/b'), 'same page with a different argument is not a page change');
   ok(pageChanged('#/builder', '#/check'), 'a different page is a change');
+}
+
+/* ---- interview-prep paths ---- */
+{
+  const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+  ok(same(parsePrepPath('/interview-prep'), { page: 'hub' }) && same(parsePrepPath('/interview-prep/'), { page: 'hub' }), 'the hub, with or without a trailing slash');
+  ok(same(parsePrepPath('/interview-prep/practice'), { page: 'practice' }), 'the practice page');
+  ok(same(parsePrepPath('/interview-prep/case-interviews'), { page: 'module', slug: 'case-interviews' }), 'the fundamentals module');
+  ok(same(parsePrepPath('/interview-prep/specialisms/m-and-a'), { page: 'module', slug: 'm-and-a' }), 'a specialism module');
+  ok(same(parsePrepPath('/interview-prep/specialisms/m-and-a/'), { page: 'module', slug: 'm-and-a' }), 'a specialism with a trailing slash');
+  for (const bad of ['/interview-prep/m-and-a', '/interview-prep/specialisms/nope', '/interview-prep/specialisms/case-interviews', '/interview-prep/specialisms',
+    '/interview-prep/practice/x', '/interview-prep/specialisms/m-and-a/x', '/interview-prep/%E0%A4%A', '/interview-prep/Practice', '/other']) {
+    ok(parsePrepPath(bad).page === 'not-found', `${bad} is not-found`);
+  }
+  ok(isPrepPath('/interview-prep') && isPrepPath('/interview-prep/x') && !isPrepPath('/interview-prepx') && !isPrepPath('/') && !isPrepPath('/index.html'), 'isPrepPath matches the section only');
+  ok(MODULE_SLUGS.every((slug) => { const p = parsePrepPath(modulePath(slug)); return p.page === 'module' && p.slug === slug; }), 'modulePath round-trips for every module');
+  ok(prepPath({ page: 'not-found' }) === '/interview-prep' && prepPath({ page: 'practice' }) === '/interview-prep/practice', 'prepPath builds paths');
 }
 
 if (fail) { console.log(`${fail} core test(s) failed`); process.exit(1); }

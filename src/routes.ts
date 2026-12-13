@@ -8,6 +8,8 @@
  * #/rewrite/0.2. Hash routes need no server configuration, so the site works as plain static files.
  * Reading a hash is in core/hashRoute.ts.
  *
+ * The one exception is the interview-prep section, which uses real paths (/interview-prep/…): see PREP_PAGE below.
+ *
  * Navigation has two levels, so no menu shows more than five items at once:
  *   - four task-based groups (Home, Make, Polish, Prepare): top bar on desktop, tab bar on phones;
  *   - the pages in the current group: a second bar under the header.
@@ -27,6 +29,7 @@ import { renderKeywords } from './pages/keywords';
 import { renderRewrite } from './pages/rewrite';
 import { renderExamples } from './pages/examples';
 import { renderAbout } from './pages/about';
+import { PREP_UI } from './content/interview/ui';
 
 /** A page draws itself into `el`. `arg` is the part of the URL after the page name, if any. */
 export type Page = (el: HTMLElement, arg?: string) => void;
@@ -42,6 +45,13 @@ export const ROUTES: Record<string, Page> = {
   // Prepare
   interview: renderInterview, phone: renderPhone, linkedin: renderLinkedin, guides: renderGuides,
 };
+
+/**
+ * The interview-prep section is not a hash route: it lives at real paths under /interview-prep (see
+ * core/prepRoute.ts and main.ts), so crawlers can index it. It still appears in the Prepare group of
+ * the navigation under this name; main.ts links it to PREP_BASE instead of "#/interview-prep".
+ */
+export const PREP_PAGE = 'interview-prep';
 
 /** Outline icons for the four groups (24×24 SVG paths, drawn with the current text colour). */
 const ICON = {
@@ -59,7 +69,7 @@ export const GROUPS: NavGroup[] = [
   { id: 'home', label: UI.nav.home, items: [['', UI.nav.home], ['about', UI.info.nav]] },
   { id: 'make', label: UI.groups.make, items: [['builder', UI.nav.builder], ['cover', UI.nav2.cover], ['import', UI.nav.import], ['examples', UI.nav2.examples]] },
   { id: 'polish', label: UI.groups.polish, items: [['check', UI.nav.check], ['rewrite', UI.nav2.rewrite], ['keywords', UI.nav2.keywords], ['prompts', UI.nav.prompts], ['phrases', UI.nav2.phrases]] },
-  { id: 'prepare', label: UI.groups.prepare, items: [['interview', UI.nav2.interview], ['phone', UI.nav2.phone], ['linkedin', UI.nav2.linkedin], ['guides', UI.nav.guides]] },
+  { id: 'prepare', label: UI.groups.prepare, items: [['interview', UI.nav2.interview], ['phone', UI.nav2.phone], ['linkedin', UI.nav2.linkedin], ['guides', UI.nav.guides], [PREP_PAGE, PREP_UI.nav]] },
 ];
 
 /** The group a page belongs to. Unknown pages count as Home. */
