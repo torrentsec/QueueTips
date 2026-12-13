@@ -136,4 +136,27 @@ The agent definitions are in `.claude/agents/` (`content-writer.md`, `checker.md
 3. Nav label: "Consulting interviews / 컨설팅 면접" in the Prepare group. OK?
 
 ## 9. Shipped and deferred
-_To be filled at ship time._
+
+### Shipped
+- **Nine modules**, bilingual and all passing `test/interview.test.mjs`: fundamentals plus all 8 specialisms. About 100k words of English, with Korean headings, tips, glossary, question translations and summaries. Each module is its own 87–104 KB chunk, loaded on demand.
+- **Pages:** the hub, the module pages and the practice page at real paths (`/interview-prep/…`), in the Prepare nav group. A link to an existing `#/` page from a prep page lands correctly, and Back works.
+- **Module page features:** an "On this page" list, step-through cases with per-case timers, collapsible questions with "I knew this / review again", glossary tables and dated sources.
+- **Practice page:** a timer, a mental-maths drill (seeded generator with a tolerant answer parser), Leitner flashcards built from every technical question, and "practise a case".
+- **Progress:** saved under `qt:prep`, included in backup and "wipe all", and synced across tabs.
+- **SEO:** every prep page is prerendered at build time. Each has its own title, description, canonical, Open Graph tags, and BreadcrumbList JSON-LD, plus FAQPage JSON-LD on module pages. There are also `sitemap.xml` and `robots.txt`. The pages are readable with JavaScript off.
+- **Bundle:** the prep pages are lazy-loaded; the main bundle is +15 KB against the start.
+- **Ad slots:** wired but disabled (`AD_CONFIG.enabled = false`), so nothing renders.
+- **Agents:** `.claude/agents/` holds `content-writer` (sonnet), `checker` (haiku) and `reviewer` (opus) for future specialisms.
+- **Review:**
+  - an opus review in depth of M&A, carve-outs and operating model, and a regulation-claims review of FS regulation, tech/data/AI, agile and cost;
+  - every MUST-FIX and SHOULD-FIX was applied, and a fresh opus re-check passed all must-fix items;
+  - the checker passes: types, tests, build, links, sources, glossary consistency.
+
+### Deferred
+- **English-language URLs** (`/en/interview-prep/…`) with hreflang. The prerendered pages use the Korean UI, with English model answers.
+- **Choosing an ad network and consent banner.** Ads must stay off the CV builder.
+- **An opus in-depth review of fundamentals, digital transformation, agile, cost and tech/data/AI.** Only their regulation claims were reviewed. Schema, maths stages and sources passed the mechanical checks.
+- **Regulators' websites were blocked from the build environment.** Facts were verified through search results and regulator pages found by search, not by reading the full primary text. Re-check these each quarter, using the `checked` dates in `sources`:
+  - the end date of the Takeover Code transitional regime: sources say 2 or 3 February 2027, and the module says "early February 2027";
+  - the EU AI Act Article 50(2) grace period: 2 December 2026 per most sources.
+- **Further practice content:** a chart-reading drill using exhibits, and a fit-question recorder.
