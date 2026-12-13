@@ -1,6 +1,6 @@
 # Interview prep: plan
 
-Status: **Shipped to a preview (2026-12-13); production waits for approval.** The decisions in section 8 were approved as recommended.
+Status: **Shipped to production (2026-12-13, version 8b844636).** The decisions in section 8 were approved as recommended.
 
 ## 1. What we are building
 A consulting interview section with three parts:
