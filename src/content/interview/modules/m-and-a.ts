@@ -74,7 +74,7 @@ Revenue synergies are less reliable. Typical sources are cross-selling products 
 
 Always net off three things.
 
-- One-off costs to achieve: redundancy, system migration, site closure, rebranding, advisers. A rule of thumb is that costs to achieve run at around one to one and a half times the annual run-rate cost saving, but check with a bottom-up view.
+- One-off costs to achieve: redundancy, system migration, site closure, rebranding, advisers. As an indicative rule of thumb only, costs to achieve are sometimes quoted at around one to one and a half times the annual run-rate cost saving, but they vary widely by deal, so build them bottom-up.
 - Phasing: synergies build over two to three years; they do not appear on day one. A £10m run-rate saving may deliver £3m in year one.
 - Dis-synergies: customers who leave because of the deal, staff who resign, a supplier who reprices, or a competitor who exploits the disruption. These are real and often ignored in seller presentations.
 
@@ -143,10 +143,12 @@ Sequencing trade-offs. Moving fast captures savings and ends uncertainty, but in
 
 Notification in the UK is voluntary, but the CMA can investigate a deal that has not been notified, and can impose an order to hold the businesses separate while it reviews. For that reason, parties to deals with competitive overlaps normally engage with the CMA before or soon after signing. In an interview, say what you would check: overlaps in products and geographies, combined shares, and the closeness of competition. Always confirm current thresholds before relying on them, because they are set by statute and guidance and change.
 
-Listed targets. If the target is a UK company whose shares are admitted to trading on a UK regulated market or a UK multilateral trading facility such as AIM, the Takeover Code, administered by the Takeover Panel, governs the bid. It sets rules for how offers are made and how shareholders are treated. You are unlikely to be tested on detail, but you should know that a public-to-private deal has a more constrained timetable and disclosure regime than a private sale.
+Reform to watch. In January 2026 the Department for Business and Trade (DBT) consulted on changes to merger control, including restricting the factors the CMA may consider under the share of supply test. This is a proposal only, so do not describe it as law.
+
+Listed targets. The Takeover Code, administered by the Takeover Panel, governs bids for certain public companies. Under the Panel's final rules (Instrument 2024/3, in effect from 3 February 2025), the Code applies to a company registered in the UK, the Channel Islands or the Isle of Man whose securities are admitted to trading on a UK regulated market or multilateral trading facility such as AIM, or on a Channel Islands or Isle of Man stock exchange. Some companies caught by the old residency test stay in scope under a transitional regime that runs to early February 2027. The Code sets rules for how offers are made and how shareholders are treated. You are unlikely to be tested on detail, but you should know that a public-to-private deal has a more constrained timetable and disclosure regime than a private sale.
 
 For other markets, see the market notes on this page for the main practical difference you might meet.`,
-      summaryKo: '영국 CMA의 합병 심사는 매출액, 시장 점유율, 복합 기준의 관할 요건을 적용하며 신고는 자율이지만 CMA가 직권으로 조사할 수 있습니다. 상장 대상 회사에는 Takeover Code가 적용됩니다. 수치는 항상 최신 기준을 확인하십시오.',
+      summaryKo: '영국 CMA의 합병 심사는 매출액, 시장 점유율, 복합 기준의 관할 요건을 적용하며 신고는 자율이지만 CMA가 직권으로 조사할 수 있습니다. 상장 대상 회사에는 Takeover Code가 적용되며, 2025년 2월 3일부터 영국, 채널 제도, 맨섬에 등록된 회사로 범위가 정리되었고 2027년 2월 초까지 경과 규정이 있습니다. 2026년 1월 DBT 협의안(점유율 기준 요소 제한)은 아직 제안일 뿐입니다. 수치는 항상 최신 기준을 확인하십시오.',
     },
   ],
   frameworks: [
@@ -258,7 +260,11 @@ For other markets, see the market notes on this page for the main practical diff
             'Maximum price if 50% of synergy is paid away: £150m + 0.5 x £86m = £150m + £43m = £193m',
             'Premium at the asking price of £180m: £180m - £150m = £30m; £30m / £86m = 34.9%, about 35%',
             'Downside: cost 60% x £10m = £6m, revenue nil; £6m x 8 = £48m; less £14m = £34m; £30m / £34m = 88.2%, about 88%',
-            'Simplification: pre-tax, no discounting of the phasing. Rounded at the end.',
+            'Opening bid of £165m: premium £165m - £150m = £15m; £15m / £86m = 17.4%, about 17%',
+            'Break-even run-rate for a £30m premium at 50% pay-away: net synergy value needed = £30m / 0.5 = £60m; £60m + £14m = £74m; £74m / 8 = £9.25m run-rate',
+            'With revenue synergy of £2.5m: cost needed = £9.25m - £2.5m = £6.75m; £6.75m / £10m = 67.5%, about 68%',
+            'With revenue synergy nil: cost needed = £9.25m; £9.25m / £10m = 92.5%, about 93%',
+            'Simplification: pre-tax, no discounting of the phasing, one-off cost held at £14m. Rounded at the end.',
           ],
           notes: 'Strong candidates state the answer, show each line aloud, and say which simplifications they have made. The downside test is what moves the answer from "yes" to "yes, but".',
         },
@@ -273,8 +279,8 @@ For other markets, see the market notes on this page for the main practical diff
           kind: 'synthesis',
           heading: { en: 'Recommendation', ko: '권고안' },
           interviewer: 'The CEO is in the lift with you. What do you tell her?',
-          candidate: 'I recommend that Brindle proceeds to detailed due diligence, but bids no more than about £180m and aims lower. The reason is that Aldwick is worth around £150m standalone and about £86m of net synergy value could be created, so £180m leaves meaningful value for Brindle if cost synergies are delivered. The risk is that the case relies on £10m of cost savings and a business that sells to the same three customers, so I would test the overhead plan bottom-up and check customer reactions before signing. If cost synergies come in below about 60 per cent of plan, I would walk away, because the premium would then consume almost all of the value. Next steps are a competition assessment, customer calls and a bottom-up synergy plan.',
-          notes: 'Answer first, three reasons, one risk, one walk-away condition, next steps. That is the shape a CEO can act on.',
+          candidate: 'I recommend that Brindle proceeds to detailed due diligence, opens at around £165m and treats £193m as its walk-away price. The reason is that Aldwick is worth around £150m standalone and about £86m of net synergy value could be created, so paying away half of it gives a ceiling of £193m, and the £180m ask sits inside that with room to spare. The risk is that the case relies on £10m of cost savings and a business that sells to the same three customers, so I would test the overhead plan bottom-up and check customer reactions before signing. The test is simple. A £30m premium is half of the synergy value only if net synergy value is £60m, which needs £9.25m of run-rate savings. With the revenue synergy haircut to £2.5m, that means delivering about 68 per cent of the £10m cost synergies; with no revenue synergy, about 93 per cent. So if the bottom-up work supports much less than two thirds of the cost savings, even £180m is too much, and I would cut the bid or walk away. Next steps are a competition assessment, customer calls and a bottom-up synergy plan.',
+          notes: 'Answer first, three reasons, one risk, one walk-away condition derived from the working, next steps. That is the shape a CEO can act on.',
         },
       ],
     },
@@ -347,7 +353,7 @@ For other markets, see the market notes on this page for the main practical diff
           working: [
             'Year-one target ARR: 24 x 1.25 = £30.0m',
             'ARR lost to churn: 12% x £24.0m = £2.88m; retained £21.12m',
-            'After 4% price rise: 21.12 x 1.04 = £21.96m (to two decimals, £21.9648m)',
+            'After 4% price rise: 21.12 x 1.04 = £21.9648m, rounded to £21.96m',
             'New-customer ARR needed: 30.0 - 21.96 = £8.04m',
             'Practices needed: £8.04m / £0.02m = about 402',
             'Versus this year: 402 / 255 = 1.58x, so about 58% more than the best year',
@@ -378,7 +384,7 @@ For other markets, see the market notes on this page for the main practical diff
           kind: 'analysis',
           heading: { en: 'What would change the price?', ko: '가격을 바꿀 요인은 무엇인가?' },
           interviewer: 'The fund\'s partner asks how this should affect what they pay. What do you say?',
-          candidate: 'I would separate three things. The first is the base case: with growth of around 14 per cent, any valuation built on 25 per cent growth is too high. The second is the gap between the plan and the base case, which can be handled through structure, for example an earn-out that pays more if year-one and year-two ARR reach agreed levels. The third is risk factors that would move us further down: customer concentration, the price pressure we heard in calls, and whether the new-wins pipeline is real. I would also point out what supports the price: low churn and recurring revenue make the base case more reliable than in most software businesses.',
+          candidate: 'I would separate three things. The first is the base case: with growth of around 14 per cent, any valuation built on 25 per cent growth is too high. The second is the gap between the plan and the base case, which can be handled through structure, for example an earn-out that pays more if year-one and year-two ARR reach agreed levels. The third is risk factors that would move us further down: whether churn really is 12 per cent (each extra point is about £0.24m of ARR), the price pressure we heard in calls, and whether the new-wins pipeline is real. I would also point out what supports the price: recurring revenue, a product most customers like, and 1,200 practices, so no single customer can sink the plan. But 12 per cent churn is not low for software that practices use every day, so I would find out why practices leave before relying on the retention figure.',
           notes: 'The link from evidence to price and structure is the deliverable. Do not stop at "the plan looks aggressive".',
         },
         {
@@ -619,18 +625,18 @@ For other markets, see the market notes on this page for the main practical diff
     },
     {
       id: 'q17',
-      q: 'After an acquisition, accountants allocate the purchase price across assets. Explain the intuition of purchase price allocation and what it does and does not change.',
-      qKo: '인수 후 회계사는 매수가격을 자산별로 배분합니다. PPA의 직관과 그것이 바꾸는 것과 바꾸지 않는 것을 설명해 보십시오.',
+      q: 'Your client closed a £200m acquisition on a growth-and-synergies thesis. The valuers now propose allocating £90m of the price to amortising intangibles, not the £60m the deal team assumed, which leaves less in goodwill. The CFO asks whether this is good or bad news for the board. What do you say?',
+      qKo: '고객사가 성장과 시너지 논리로 2억 파운드 인수를 마쳤습니다. 평가 기관은 딜 팀이 가정한 6,000만 파운드가 아니라 9,000만 파운드를 상각 대상 무형자산에 배분하자고 제안하며, 그만큼 영업권은 줄어듭니다. CFO가 이것이 이사회에 좋은 소식인지 나쁜 소식인지 묻습니다. 어떻게 답하겠습니까?',
       level: 'manager',
-      answer: 'Purchase price allocation (PPA) spreads the price paid across the acquired business\'s identifiable assets and liabilities at fair value, such as brands, customer relationships and technology, with what is left recorded as goodwill. For example, if a buyer pays £200m for equity, the target has book net assets of £80m, identified intangibles are valued at £60m and the related deferred tax liability at 25 per cent is £15m, then goodwill is £200m less (£80m plus £60m less £15m), which is £75m. PPA does not change the cash paid, the cash flows or the real value of the business. It does change reported profits, because identified intangibles are usually amortised, which lowers earnings per share, and goodwill is tested for impairment. For an interview, the key point is that a large goodwill figure signals that the buyer paid for things not on the balance sheet, such as growth and synergies, and a later impairment is a public admission that it overpaid.',
+      answer: 'I would say it is neither: purchase price allocation (PPA) changes how the price is reported, not what was paid or what the business earns, so the cash case is unchanged. What changes is the story. Using the example, with book net assets of £80m and a 25 per cent deferred tax liability, goodwill falls from £75m (£200m less £80m plus £60m less £15m) to £52.5m (£200m less £80m plus £90m less £22.5m). Over an assumed ten-year life, the extra £30m of intangibles adds about £3m a year of amortisation, so reported profit and earnings per share are lower every year from the start. In return, there is less goodwill exposed to a large impairment later. The trade-off is steady, predictable drag versus a lumpy, public write-down if synergies disappoint. My advice has three parts. First, the allocation is a fair value judgement for valuers and auditors, so the board should not pick it to flatter the story, but should challenge the assumptions, such as customer attrition and useful lives, because they should match the deal case. Second, tell investors early about the higher amortisation, and judge the deal on cash returns against the full £200m paid, not reported earnings. Third, whatever the split, goodwill remains the part of the price that depends on growth and synergies, so tie impairment headroom to synergy tracking in the integration plan.',
       strongIncludes: [
-        'Defines allocation to fair value and goodwill residual',
-        'Computes goodwill correctly in an example',
-        'States cash and real value are unchanged',
-        'Notes amortisation and impairment effects',
-        'Links goodwill to overpayment risk',
+        'Says cash paid and real value are unchanged',
+        'Computes goodwill under both allocations correctly',
+        'Frames the trade-off between steady amortisation and impairment risk',
+        'Says the allocation is a fair value judgement, not a presentational choice',
+        'Advises on communication and links goodwill to synergy tracking',
       ],
-      summaryKo: 'PPA는 식별 가능한 자산과 부채를 공정가치로 평가하고 나머지를 영업권으로 처리합니다. 현금과 실제 가치는 바뀌지 않으나 보고 이익과 손상 위험에 영향을 주며, 큰 영업권은 과다 지불의 신호일 수 있습니다.',
+      summaryKo: 'PPA는 가격이 보고되는 방식을 바꿀 뿐 지불한 현금과 사업의 실제 가치는 바꾸지 않습니다. 무형자산 배분이 늘면 영업권은 7,500만에서 5,250만 파운드로 줄고 연간 상각비는 약 300만 파운드 늘어납니다. 꾸준한 이익 부담과 일시적 손상 위험 사이의 절충이며, 배분은 공정가치 판단이므로 이사회는 가정을 점검하고 투자자에게 미리 설명하며 영업권은 시너지 추적과 연결해야 합니다.',
     },
     {
       id: 'q18',
@@ -666,7 +672,7 @@ For other markets, see the market notes on this page for the main practical diff
       q: 'A large UK retailer plans to buy a smaller UK competitor with £120m of UK turnover. What would you check on competition clearance?',
       qKo: '영국의 대형 소매업체가 영국 매출 1.2억 파운드의 소규모 경쟁사를 인수하려 합니다. 경쟁 심사에서 무엇을 확인하겠습니까?',
       level: 'senior-consultant',
-      answer: 'I would check whether the deal falls within the CMA\'s jurisdiction and, if so, whether it raises competition concerns. On jurisdiction, the target\'s UK turnover of £120m exceeds the £100m turnover test that has applied since 1 January 2025, so the deal is within reach. The share of supply test, at 25 per cent or more, could also apply depending on how the market is defined. On substance, I would look at overlaps: which products, in which local areas, how closely the two compete, what the combined share would be, and whether customers or rivals could respond. Notification is voluntary in the UK, but the CMA can call in a deal, so I would plan early engagement and build clearance time into the timetable and the sale agreement, including what remedies the buyer would accept. I would confirm the current thresholds with legal advisers.',
+      answer: 'I would check whether the deal falls within the CMA\'s jurisdiction and, if so, whether it raises competition concerns. On jurisdiction, the target\'s UK turnover of £120m exceeds the £100m turnover test that has applied since 1 January 2025, so the deal is within reach. The share of supply test, at 25 per cent or more, could also apply depending on how the market is defined. On substance, I would look at overlaps: which products, in which local areas, how closely the two compete, what the combined share would be, and whether customers or rivals could respond. Notification is voluntary in the UK, but the CMA can call in a deal, so I would plan early engagement and build clearance time into the timetable and the sale and purchase agreement (SPA), including what remedies the buyer would accept. I would confirm the current thresholds with legal advisers.',
       strongIncludes: [
         'States the turnover test and compares it to £120m',
         'Mentions share of supply test',
@@ -696,7 +702,7 @@ For other markets, see the market notes on this page for the main practical diff
       },
       example: {
         weak: 'First I will look at the market, then the competitors, then the synergies, and after all of this I think the deal might be acceptable.',
-        strong: 'I would proceed to due diligence at up to £180m, because net synergies of about £86m leave room for the premium. Let me show the numbers.',
+        strong: 'I would proceed to due diligence, open at £165m and walk away above £193m, because net synergies of about £86m leave room for the premium. Let me show the numbers.',
       },
     },
     {
@@ -750,7 +756,7 @@ For other markets, see the market notes on this page for the main practical diff
     { en: 'Synergy', ko: '시너지', definition: { en: 'Extra value created by combining two businesses that neither could create alone.', ko: '두 사업을 결합해야 만들 수 있는, 어느 한쪽만으로는 불가능한 추가 가치입니다.' } },
     { en: 'Cost to achieve', ko: '시너지 실현 비용', definition: { en: 'The one-off spending needed to deliver synergies, such as redundancy and system migration.', ko: '시너지를 실현하기 위해 필요한 일회성 지출로, 인력 감축과 시스템 이전 등이 해당됩니다.' } },
     { en: 'Dis-synergy', ko: '역시너지', definition: { en: 'Value lost because of the deal, for example through customer or staff departures.', ko: '딜 때문에 잃게 되는 가치로, 고객이나 직원의 이탈 등이 대표적입니다.' } },
-    { en: 'Share purchase agreement (SPA)', ko: '주식매매계약(SPA)', definition: { en: 'The contract by which a buyer agrees to purchase the shares of a company from the seller.', ko: '매수자가 매도자로부터 회사의 주식을 사기로 합의하는 계약입니다.' } },
+    { en: 'Sale and purchase agreement (SPA)', ko: '매매계약(SPA)', definition: { en: 'The contract by which a buyer agrees to purchase a business, usually its shares, from the seller.', ko: '매수자가 매도자로부터 사업(주로 회사의 주식)을 사기로 합의하는 계약입니다.' } },
     { en: 'Earn-out', ko: '언아웃(조건부 추가 지급)', definition: { en: 'Part of the price paid later and only if the target meets agreed targets after completion.', ko: '가격의 일부를 클로징 이후로 미루어, 합의한 목표를 달성했을 때만 지급하는 방식입니다.' } },
     { en: 'Purchase price allocation (PPA)', ko: '매수가격 배분(PPA)', definition: { en: 'The accounting split of the price paid across acquired assets and liabilities at fair value, with the remainder as goodwill.', ko: '지불한 가격을 인수한 자산과 부채에 공정가치로 배분하는 회계 절차이며, 나머지는 영업권으로 처리됩니다.' } },
     { en: 'Goodwill', ko: '영업권', definition: { en: 'The part of the price that exceeds the fair value of identifiable net assets acquired.', ko: '지불 가격 중 식별 가능한 순자산의 공정가치를 초과하는 부분입니다.' } },
@@ -787,11 +793,18 @@ For other markets, see the market notes on this page for the main practical diff
       supports: 'US HSR size-of-transaction threshold of $133.9m, effective 17 February 2026.',
     },
     {
-      title: 'Panel Consultation Paper PCP 2024/1: companies to which the Takeover Code applies',
+      title: 'Panel Statement 2024/24: Instrument 2024/3, companies to which the Takeover Code applies',
       publisher: 'The Takeover Panel',
-      url: 'https://www.thetakeoverpanel.org.uk/wp-content/uploads/2024/04/PCP_2024_1.pdf',
+      url: 'https://thetakeoverpanel.org.uk/wp-content/uploads/2024/11/Panel-Statement-2024_24.pdf',
       checked: '2026-12',
-      supports: 'Scope of the UK Takeover Code (UK-registered companies with securities traded on a UK regulated market or multilateral trading facility), as narrowed in 2025.',
+      supports: 'Final Code scope rules in effect from 3 February 2025 (UK, Channel Islands and Isle of Man companies; UK, Channel Islands or Isle of Man trading venues) and the two-year transitional regime to early February 2027 (secondary sources differ between 2 and 3 February).',
+    },
+    {
+      title: 'Government proposes amendments to the UK competition regime: what you need to know',
+      publisher: 'Linklaters (law firm commentary on the DBT consultation of 20 January 2026)',
+      url: 'https://www.linklaters.com/insights/blogs/linkingcompetition/2026/january/government-proposes-amends-to-uk-competition-regime-what-you-need-to-know',
+      checked: '2026-12',
+      supports: 'January 2026 DBT consultation proposing to restrict the factors considered under the share of supply test; a proposal only, not law.',
     },
   ],
 };
