@@ -173,21 +173,21 @@ In an interview, link control strength to risk level. Internal summarisation wit
 
 The EU AI Act classifies AI systems by risk:
 
-- Unacceptable risk: banned practices, such as certain manipulative or social scoring uses. The bans and the AI literacy duty have applied since 2 February 2025.
+- Unacceptable risk: banned practices, such as certain manipulative or social scoring uses. The bans and the AI literacy duty (Article 4) have applied since 2 February 2025, although the Digital Omnibus softened that duty from ensuring literacy to taking measures to support it.
 - High risk: systems used in areas such as employment, education, credit scoring and essential services, and AI that is a safety component of regulated products. These face requirements on risk management, data quality, documentation, human oversight, accuracy and security.
-- Limited risk: mainly transparency duties, for example telling people when they are talking to a machine, and labelling some generated content.
+- Limited risk: mainly transparency duties, for example telling people when they are talking to a machine, and labelling some generated content. Article 50 transparency obligations have applied since 2 August 2026. Generative AI systems already on the market before that date had until 2 December 2026 to comply with the Article 50(2) content-marking duty, so that grace period has now ended.
 - Minimal risk: most other uses, with no specific obligations.
 
 General-purpose AI model providers have had their own obligations since 2 August 2025, with Commission enforcement powers from 2 August 2026.
 
-The high-risk dates have moved. Under the original timetable most high-risk obligations would apply from 2 August 2026. The Digital Omnibus amendment, adopted by the Council on 29 June 2026, replaced that with fixed dates: 2 December 2027 for stand-alone high-risk systems of the kind listed in Annex III, and 2 August 2028 for high-risk AI embedded in regulated products. Check the Official Journal text and the Commission page before quoting these to a client, because secondary sources written before adoption still show the older date.
+The high-risk dates have moved. Under the original timetable most high-risk obligations would apply from 2 August 2026. The Digital Omnibus amendment, Regulation (EU) 2026/1744, adopted by the Council on 29 June 2026, published in the Official Journal on 24 July 2026 and in force from 27 July 2026, replaced that with fixed dates: 2 December 2027 for stand-alone high-risk systems of the kind listed in Annex III, and 2 August 2028 for high-risk AI embedded in regulated products. Secondary sources written before adoption still show the older date, so quote the regulation, not older summaries.
 
 Who is caught? The Act has extraterritorial reach. A UK firm can be in scope if it places AI systems on the EU market or if the output of its system is used in the EU. Penalties for the most serious breaches can reach a percentage of worldwide turnover, so a UK bank with EU customers cannot ignore it.
 
-The UK approach is different in kind. The government's 2023 white paper and its 2024 response chose not to pass a single AI law. Instead, existing regulators (the FCA, PRA, Information Commissioner's Office, Ofcom, the CMA and others) apply five cross-sector principles within their own remit: safety, security and robustness; appropriate transparency and explainability; fairness; accountability and governance; and contestability and redress. Existing law still applies, including data protection law and, for financial firms, the FCA's Consumer Duty and senior manager accountability rules. Check gov.uk for any later change, since UK policy has continued to develop.
+The UK approach is different in kind. The government's 2023 white paper and its 2024 response chose not to pass a single AI law. Instead, existing regulators (the FCA, PRA, Information Commissioner's Office, Ofcom, the CMA and others) apply five cross-sector principles within their own remit: safety, security and robustness; appropriate transparency and explainability; fairness; accountability and governance; and contestability and redress. Existing law still applies, including data protection law and, for financial firms, the FCA's Consumer Duty and senior manager accountability rules. There is still no AI-specific statute. The King's Speech of 13 May 2026 announced a Regulating for Growth Bill, which had not been introduced at the time of checking. The Data (Use and Access) Act 2025 also changed the UK rules on automated decision-making. Check gov.uk for any later change.
 
 The practical message for a UK client with EU exposure: build one governance framework that meets the stricter standard, inventory your AI systems, classify them, and let the local rules shape the details.`,
-      summaryKo: 'EU AI법은 AI 시스템을 위험 등급(금지, 고위험, 제한적 위험, 최소 위험)으로 나눕니다. 2026년 Digital Omnibus 개정으로 고위험 의무 적용일이 2027년 12월 2일(단독형)과 2028년 8월 2일(제품 내장형)로 정해졌습니다. 영국은 단일 법 대신 기존 규제기관이 다섯 가지 원칙을 적용하는 방식이며, 영국 기업도 EU 시장과 연결되면 적용을 받을 수 있습니다.',
+      summaryKo: 'EU AI법은 AI 시스템을 위험 등급(금지, 고위험, 제한적 위험, 최소 위험)으로 나눕니다. 2026년 Digital Omnibus 개정(규정 (EU) 2026/1744, 2026년 7월 27일 발효)으로 고위험 의무 적용일이 2027년 12월 2일(단독형)과 2028년 8월 2일(제품 내장형)로 정해졌습니다. 영국은 단일 법 대신 기존 규제기관이 다섯 가지 원칙을 적용하는 방식이며, 영국 기업도 EU 시장과 연결되면 적용을 받을 수 있습니다. 영국에는 아직 AI 전용 법이 없으며, 2026년 5월 13일 국왕 연설에서 Regulating for Growth Bill이 예고되었으나 아직 제출되지 않았습니다. 2025년 데이터(이용 및 접근)법은 자동화된 의사결정 규칙을 바꾸었습니다. 제한적 위험의 투명성 의무(제50조)는 2026년 8월 2일부터 적용됩니다.',
     },
   ],
   frameworks: [
@@ -770,20 +770,20 @@ The aim is to move the demand to a safe route.`,
       q: `Explain the EU AI Act's risk tiers to a UK client, and say what has changed on dates.`,
       qKo: '영국 고객사에 EU AI법의 위험 등급을 설명하고 바뀐 일정을 말씀해 보십시오.',
       level: 'senior-consultant',
-      answer: `The Act sorts AI systems into four tiers. Unacceptable risk uses are banned, and those bans and the AI literacy duty have applied since 2 February 2025. High-risk systems, such as those used in employment, credit scoring, education and essential services, face requirements on risk management, data quality, documentation, human oversight and security. Limited-risk systems mainly carry transparency duties, such as telling people they are dealing with a machine. Minimal-risk uses have no specific duties.
+      answer: `The Act sorts AI systems into four tiers. Unacceptable risk uses are banned, and those bans and the AI literacy duty have applied since 2 February 2025 (the Omnibus later softened that duty to taking measures to support literacy). High-risk systems, such as those used in employment, credit scoring, education and essential services, face requirements on risk management, data quality, documentation, human oversight and security. Limited-risk systems mainly carry transparency duties, such as telling people they are dealing with a machine, which have applied since 2 August 2026. Minimal-risk uses have no specific duties.
 
 Providers of general-purpose AI models have had obligations since 2 August 2025.
 
-On dates, the Digital Omnibus amendment, finally adopted by the Council on 29 June 2026, moved the high-risk obligations to fixed dates: 2 December 2027 for stand-alone high-risk systems and 2 August 2028 for those embedded in regulated products. Earlier material that cites 2 August 2026 is out of date for those obligations.
+On dates, the Digital Omnibus, Regulation (EU) 2026/1744, in force since 27 July 2026, moved the high-risk obligations to fixed dates: 2 December 2027 for stand-alone high-risk systems and 2 August 2028 for those embedded in regulated products. Earlier material that cites 2 August 2026 is out of date for those obligations.
 
-For a UK client, the Act can apply if they place AI on the EU market or their system's output is used in the EU. I'd start with an inventory and classification of their systems, and I'd confirm the current dates against the Commission and Official Journal before advising.`,
+For a UK client, the Act can apply if they place AI on the EU market or their system's output is used in the EU. I'd start with an inventory and classification of their systems, and I'd re-check dates against the Official Journal before advising.`,
       strongIncludes: [
         `Names all four tiers with examples`,
-        `States the 2027 and 2028 dates correctly`,
+        `States the 2027 and 2028 dates correctly (Regulation 2026/1744)`,
         `Explains why a UK firm may be in scope`,
         `Recommends inventory and classification first`,
       ],
-      summaryKo: '금지, 고위험, 제한적 위험, 최소 위험의 네 등급입니다. 금지와 AI 리터러시 의무는 2025년 2월 2일부터, 범용 AI 모델은 2025년 8월 2일부터 적용되며, Digital Omnibus로 고위험 의무는 2027년 12월 2일과 2028년 8월 2일로 조정되었습니다. 시스템 목록화와 분류를 먼저 권합니다.',
+      summaryKo: '금지, 고위험, 제한적 위험, 최소 위험의 네 등급입니다. 금지와 AI 리터러시 의무는 2025년 2월 2일부터, 범용 AI 모델은 2025년 8월 2일부터 적용되며, Digital Omnibus(규정 (EU) 2026/1744, 2026년 7월 27일 발효)로 고위험 의무는 2027년 12월 2일과 2028년 8월 2일로 조정되었습니다. AI 리터러시 의무는 2025년 2월 2일부터 적용되었으나 Omnibus로 완화되었고, 제한적 위험의 투명성 의무(제50조)는 2026년 8월 2일부터 적용됩니다. 시스템 목록화와 분류를 먼저 권합니다.',
     },
     {
       id: 'q17',
@@ -976,14 +976,21 @@ High-tier uses should keep human decision-making.`,
       publisher: `Council of the European Union`,
       url: `https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/`,
       checked: '2026-12',
-      supports: `Digital Omnibus adopted by the Council on 29 June 2026; high-risk dates of 2 December 2027 (stand-alone) and 2 August 2028 (embedded in products).`,
+      supports: `Digital Omnibus adopted by the Council on 29 June 2026 (Regulation (EU) 2026/1744, published in the OJ on 24 July 2026, in force 27 July 2026); high-risk dates of 2 December 2027 (stand-alone) and 2 August 2028 (embedded in products).`,
     },
     {
       title: `AI Act (regulatory framework for AI)`,
       publisher: `European Commission, Digital Strategy`,
       url: `https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai`,
       checked: '2026-12',
-      supports: `Risk tiers; prohibitions and AI literacy from 2 February 2025; general-purpose AI obligations from 2 August 2025 and Commission enforcement powers from 2 August 2026. Some Commission pages still show older high-risk dates, so confirm against the Official Journal text.`,
+      supports: `Risk tiers; prohibitions and AI literacy from 2 February 2025; general-purpose AI obligations from 2 August 2025 and Commission enforcement powers from 2 August 2026. Some Commission pages still show older high-risk dates.`,
+    },
+    {
+      title: `EU AI Omnibus enters into force, amending the AI Act`,
+      publisher: `White & Case`,
+      url: `https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act`,
+      checked: '2026-12',
+      supports: `Regulation (EU) 2026/1744: Official Journal 24 July 2026, in force 27 July 2026. Secondary source; Article 50(2) grace period to 2 December 2026 for legacy generative systems reported by several law-firm notes.`,
     },
     {
       title: `Timeline: Artificial intelligence`,

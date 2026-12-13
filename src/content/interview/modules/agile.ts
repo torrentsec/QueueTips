@@ -139,12 +139,12 @@ Change management is the usual battleground. In many banks, the IT Infrastructur
 
 Segregation of duties requires that the person who writes a change is not the only person who approves it into production. In a pipeline this can be met by mandatory peer review, automated checks that cannot be bypassed and an approver who is not the author. The pipeline records who did what. Those records can serve as the audit trail, which is often better than manual forms.
 
-Model risk is different. In the UK, the PRA's supervisory statement SS1/23 sets principles for model risk management for banks, and it took effect on 17 May 2024. Models, including machine learning models, need identification, risk tiering, governance, independent validation and monitoring. Iterating on a model weekly is allowed only if the validation and approval process can keep pace, so teams usually agree a tiered approach with the model risk function.
+Model risk is different. In the UK, the PRA's supervisory statement SS1/23 sets principles for model risk management for banks and building societies with internal-model approval for regulatory capital (other firms are encouraged to consider it), and it took effect on 17 May 2024. Models, including machine learning models, need identification, risk tiering, governance, independent validation and monitoring. Iterating on a model weekly is allowed only if the validation and approval process can keep pace, so teams usually agree a tiered approach with the model risk function.
 
 Operational resilience matters too. The FCA and PRA rules required firms to be able to remain within their impact tolerances for important business services by 31 March 2025. Frequent small changes can reduce risk, but only if release processes are themselves resilient and tested.
 
 The consulting approach is to bring risk, compliance and audit into the design early, to describe the controls as an automated, evidenced pipeline, and to pilot with a lower-risk journey before touching payments or credit decisions. Do not promise that regulators will approve a given process. Say you would agree it with the firm's own second and third lines.`,
-      summaryKo: `규제 당국은 폐쇄형 워터폴이 아니라 통제, 직무 분리, 증적, 리스크 이해라는 결과를 요구합니다. 표준 변경 확대, 파이프라인 기반 직무 분리, PRA SS1/23에 따른 모델 리스크, 운영 복원력을 이해하고, 리스크·컴플라이언스·감사를 초기부터 참여시켜야 합니다. 규제 당국의 승인을 약속해서는 안 됩니다.`,
+      summaryKo: `규제 당국은 폐쇄형 워터폴이 아니라 통제, 직무 분리, 증적, 리스크 이해라는 결과를 요구합니다. 표준 변경 확대, 파이프라인 기반 직무 분리, PRA SS1/23에 따른 모델 리스크(규제 자본용 내부 모델 승인을 받은 은행·주택금융조합이 대상이며 다른 회사는 참고하도록 권고됨), 운영 복원력을 이해하고, 리스크·컴플라이언스·감사를 초기부터 참여시켜야 합니다. 규제 당국의 승인을 약속해서는 안 됩니다.`,
     },
     {
       id: 'anti-patterns',
@@ -825,7 +825,7 @@ Saying this to a sponsor is uncomfortable, so I would present data, offer a smal
     { en: `Standard change`, ko: `표준 변경`, definition: { en: `A low-risk, repeatable change that is pre-approved against agreed criteria, so it needs no individual approval.`, ko: `합의된 기준에 따라 사전 승인된 저위험 반복 변경으로, 건별 승인이 필요하지 않습니다.` } },
     { en: `Segregation of duties`, ko: `직무 분리`, definition: { en: `A control principle that no single person should be able to both create and approve a sensitive change.`, ko: `한 사람이 민감한 변경을 만들고 승인까지 모두 할 수 없어야 한다는 통제 원칙입니다.` } },
     { en: `DORA metrics`, ko: `DORA 지표`, definition: { en: `Four delivery measures (deployment frequency, lead time for changes, change failure rate, time to restore) from the DevOps Research and Assessment programme.`, ko: `DevOps Research and Assessment 프로그램에서 나온 네 가지 delivery 지표(배포 빈도, 변경 리드타임, 변경 실패율, 복구 시간)입니다.` } },
-    { en: `Model risk management`, ko: `모델 리스크 관리`, definition: { en: `The governance, validation and monitoring of models used for decisions, set out for UK banks in PRA SS1/23.`, ko: `의사결정에 쓰이는 모델의 거버넌스, 검증, 모니터링으로, 영국 은행에는 PRA SS1/23에 규정되어 있습니다.` } },
+    { en: `Model risk management`, ko: `모델 리스크 관리`, definition: { en: `The governance, validation and monitoring of models used for decisions, set out in PRA SS1/23 for UK banks and building societies with internal-model approval.`, ko: `의사결정에 쓰이는 모델의 거버넌스, 검증, 모니터링으로, 내부 모델 승인을 받은 영국 은행·주택금융조합에는 PRA SS1/23에 규정되어 있습니다.` } },
     { en: `Agile in name only`, ko: `무늬만 애자일`, definition: { en: `An organisation that adopts agile titles and ceremonies without changing decision rights, funding or delivery outcomes.`, ko: `의사결정권, 펀딩, delivery 성과는 바꾸지 않고 애자일 직함과 의식만 도입한 조직입니다.` } },
   ],
   marketNotes: [],

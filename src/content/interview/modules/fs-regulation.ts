@@ -48,7 +48,7 @@ Stay at this altitude. You do not need rulebook references. You need to show tha
     {
       id: 'operational-resilience',
       heading: { en: `UK operational resilience`, ko: '영국 운영 복원력' },
-      body: `UK operational resilience rules ask a simple question: if something severe but plausible goes wrong, can your most important services keep running within a level of disruption customers and markets can tolerate? The FCA and PRA published final rules in March 2021 (FCA PS21/3, with a matching PRA statement). They apply to banks, building societies, PRA-designated investment firms, insurers, and a range of FCA-regulated firms such as enhanced scope SM&CR firms, payment and e-money institutions, and trading venues.
+      body: `UK operational resilience rules ask a simple question: if something severe but plausible goes wrong, can your most important services keep running within a level of disruption customers and markets can tolerate? The FCA and PRA published final rules in March 2021 (FCA PS21/3, with a matching PRA statement). They apply to banks, building societies, PRA-designated investment firms, insurers, and a range of FCA-regulated firms such as enhanced scope SM&CR firms, payment and e-money institutions, and recognised investment exchanges (RIEs).
 
 The building blocks are:
 - Important business services (IBS): the services a firm provides to external customers or the market, where a failure would cause intolerable harm or threaten market integrity. They are services, not systems or departments.
@@ -84,12 +84,12 @@ What changed recently: the FCA has been simplifying rules around the Duty and, i
       heading: { en: `SM&CR and third-party risk`, ko: 'SM&CR과 제3자 리스크' },
       body: `The Senior Managers and Certification Regime (SM&CR) makes named individuals personally accountable. Each senior manager has a statement of responsibilities that says what they own, and the firm keeps a map of responsibilities showing there are no gaps. This matters in consulting because regulatory programmes need an accountable executive. A good programme plan names who owns each outcome. In operational resilience, for example, a firm must allocate responsibility to a senior manager.
 
-SM&CR is being reformed. In April 2026 the FCA (PS26/6) and PRA (PS12/26) confirmed Phase 1 changes, most effective from 24 April 2026 with further tranches on 10 July and 1 September 2026. Government has said it will remove the Certification Regime from legislation, and in October 2026 the PRA published a Phase 2 consultation. Know the direction, a lighter regime and less pre-approval, and do not quote the detail.
+SM&CR is being reformed. In April 2026 the FCA (PS26/6) and PRA (PS12/26) confirmed Phase 1 changes, most effective from 24 April 2026 with further tranches on 10 July and 1 September 2026. On 22 October 2026 the PRA (CP14/26) and the FCA (CP26/37) both published Phase 2 consultations proposing to remove the Certification Regime entirely, which would depend on primary legislation. Know the direction, a lighter regime and less pre-approval, and do not quote the detail.
 
-Third-party risk has two layers. Firms stay responsible for their outsourcing and third-party arrangements and have to manage them proportionately (in the PRA's case under SS2/21). Then the critical third parties (CTP) regime gives the regulators direct oversight of providers whose failure could threaten UK financial stability. Rules came into force on 1 January 2025, but obligations only apply to a provider once HM Treasury designates it. HM Treasury made the first designations with effect from 13 July 2026: Amazon Web Services EMEA SARL, Google Cloud EMEA Limited, Microsoft Ireland Operations Limited and Oracle Corporation UK Limited. Secondary sources also report a second batch of designations, which you should confirm on gov.uk before citing. The list is not exhaustive and may grow.
+Third-party risk has two layers. Firms stay responsible for their outsourcing and third-party arrangements and have to manage them proportionately (in the PRA's case under SS2/21). Then the critical third parties (CTP) regime gives the regulators direct oversight of providers whose failure could threaten UK financial stability. Rules came into force on 1 January 2025, but obligations only apply to a provider once HM Treasury designates it. HM Treasury made the first designations with effect from 13 July 2026: Amazon Web Services EMEA SARL, Google Cloud EMEA Limited, Microsoft Ireland Operations Limited and Oracle Corporation UK Limited. A second batch of five followed in a gov.uk notice dated 17 November 2026: BlackRock Financial Management, Bloomberg L.P., Bottomline Technologies, Broadridge Financial Solutions and Form3 UK. That makes nine designated providers in total. The list is not exhaustive and may grow.
 
 Designation does not remove a firm's own responsibility. Firms still need exit plans, concentration analysis and resilience testing for the services they buy, and the new incident and third-party reporting rules add a register of material arrangements from March 2027.`,
-      summaryKo: 'SM&CR은 지명된 개인에게 개인적 책임을 지우는 제도로, 모든 규제 프로그램에는 책임 임원이 필요합니다. 영국 핵심 제3자(CTP) 제도는 지정된 제공자를 규제 당국이 직접 감독하게 하지만 회사 자신의 제3자 리스크 책임을 줄여 주지는 않습니다.',
+      summaryKo: 'SM&CR은 지명된 개인에게 개인적 책임을 지우는 제도로, 모든 규제 프로그램에는 책임 임원이 필요합니다. 영국 핵심 제3자(CTP) 제도는 지정된 제공자(2026년 7월 13일 4곳, 11월 17일 5곳 추가, 총 9곳)를 규제 당국이 직접 감독하게 하지만 회사 자신의 제3자 리스크 책임을 줄여 주지는 않습니다. 2026년 10월 PRA(CP14/26)와 FCA(CP26/37)는 인증 제도의 전면 폐지를 제안했으며 이는 1차 입법이 필요합니다.',
     },
     {
       id: 'dora',
@@ -222,7 +222,7 @@ Typical first 30 days of a programme: agree scope and the accountable executive,
             `Effort: 19.6 x 600 = 11,760 person-days`,
             `Person-years: 11,760 / 220 = 53.45`,
             `Average team over 18 months (1.5 years): 53.45 / 1.5 = 35.6, about 36 people`,
-            `Range: plus or minus about 20% on the 35% assumption gives roughly £22m to £32m (rounded at the end)`,
+            `Range: plus or minus 20% of the 35% assumption gives 28% to 42% of dependencies, so 15.68 to 23.52 dependencies. Cost: 15.68 x £1.2m x 1.15 = £21.64m and 23.52 x £1.2m x 1.15 = £32.46m, so £21.6m to £32.5m, roughly £22m to £32m`,
           ],
           notes: `Interviewers check that you carry the unrounded 19.6 through the maths, state the total before the working, and give a range. Dividing by 18 instead of 1.5 is the usual slip.`,
         },
@@ -293,7 +293,7 @@ Typical first 30 days of a programme: agree scope and the accountable executive,
           kind: 'maths',
           heading: { en: `Sizing the remediation`, ko: '개선 작업 규모 산정' },
           interviewer: `Assume the incomplete records need an average of 8 hours each to fix. How many records, how many hours, and how long with a team of eight analysts?`,
-          candidate: `About 1,260 hours, or four to five weeks. Let me show the working. Irish incomplete records: 45% of 252 ICT contracts, which is 113.4. Dutch: 35% of 126, which is 44.1. Together about 157.5 records, at 8 hours that is 1,260 hours. With eight analysts at 7.5 hours a day, that is about 21 working days, so roughly four to five weeks including review.`,
+          candidate: `About 1,260 hours, or four to five weeks. Let me show the working. Irish incomplete records: 55% of 252 ICT contracts, which is 138.6. Sorry, 55% is the complete share. Incomplete is 45%, so 45% of 252 is 113.4. Dutch: 35% of 126, which is 44.1. Together about 157.5 records, at 8 hours that is 1,260 hours. With eight analysts at 7.5 hours a day, that is about 21 working days, so roughly four to five weeks including review.`,
           working: [
             `Irish ICT contracts: 360 x 70% = 252`,
             `Irish incomplete: 252 x (1 - 55%) = 252 x 0.45 = 113.4`,
@@ -310,7 +310,7 @@ Typical first 30 days of a programme: agree scope and the accountable executive,
           kind: 'analysis',
           heading: { en: `Concentration and critical providers`, ko: '집중도와 핵심 제공자' },
           interviewer: `Two cloud providers support 60% of the critical functions in both EU entities. Both are on the ESAs' critical provider list. Does that reduce the group's responsibility?`,
-          candidate: `No. Designation gives regulators direct oversight of the provider, but the entity stays responsible for its own risk. The group still needs due diligence, contract terms, exit plans and testing for those services, and its own concentration analysis. If 60% of critical functions sit with two providers, I would test a realistic exit or failover scenario and report the concentration to the board. UK rules point the same way: the UK has now designated four providers under its own regime, and the same pair may be on both lists, so one evidence pack should serve both.`,
+          candidate: `No. Designation gives regulators direct oversight of the provider, but the entity stays responsible for its own risk. The group still needs due diligence, contract terms, exit plans and testing for those services, and its own concentration analysis. If 60% of critical functions sit with two providers, I would test a realistic exit or failover scenario and report the concentration to the board. UK rules point the same way: the UK has now designated nine providers under its own regime in two batches (13 July and 17 November 2026), and the same pair may be on both lists, so one evidence pack should serve both.`,
           notes: `A common error is to treat designation as a safety net. The lists differ between the UK and the EU, so check each one.`,
         },
         {
@@ -436,9 +436,9 @@ So the advice is: do not stop work. Keep the outcomes monitoring and fair value 
 
 Consultants care because every regulatory programme needs an accountable executive, and weak ownership is a common finding. A good programme names the owner for each outcome, such as operational resilience, and gives them the information to discharge the role.
 
-Also be aware that the regime is being reformed: the FCA and PRA confirmed Phase 1 changes in April 2026, and Phase 2 is out for consultation. I would describe the direction as lighter touch and not quote detail I have not checked.`,
+Also be aware that the regime is being reformed: the FCA and PRA confirmed Phase 1 changes in April 2026, and in October 2026 the PRA (CP14/26) and FCA (CP26/37) both proposed removing the Certification Regime altogether, which would need primary legislation. I would describe the direction as lighter touch and not quote detail I have not checked.`,
       strongIncludes: [`Personal accountability of named individuals`, `Statements of responsibilities and responsibilities map`, `Links to programme ownership`, `Knows reform is under way`],
-      summaryKo: 'SM&CR이 무엇이며 컨설턴트에게 왜 중요한지를 묻는 질문입니다. 지명된 임원에게 개인적 책임을 지우므로 모든 규제 프로그램에 책임 임원이 필요하고, 소유자가 불분명한 것이 흔한 지적 사항입니다.',
+      summaryKo: 'SM&CR이 무엇이며 컨설턴트에게 왜 중요한지를 묻는 질문입니다. 지명된 임원에게 개인적 책임을 지우므로 모든 규제 프로그램에 책임 임원이 필요하고, 소유자가 불분명한 것이 흔한 지적 사항입니다. 2026년 10월 PRA와 FCA가 인증 제도 폐지를 제안한 개혁 방향도 알아 두십시오.',
     },
     {
       id: 'q09',
@@ -447,11 +447,11 @@ Also be aware that the regime is being reformed: the FCA and PRA confirmed Phase
       level: 'senior-consultant',
       answer: `It gives UK regulators direct oversight of providers whose failure could threaten the stability of, or confidence in, the UK financial system. HM Treasury designates the provider, on regulators' recommendation, and designated providers must meet rules on risk management, incident reporting and testing for the services they supply to the sector.
 
-The rules took effect on 1 January 2025 but bind a provider only once designated. HM Treasury made the first designations with effect from 13 July 2026: Amazon Web Services, Google Cloud, Microsoft and Oracle entities. Further designations have been reported.
+The rules took effect on 1 January 2025 but bind a provider only once designated. HM Treasury made the first designations with effect from 13 July 2026: Amazon Web Services, Google Cloud, Microsoft and Oracle entities. A second batch of five followed on 17 November 2026 (BlackRock Financial Management, Bloomberg L.P., Bottomline Technologies, Broadridge Financial Solutions and Form3 UK), making nine in total.
 
 Firms remain responsible for their own third-party risk, including exit plans and concentration. The regime complements their duties and does not replace them.`,
-      strongIncludes: [`Explains who designates and the test`, `Notes obligations bite only on designation`, `13 July 2026 first designations`, `Says firms stay responsible`],
-      summaryKo: '영국 핵심 제3자(CTP) 제도의 내용과 지금까지의 진행을 묻는 질문입니다. 시스템 안정성에 중요한 제공자를 HM Treasury가 지정하고 규제 당국이 직접 감독하지만, 회사 자신의 책임은 그대로 남습니다.',
+      strongIncludes: [`Explains who designates and the test`, `Notes obligations bite only on designation`, `Both dates: 13 July and 17 November 2026 (nine in total)`, `Says firms stay responsible`],
+      summaryKo: '영국 핵심 제3자(CTP) 제도의 내용과 지금까지의 진행을 묻는 질문입니다. 시스템 안정성에 중요한 제공자를 HM Treasury가 지정하고 규제 당국이 직접 감독하지만, 회사 자신의 책임은 그대로 남습니다. 2026년 7월 13일 첫 지정(4곳)에 이어 11월 17일 5곳이 추가되어 총 9곳입니다.',
     },
     {
       id: 'q10',
@@ -592,11 +592,11 @@ If dependencies are not yet mapped, I would price a discovery phase and commit t
       level: 'manager',
       answer: `They share the same logic: identify critical operations, set tolerances for disruption, map dependencies, and test. The differences are in structure and dates.
 
-In Canada, OSFI Guideline E-21 was published on 22 August 2024 with phased adherence. OSFI expects full adherence to the whole guideline by 1 September 2026, with scenario testing of critical operations completed by 1 September 2027. In Australia, APRA CPS 230 commenced on 1 July 2025 and covers operational risk, business continuity and service providers in one standard. APRA has since amended it, with the changes commencing on 1 July 2026.
+In Canada, OSFI Guideline E-21 was published on 22 August 2024 with phased adherence. Full adherence to the whole guideline was expected by 1 September 2026, a date that has now passed, with scenario testing of critical operations completed by 1 September 2027. In Australia, APRA CPS 230 commenced on 1 July 2025 and covers operational risk, business continuity and service providers in one standard. APRA has since amended it, with the changes commencing on 1 July 2026, also now in force.
 
 For a multinational client I would map the regimes to shared capabilities and track local dates. I would also flag that I would check each regulator's current page before advising.`,
       strongIncludes: [`Common logic across regimes`, `OSFI E-21 dates`, `APRA CPS 230 start date and later amendment`, `Shared capability approach for multinationals`],
-      summaryKo: '캐나다와 호주의 운영 복원력 제도를 영국과 비교하는 질문입니다. 논리는 같지만 구조와 날짜가 다르며, 캐나다는 OSFI E-21, 호주는 APRA CPS 230이 해당합니다.',
+      summaryKo: '캐나다와 호주의 운영 복원력 제도를 영국과 비교하는 질문입니다. 논리는 같지만 구조와 날짜가 다르며, 캐나다는 OSFI E-21(2026년 9월 1일 전면 이행 기한은 이미 지남), 호주는 APRA CPS 230(2026년 7월 1일 개정 시행)이 해당합니다.',
     },
   ],
   mistakes: [
@@ -673,7 +673,7 @@ For a multinational client I would map the regimes to shared capabilities and tr
     { en: `Customers in vulnerable circumstances`, ko: `취약 고객`, definition: { en: `Customers who, because of their personal situation, are especially susceptible to harm, and who the Duty requires firms to treat with particular care.`, ko: '개인 사정 때문에 피해를 입기 쉬워 Consumer Duty에 따라 회사가 특별히 신경 써서 대해야 하는 고객입니다.' } },
     { en: `Senior Managers and Certification Regime (SM&CR)`, ko: `고위 경영진 및 인증 제도(SM&CR)`, definition: { en: `The UK regime that makes named senior individuals personally accountable and requires firms to certify other key staff as fit and proper.`, ko: '지명된 상급 관리자에게 개인적 책임을 지우고, 다른 핵심 인력에 대해 적격성을 인증하도록 요구하는 영국 제도입니다.' } },
     { en: `Statement of responsibilities`, ko: `책임 범위 기술서`, definition: { en: `A document setting out what a senior manager is accountable for, held with the regulator.`, ko: '상급 관리자가 책임지는 범위를 규정한 문서로, 규제 당국에 보관됩니다.' } },
-    { en: `Critical third party (CTP)`, ko: `핵심 제3자 제공업체(CTP)`, definition: { en: `A provider designated by HM Treasury because its failure could threaten UK financial stability, and subject to direct regulatory oversight.`, ko: '실패하면 영국 금융 안정성을 위협할 수 있어 HM Treasury가 지정한 제공자로, 규제 당국의 직접 감독을 받습니다.' } },
+    { en: `Critical third party (CTP)`, ko: `핵심 제3자 제공업체(CTP)`, definition: { en: `A provider designated by HM Treasury because its failure could threaten UK financial stability, and subject to direct regulatory oversight. Four were designated from 13 July 2026 and five more on 17 November 2026, nine in total.`, ko: '실패하면 영국 금융 안정성을 위협할 수 있어 HM Treasury가 지정한 제공자로, 규제 당국의 직접 감독을 받습니다. 2026년 7월 13일 4곳, 2026년 11월 17일 5곳이 지정되어 총 9곳입니다.' } },
     { en: `Outsourcing and third-party risk management`, ko: `아웃소싱 및 제3자 리스크 관리`, definition: { en: `A firm's processes for assessing, contracting, monitoring and exiting arrangements with suppliers, which remain its own responsibility.`, ko: '공급업체와의 계약을 평가, 체결, 모니터링하고 종료하는 회사의 프로세스로, 이에 대한 책임은 회사에 남습니다.' } },
     { en: `Concentration risk`, ko: `집중 리스크`, definition: { en: `The risk that many firms, or many critical services of one firm, depend on the same provider or location.`, ko: '많은 회사 또는 한 회사의 여러 핵심 서비스가 같은 제공자나 같은 지역에 의존하는 리스크입니다.' } },
     { en: `Digital Operational Resilience Act (DORA)`, ko: `디지털 운영 복원력법(DORA)`, definition: { en: `The EU regulation, applying since 17 January 2025, setting digital operational resilience rules for financial entities and their ICT providers.`, ko: '2025년 1월 17일부터 적용되는 EU 규정으로, 금융기관과 그 ICT 제공자에 대한 디지털 운영 복원력 규칙을 정합니다.' } },
@@ -688,15 +688,15 @@ For a multinational client I would map the regimes to shared capabilities and tr
     {
       market: 'ca',
       note: {
-        en: `Canada: OSFI Guideline E-21 on operational risk management and resilience was published on 22 August 2024 and applies to federally regulated financial institutions. Adherence is phased: full adherence to the guideline is expected by 1 September 2026, and OSFI expects scenario testing of critical operations to be completed by 1 September 2027. OSFI has said some mid-sized institutions were behind in defining critical operations. Check the guideline for the exact milestones.`,
-        ko: '캐나다: 운영 리스크 관리와 복원력에 관한 OSFI Guideline E-21이 2024년 8월 22일에 발표되었으며 연방 규제 대상 금융기관에 적용됩니다. 이행은 단계적이어서, 가이드라인 전체의 완전한 이행은 2026년 9월 1일까지, 핵심 업무의 시나리오 테스트 완료는 2027년 9월 1일까지 기대됩니다. OSFI는 일부 중간 규모 기관이 핵심 업무 정의에서 뒤처져 있다고 밝혔습니다. 정확한 이정표는 가이드라인에서 확인하십시오.',
+        en: `Canada: OSFI Guideline E-21 on operational risk management and resilience was published on 22 August 2024 and applies to federally regulated financial institutions. Adherence is phased: full adherence to the guideline was expected by 1 September 2026, a date that has passed, and OSFI expects scenario testing of critical operations to be completed by 1 September 2027. OSFI has said some mid-sized institutions were behind in defining critical operations. Check the guideline for the exact milestones.`,
+        ko: '캐나다: 운영 리스크 관리와 복원력에 관한 OSFI Guideline E-21이 2024년 8월 22일에 발표되었으며 연방 규제 대상 금융기관에 적용됩니다. 이행은 단계적이어서, 가이드라인 전체의 완전한 이행은 2026년 9월 1일까지(이미 지난 날짜) 기대되었고, 핵심 업무의 시나리오 테스트 완료는 2027년 9월 1일까지 기대됩니다. OSFI는 일부 중간 규모 기관이 핵심 업무 정의에서 뒤처져 있다고 밝혔습니다. 정확한 이정표는 가이드라인에서 확인하십시오.',
       },
     },
     {
       market: 'au',
       note: {
-        en: `Australia: APRA Prudential Standard CPS 230 Operational Risk Management commenced on 1 July 2025, covering operational risk, business continuity and material service providers in one standard. Existing contracts were to be brought into line by the earlier of the next renewal or 1 July 2026. APRA has since amended the standard, with updated CPS 230 and CPG 230 commencing on 1 July 2026, including limited contract exemptions for some provider categories. Confirm the current text on APRA's site.`,
-        ko: '호주: APRA Prudential Standard CPS 230(운영 리스크 관리)이 2025년 7월 1일에 시행되었으며, 운영 리스크, 업무 연속성, 중요 서비스 제공자를 하나의 기준으로 다룹니다. 기존 계약은 다음 갱신일과 2026년 7월 1일 중 빠른 날까지 맞추도록 되어 있었습니다. 이후 APRA가 기준을 개정하여 개정 CPS 230과 CPG 230이 2026년 7월 1일부터 시행되며, 일부 제공자 범주에 대한 제한적 계약 예외가 포함됩니다. 현재 조문은 APRA 사이트에서 확인하십시오.',
+        en: `Australia: APRA Prudential Standard CPS 230 Operational Risk Management commenced on 1 July 2025, covering operational risk, business continuity and material service providers in one standard. Existing contracts were to be brought into line by the earlier of the next renewal or 1 July 2026, which has now passed. APRA has since amended the standard, with updated CPS 230 and CPG 230 commencing on 1 July 2026, including limited contract exemptions for some provider categories. Confirm the current text on APRA's site.`,
+        ko: '호주: APRA Prudential Standard CPS 230(운영 리스크 관리)이 2025년 7월 1일에 시행되었으며, 운영 리스크, 업무 연속성, 중요 서비스 제공자를 하나의 기준으로 다룹니다. 기존 계약은 다음 갱신일과 2026년 7월 1일(이미 지난 날짜) 중 빠른 날까지 맞추도록 되어 있었습니다. 이후 APRA가 기준을 개정하여 개정 CPS 230과 CPG 230이 2026년 7월 1일부터 시행되었으며, 일부 제공자 범주에 대한 제한적 계약 예외가 포함됩니다. 현재 조문은 APRA 사이트에서 확인하십시오.',
       },
     },
   ],
@@ -790,7 +790,28 @@ For a multinational client I would map the regimes to shared capabilities and tr
       publisher: `Bank of England`,
       url: `https://www.bankofengland.co.uk/news/2026/july/uk-financial-regulators-to-begin-overseeing-critical-third-parties-announced-by-hmt`,
       checked: '2026-12',
-      supports: `First CTP designations (AWS, Google Cloud, Microsoft, Oracle entities) with oversight starting 13 July 2026. A further batch of designations was reported by secondary sources and should be confirmed on gov.uk.`,
+      supports: `First CTP designations (AWS, Google Cloud, Microsoft, Oracle entities) with oversight starting 13 July 2026.`,
+    },
+    {
+      title: `Five further critical third parties designated`,
+      publisher: `HM Treasury (gov.uk)`,
+      url: `https://www.gov.uk/government/news/five-further-critical-third-parties-designated`,
+      checked: '2026-12',
+      supports: `Second CTP batch dated 17 November 2026: BlackRock Financial Management, Bloomberg L.P., Bottomline Technologies, Broadridge Financial Solutions, Form3 UK; nine designated in total.`,
+    },
+    {
+      title: `CP14/26 Review of the SM&CR: Phase 2`,
+      publisher: `Bank of England (PRA)`,
+      url: `https://www.bankofengland.co.uk/prudential-regulation/publication/2026/october/review-of-the-smcr-phase-two-consultation-paper`,
+      checked: '2026-12',
+      supports: `PRA proposal of 22 October 2026 to remove the Certification Regime, dependent on primary legislation.`,
+    },
+    {
+      title: `CP26/37 Senior Managers and Certification Regime review: Phase 2`,
+      publisher: `FCA`,
+      url: `https://www.fca.org.uk/publications/consultation-papers/cp26-37-senior-managers-certification-regime-review-phase-2`,
+      checked: '2026-12',
+      supports: `FCA proposal of 22 October 2026 to remove the Certification Regime; consultation closes 22 January 2027.`,
     },
     {
       title: `The European Supervisory Authorities designate critical ICT third-party providers under DORA`,
