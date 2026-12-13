@@ -1,6 +1,6 @@
 # Interview prep: plan
 
-Status: **Phase 1, waiting for approval.** This file is updated at ship time with what shipped and what was deferred.
+Status: **Shipped to a preview (2026-12-13); production waits for approval.** The decisions in section 8 were approved as recommended.
 
 ## 1. What we are building
 A consulting interview section with three parts:
